@@ -1,23 +1,15 @@
 ---
-import { Image } from "astro:assets";
 import Layout from "../../layouts/Layout.astro";
 import PageHero from "../../components/modern/PageHero.astro";
 import CTA from "../../components/modern/CTA.astro";
-import Blog1Img from "../../assets/blogImages/blog1.webp";
-import Blog2Img from "../../assets/blogImages/Blog2.jpg";
-import Blog3Img from "../../assets/blogImages/Blog3.jpg";
-import Blog4Img from "../../assets/blogImages/Blog4.webp";
-import Blog5Img from "../../assets/blogImages/Blog5.webp";
-import Blog6Img from "../../assets/blogImages/Blog6.webp";
-import Blog7Img from "../../assets/blogImages/Blog7.webp";
-import Blog8Img from "../../assets/blogImages/Blog8.webp";
-import Blog9Img from "../../assets/blogImages/Blog9.webp";
 
 interface BlogPost {
 	title: string;
 	slug: string;
 	excerpt: string;
-	image: any;
+	image: string;
+	imageAlt: string;
+	imagePosition: string;
 	date: string;
 	category: string;
 	readTime: string;
@@ -31,7 +23,9 @@ const blogPosts: BlogPost[] = [
 		date: "2026-05-21",
 		category: "Infrastructure",
 		readTime: "6 min read",
-		image: Blog9Img,
+		image: "/photos/rotary-piling-rig-foundation-drilling.webp",
+		imageAlt: "Rotary piling rig drilling a foundation",
+		imagePosition: "center 40%",
 	},
 	{
 		title: "Advantages and Disadvantages of Pile Foundation in Heavy Civil Construction",
@@ -40,7 +34,9 @@ const blogPosts: BlogPost[] = [
 		date: "2026-05-13",
 		category: "Infrastructure",
 		readTime: "10 min read",
-		image: Blog8Img,
+		image: "/photos/piling-rig-highway-shamli-ambala.webp",
+		imageAlt: "Hydraulic piling rig on the Shamli-Ambala highway works",
+		imagePosition: "center 35%",
 	},
 	{
 		title: "Why Dwizzy Infra is Among the Best Pile Foundation Contractors in India",
@@ -49,7 +45,9 @@ const blogPosts: BlogPost[] = [
 		date: "2026-04-20",
 		category: "Infrastructure",
 		readTime: "8 min read",
-		image: Blog7Img,
+		image: "/photos/pile-reinforcement-cage-viaduct-dmrc.webp",
+		imageAlt: "Worker guiding a pile reinforcement cage beside a piling rig",
+		imagePosition: "center 30%",
 	},
 	{
 		title: "What is Pile Load Testing? Methods & Benefits for Infrastructure",
@@ -58,7 +56,9 @@ const blogPosts: BlogPost[] = [
 		date: "2026-04-14",
 		category: "Infrastructure",
 		readTime: "9 min read",
-		image: Blog6Img,
+		image: "/photos/owner/pile-shaft-liner-looking-down.webp",
+		imageAlt: "Looking down a lined foundation shaft",
+		imagePosition: "center 40%",
 	},
 	{
 		title: "Monopole vs Lattice Tower: Which Structure Is Right for Your Project?",
@@ -67,7 +67,9 @@ const blogPosts: BlogPost[] = [
 		date: "2026-03-24",
 		category: "Infrastructure",
 		readTime: "8 min read",
-		image: Blog5Img,
+		image: "/photos/lattice-transmission-tower-blue-sky.webp",
+		imageAlt: "Transmission monopole with lattice towers in the background",
+		imagePosition: "center 28%",
 	},
 	{
 		title: "How Monopole Erection Works: Step-by-Step Process Explained",
@@ -76,7 +78,9 @@ const blogPosts: BlogPost[] = [
 		date: "2026-03-11",
 		category: "Infrastructure",
 		readTime: "7 min read",
-		image: Blog4Img,
+		image: "/photos/owner2/crane-lifting-monopole-section.webp",
+		imageAlt: "Crane lifting a monopole section during erection",
+		imagePosition: "center 30%",
 	},
 	{
 		title: "Benefits of Monopole Towers for Power Transmission",
@@ -85,7 +89,9 @@ const blogPosts: BlogPost[] = [
 		date: "2026-02-25",
 		category: "Infrastructure",
 		readTime: "6 min read",
-		image: Blog3Img,
+		image: "/photos/monopole-towers-looking-up-cover.webp",
+		imageAlt: "Twin transmission monopoles viewed from below",
+		imagePosition: "center 20%",
 	},
 	{
 		title: "Monopole Towers Explained: Types, Uses, and Advantages in EPC Projects",
@@ -94,7 +100,9 @@ const blogPosts: BlogPost[] = [
 		date: "2026-02-15",
 		category: "Infrastructure",
 		readTime: "7 min read",
-		image: Blog2Img,
+		image: "/photos/owner2/erected-roadside-monopole-sany-crane.webp",
+		imageAlt: "Erected roadside monopole with a crane alongside",
+		imagePosition: "center 25%",
 	},
 	{
 		title: "What Is Monopole Erection? A Simple Guide for Infrastructure Projects",
@@ -103,7 +111,9 @@ const blogPosts: BlogPost[] = [
 		date: "2026-01-27",
 		category: "Infrastructure",
 		readTime: "8 min read",
-		image: Blog1Img,
+		image: "/photos/owner2/crane-lifting-monopole-top-section.webp",
+		imageAlt: "Crane lifting a monopole top section against a blue sky",
+		imagePosition: "center 28%",
 	},
 ];
 
@@ -135,7 +145,7 @@ const structuredData = {
 			eyebrow="Insights"
 			title="Blog"
 			description="Notes on infrastructure, construction, and power transmission projects."
-			image="/photos/owner/monopole-erection-two-cranes-road.webp"
+			image="/photos/owner/monopole-erection-crane-and-tower.webp"
 			imageAlt="Monopole erection with two mobile cranes"
 			imagePosition="center 28%"
 		/>
@@ -158,13 +168,14 @@ const structuredData = {
 							{blogPosts.map((post) => (
 								<article class="flex flex-col border border-black/10 bg-white">
 									<a href={`/blog/${post.slug}/`} class="block bg-sand">
-										<Image
-											format="avif"
+										<img
 											src={post.image}
-											alt={post.title}
-											width={800}
-											height={450}
-											class="aspect-[16/9] w-full object-contain"
+											alt={post.imageAlt}
+											width="800"
+											height="450"
+											class="aspect-[16/9] w-full object-cover"
+											style={`object-position: ${post.imagePosition}`}
+											loading="lazy"
 										/>
 									</a>
 									<div class="flex flex-1 flex-col p-6">

@@ -1,7 +1,5 @@
 ---
-import { Image } from "astro:assets";
 import Layout from "../../layouts/Layout.astro";
-import BlogImg from "../../assets/blogImages/Blog7.webp";
 
 // Blog post metadata
 const post = {
@@ -12,7 +10,7 @@ const post = {
     date: "2026-04-20",
     category: "Infrastructure",
     readTime: "8 min read",
-    image: BlogImg,
+    image: "/photos/pile-reinforcement-cage-viaduct-dmrc.webp",
     keywords: [
         "best pile foundation contractors in India",
         "pile foundation contractors",
@@ -29,7 +27,7 @@ const structuredData = {
     "@type": "BlogPosting",
     headline: post.title,
     description: post.description,
-    image: `https://dwizzyinfra.com/blogImages/Blog6.webp`,
+    image: "https://dwizzyinfra.com/photos/pile-reinforcement-cage-viaduct-dmrc.webp",
     datePublished: post.date,
     dateModified: post.date,
     author: {
@@ -65,7 +63,7 @@ const structuredData = {
         <!-- Hero Section with Featured Image -->
         <section class="relative bg-black text-white py-20 overflow-hidden">
             <div
-                class="absolute inset-0 bg-[url('/SliderImages/2.webp')] bg-cover bg-center opacity-30"
+                class="absolute inset-0 bg-[url('/photos/pile-reinforcement-cage-viaduct-dmrc.webp')] bg-cover bg-center opacity-30"
             >
             </div>
             <div
@@ -225,15 +223,7 @@ const structuredData = {
                 <div class="max-w-4xl mx-auto">
                     <!-- Featured Image -->
                     <div class="mb-12 rounded-lg overflow-hidden shadow-2xl">
-                        <Image
-                            format="avif"
-                            src={post.image}
-                            alt={post.title}
-                            width={1200}
-                            height={600}
-                            class="w-full h-auto object-cover"
-                            loading="eager"
-                        />
+                        <img src={post.image} alt={post.title} width="1200" height="675" class="aspect-[16/9] w-full object-cover" loading="eager" />
                     </div>
 
                     <!-- Article Content -->
@@ -408,7 +398,7 @@ const structuredData = {
         <!-- Related Posts / CTA Section -->
         <section class="relative py-24 bg-black text-white overflow-hidden">
             <div
-                class="absolute inset-0 bg-[url('/SliderImages/1.webp')] bg-cover bg-center opacity-20 bg-fixed"
+                class="absolute inset-0 bg-[url('/photos/pile-reinforcement-cage-viaduct-dmrc.webp')] bg-cover bg-center opacity-20 bg-fixed"
             >
             </div>
             <div

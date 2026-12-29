@@ -142,5 +142,14 @@ import Footer from "../components/modern/Footer.astro";
 				></path>
 			</svg>
 		</a>
+		<script>
+			const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+			document.querySelectorAll<HTMLVideoElement>("video.site-loop").forEach((video) => {
+				if (reduceMotion.matches) {
+					video.removeAttribute("autoplay");
+					video.pause();
+				}
+			});
+		</script>
 	</body>
 </html>
