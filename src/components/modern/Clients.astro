@@ -4,19 +4,19 @@ const partners = [
 	{ name: "Bajel Projects", logo: "/photos/logos/client-logo-bajel-projects.png" },
 	{ name: "Larsen & Toubro", logo: "/photos/logos/client-logo-larsen-toubro.png" },
 	{ name: "Afcons", logo: "/photos/logos/client-logo-afcons.png" },
-	{ name: "Kalpataru Projects", logo: "/photos/logos/client-logo-kalpataru.png", dark: true },
+	{ name: "Kalpataru Projects", logo: "/Partners/Kalpatru.webp" },
 	{ name: "H.G. Infra", logo: "/photos/logos/client-logo-hgiel.png" },
-	{ name: "NCC", logo: "/Partners/NCC.webp" },
-	{ name: "NHIT", logo: "/photos/logos/client-logo-nhit.png" },
+	{ name: "NCC", logo: "/Partners/NCC.webp", dark: true },
+	{ name: "NHIT", logo: "/Partners/NHIT.webp" },
 	{ name: "Ganga Realty", logo: "/photos/logos/client-logo-ganga-realty.png" },
 	{ name: "Raj Shyama Constructions", logo: "/photos/logos/client-logo-raj-shyama-monogram.png" },
-	{ name: "PECPL", logo: "/photos/logos/client-logo-pecpl.png", dark: true },
+	{ name: "PECPL", logo: "/Partners/PECPL.webp", dark: true },
 	{ name: "HP", logo: "/Partners/HP.webp" },
 	{ name: "Ayana", logo: "/photos/logos/client-logo-ayana.png" },
 	{ name: "ACME", logo: "/photos/logos/client-logo-acme.png" },
-	{ name: "Rajesh Power Services", logo: "/photos/logos/client-logo-rajesh-power-services.png" },
-	{ name: "Suresh Techno Electro", logo: "/photos/logos/client-logo-suresh-techno-electro.png" },
-	{ name: "Hira RR Ispat", logo: "/photos/logos/client-logo-hira-rr-ispat.png" },
+	{ name: "Rajesh Power Services", logo: "/photos/logos/client-logo-rajesh-power-services.png", dark: true },
+	{ name: "Suresh Techno Electro", logo: "/photos/logos/client-logo-suresh-techno-electro.png", dark: true },
+	{ name: "Hira RR Ispat", logo: "/photos/logos/client-logo-hira-rr-ispat.png", dark: true },
 ];
 ---
 
@@ -29,7 +29,7 @@ const partners = [
 				Clients named on this website and in the company profile.
 			</p>
 		</div>
-		<div class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+		<div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
 			{
 				partners.map((partner) => (
 					<div class:list={["flex h-24 items-center justify-center border border-black/5 px-4", partner.dark ? "bg-ink" : "bg-sand"]}>
