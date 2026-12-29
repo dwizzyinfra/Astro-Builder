@@ -3,38 +3,42 @@ import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
 
 const certificates = [
-    
-
     {
         id: 1,
         image: "/Certificates/Cert_Registration.jpg",
         title: "Certificate Of Registration",
         description: "UKGC ASSESSMENT PVT. LTD.",
+        width: 1240,
+        height: 1755,
     },
     {
         id: 2,
         image: "/Certificates/3.jpg",
         title: "Ayana Certification",
         description: "Ayana Private Limited",
+        width: 1241,
+        height: 1755,
     },
     {
         id: 3,
         image: "/Certificates/4.jpg",
         title: "Bajaj Appreciation",
         description: "Bajaj Electricals",
+        width: 2482,
+        height: 3510,
     },
-    
     {
         id: 4,
         image: "/Certificates/Powersol.jpeg",
         title: "Powersol Certification",
-        description: "POWERSOL ENGINEERS & CONSULTANTS PW. LTD.",
+        description: "POWERSOL ENGINEERS & CONSULTANTS PVT. LTD.",
+        width: 1070,
+        height: 1600,
     },
-
 ];
 ---
 
-<Layout title="Our Certifications | ISO, Safety & EPC Compliance" description=" Dwizzy Infra is fully certified for EPC, power transmission, and heavy civil works. View our ISO and industry accreditations that ensure safe and precise project delivery.">
+<Layout title="Our Certifications | ISO, Safety & EPC Compliance" description="Dwizzy Infra is fully certified for EPC, power transmission, and heavy civil works. View our ISO and industry accreditations that ensure safe and precise project delivery.">
     <main class="overflow-hidden">
         <!-- Hero Section -->
         <section class="relative bg-black text-white py-32 lg:py-40">
@@ -188,8 +192,8 @@ const certificates = [
                                     <Image
                                         src={cert.image}
                                         alt={cert.title}
-                                        width={32}
-                                        height={32}
+                                        width={cert.width}
+                                        height={cert.height}
                                         class="w-full h-full object-contain bg-gray-100 p-4 group-hover:scale-105 transition-transform duration-500 cursor-pointer"
                                         data-cert-id={cert.id}
                                     />
