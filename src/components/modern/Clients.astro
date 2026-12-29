@@ -4,14 +4,14 @@ const partners = [
 	{ name: "Bajel Projects", logo: "/photos/logos/client-logo-bajel-projects.png" },
 	{ name: "Larsen & Toubro", logo: "/photos/logos/client-logo-larsen-toubro.png" },
 	{ name: "Afcons", logo: "/photos/logos/client-logo-afcons.png" },
-	{ name: "Kalpataru Projects", logo: "/Partners/Kalpatru.webp" },
+	{ name: "Kalpataru Projects", logo: "/photos/logos/client-logo-kalpataru.png" },
 	{ name: "H.G. Infra", logo: "/photos/logos/client-logo-hgiel.png" },
-	{ name: "NCC", logo: "/Partners/NCC.webp" },
-	{ name: "NHIT", logo: "/Partners/NHIT.webp" },
+	{ name: "NCC", logo: "/photos/logos/client-logo-ncc.png" },
+	{ name: "NHIT", logo: "/photos/logos/client-logo-nhit.png" },
 	{ name: "Ganga Realty", logo: "/photos/logos/client-logo-ganga-realty.png" },
 	{ name: "Raj Shyama Constructions", logo: "/photos/logos/client-logo-raj-shyama-monogram.png" },
-	{ name: "PECPL", logo: "/Partners/PECPL.webp" },
-	{ name: "HP", logo: "/Partners/HP.webp" },
+	{ name: "PECPL", logo: "/photos/logos/client-logo-pecpl.png" },
+	{ name: "HP", logo: "/photos/logos/client-logo-heritage.png" },
 	{ name: "Ayana", logo: "/photos/logos/client-logo-ayana.png" },
 	{ name: "ACME", logo: "/photos/logos/client-logo-acme.png" },
 	{ name: "Rajesh Power Services", logo: "/photos/logos/client-logo-rajesh-power-services.png" },
@@ -32,13 +32,13 @@ const partners = [
 		<div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
 			{
 				partners.map((partner) => (
-					<div class="flex h-24 items-center justify-center border border-black/10 bg-white p-4 shadow-sm">
+					<div class="flex h-28 items-center justify-center border border-black/10 bg-white p-2 shadow-sm">
 						<img
 							src={partner.logo}
 							alt={partner.name}
-							class="max-h-12 w-auto max-w-full object-contain"
-							width="160"
-							height="64"
+							class="max-h-[78%] max-w-[78%] object-contain"
+							width="220"
+							height="88"
 							loading="lazy"
 						/>
 					</div>

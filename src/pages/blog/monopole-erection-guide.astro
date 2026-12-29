@@ -61,10 +61,14 @@ const structuredData = {
     <main>
         <!-- Hero Section with Featured Image -->
         <section class="relative bg-black text-white py-20 overflow-hidden">
-            <div
-                class="absolute inset-0 bg-[url('/photos/owner2/crane-lifting-monopole-top-section.webp')] bg-cover bg-center opacity-60"
-            >
-            </div>
+            <img
+                src="/photos/owner2/crane-lifting-monopole-top-section.webp"
+                alt=""
+                width="739"
+                height="1600"
+                class="absolute left-1/2 top-1/2 h-auto max-h-full w-auto max-w-full -translate-x-1/2 -translate-y-1/2 object-contain opacity-60"
+                style="max-width: min(100%, 739px); max-height: min(100%, 1600px)"
+            />
             <div
                 class="absolute inset-0 bg-gradient-to-r from-ink via-ink/75 to-ink/45"
             >
@@ -222,7 +226,7 @@ const structuredData = {
                 <div class="max-w-4xl mx-auto">
                     <!-- Featured Image -->
                     <div class="mb-12 rounded-lg overflow-hidden shadow-2xl">
-                        <img src={post.image} alt={post.title} width="1200" height="675" class="aspect-[16/9] w-full object-cover" loading="eager" />
+                        <img src={post.image} alt={post.title} width="739" height="1600" class="mx-auto block h-auto max-w-full object-contain" style="max-width: min(100%, 739px)" loading="eager" />
                     </div>
 
                     <!-- Article Content -->

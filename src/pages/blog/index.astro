@@ -9,7 +9,8 @@ interface BlogPost {
 	excerpt: string;
 	image: string;
 	imageAlt: string;
-	imagePosition: string;
+	imageWidth: number;
+	imageHeight: number;
 	date: string;
 	category: string;
 	readTime: string;
@@ -23,9 +24,10 @@ const blogPosts: BlogPost[] = [
 		date: "2026-05-21",
 		category: "Infrastructure",
 		readTime: "6 min read",
-		image: "/photos/rotary-piling-rig-foundation-drilling.webp",
-		imageAlt: "Rotary piling rig drilling a foundation",
-		imagePosition: "center 40%",
+		image: "/photos/owner/well-foundation-workers-overhead.webp",
+		imageAlt: "Workers inside a circular well foundation seen from above",
+		imageWidth: 1280,
+		imageHeight: 576,
 	},
 	{
 		title: "Advantages and Disadvantages of Pile Foundation in Heavy Civil Construction",
@@ -34,9 +36,10 @@ const blogPosts: BlogPost[] = [
 		date: "2026-05-13",
 		category: "Infrastructure",
 		readTime: "10 min read",
-		image: "/photos/piling-rig-highway-shamli-ambala.webp",
-		imageAlt: "Hydraulic piling rig on the Shamli-Ambala highway works",
-		imagePosition: "center 35%",
+		image: "/photos/elevated-viaduct-piers-underside.webp",
+		imageAlt: "Underside of elevated viaduct piers on a civil works site",
+		imageWidth: 1600,
+		imageHeight: 1060,
 	},
 	{
 		title: "Why Dwizzy Infra is Among the Best Pile Foundation Contractors in India",
@@ -45,9 +48,10 @@ const blogPosts: BlogPost[] = [
 		date: "2026-04-20",
 		category: "Infrastructure",
 		readTime: "8 min read",
-		image: "/photos/pile-reinforcement-cage-viaduct-dmrc.webp",
-		imageAlt: "Worker guiding a pile reinforcement cage beside a piling rig",
-		imagePosition: "center 30%",
+		image: "/photos/owner/reinforcement-cage-crane-substation.webp",
+		imageAlt: "Crane holding a reinforcement cage at a substation site",
+		imageWidth: 1200,
+		imageHeight: 1600,
 	},
 	{
 		title: "What is Pile Load Testing? Methods & Benefits for Infrastructure",
@@ -56,9 +60,10 @@ const blogPosts: BlogPost[] = [
 		date: "2026-04-14",
 		category: "Infrastructure",
 		readTime: "9 min read",
-		image: "/photos/owner/pile-shaft-liner-looking-down.webp",
-		imageAlt: "Looking down a lined foundation shaft",
-		imagePosition: "center 40%",
+		image: "/photos/owner/pile-shaft-workers-hard-hats.webp",
+		imageAlt: "Workers in hard hats looking into a foundation shaft",
+		imageWidth: 720,
+		imageHeight: 1280,
 	},
 	{
 		title: "Monopole vs Lattice Tower: Which Structure Is Right for Your Project?",
@@ -69,7 +74,8 @@ const blogPosts: BlogPost[] = [
 		readTime: "8 min read",
 		image: "/photos/lattice-transmission-tower-blue-sky.webp",
 		imageAlt: "Transmission monopole with lattice towers in the background",
-		imagePosition: "center 28%",
+		imageWidth: 740,
+		imageHeight: 1600,
 	},
 	{
 		title: "How Monopole Erection Works: Step-by-Step Process Explained",
@@ -78,9 +84,10 @@ const blogPosts: BlogPost[] = [
 		date: "2026-03-11",
 		category: "Infrastructure",
 		readTime: "7 min read",
-		image: "/photos/owner2/crane-lifting-monopole-section.webp",
-		imageAlt: "Crane lifting a monopole section during erection",
-		imagePosition: "center 30%",
+		image: "/photos/owner2/urban-monopole-erection-crane-crew.webp",
+		imageAlt: "Crew and mobile crane erecting a monopole beside an urban road",
+		imageWidth: 739,
+		imageHeight: 1600,
 	},
 	{
 		title: "Benefits of Monopole Towers for Power Transmission",
@@ -89,9 +96,10 @@ const blogPosts: BlogPost[] = [
 		date: "2026-02-25",
 		category: "Infrastructure",
 		readTime: "6 min read",
-		image: "/photos/monopole-towers-looking-up-cover.webp",
-		imageAlt: "Twin transmission monopoles viewed from below",
-		imagePosition: "center 20%",
+		image: "/photos/owner3/completed-monopole-four-crossarms-field.webp",
+		imageAlt: "Completed transmission monopole with four crossarms in a field",
+		imageWidth: 1200,
+		imageHeight: 1600,
 	},
 	{
 		title: "Monopole Towers Explained: Types, Uses, and Advantages in EPC Projects",
@@ -100,9 +108,10 @@ const blogPosts: BlogPost[] = [
 		date: "2026-02-15",
 		category: "Infrastructure",
 		readTime: "7 min read",
-		image: "/photos/owner2/erected-roadside-monopole-sany-crane.webp",
-		imageAlt: "Erected roadside monopole with a crane alongside",
-		imagePosition: "center 25%",
+		image: "/photos/owner/dmc-winch-piling-rig.webp",
+		imageAlt: "Tripod DMC winch piling rig on a foundation site",
+		imageWidth: 738,
+		imageHeight: 1600,
 	},
 	{
 		title: "What Is Monopole Erection? A Simple Guide for Infrastructure Projects",
@@ -113,7 +122,8 @@ const blogPosts: BlogPost[] = [
 		readTime: "8 min read",
 		image: "/photos/owner2/crane-lifting-monopole-top-section.webp",
 		imageAlt: "Crane lifting a monopole top section against a blue sky",
-		imagePosition: "center 28%",
+		imageWidth: 739,
+		imageHeight: 1600,
 	},
 ];
 
@@ -145,9 +155,9 @@ const structuredData = {
 			eyebrow="Insights"
 			title="Blog"
 			description="Notes on infrastructure, construction, and power transmission projects."
-			image="/photos/owner/monopole-erection-crane-and-tower.webp"
-			imageAlt="Monopole erection with two mobile cranes"
-			imagePosition="center 28%"
+			image="/photos/elevated-metro-viaduct-construction-aerial.webp"
+			imageAlt="Aerial view of elevated metro viaduct construction"
+			imagePosition="center 40%"
 		/>
 
 		<section class="bg-white py-16 lg:py-20">
@@ -167,14 +177,14 @@ const structuredData = {
 						<div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
 							{blogPosts.map((post) => (
 								<article class="flex flex-col border border-black/10 bg-white">
-									<a href={`/blog/${post.slug}/`} class="block bg-sand">
+									<a href={`/blog/${post.slug}/`} class="flex h-64 items-center justify-center bg-sand px-3 py-3">
 										<img
 											src={post.image}
 											alt={post.imageAlt}
-											width="800"
-											height="450"
-											class="aspect-[16/9] w-full object-cover"
-											style={`object-position: ${post.imagePosition}`}
+											width={post.imageWidth}
+											height={post.imageHeight}
+											class="h-auto max-h-full w-auto max-w-full object-contain"
+											style={`max-width: min(100%, ${post.imageWidth}px); max-height: min(100%, ${post.imageHeight}px)`}
 											loading="lazy"
 										/>
 									</a>
