@@ -15,7 +15,7 @@ const ongoing = projectjson.length - completed;
 		<PageHero
 			eyebrow="Completed projects"
 			title="Project record"
-			description="The list below follows the updated company profile: 21 projects, with scope, diameter, client, completion date, and status."
+			description="Completed and ongoing projects, with scope, diameter, client, completion date, and status."
 			image="/photos/owner/monopole-erection-crane-and-tower.webp"
 			imageAlt="Mobile crane erecting a transmission monopole"
 			imagePosition="center 28%"
@@ -26,15 +26,15 @@ const ongoing = projectjson.length - completed;
 				<div class="mb-8 grid gap-4 sm:grid-cols-3">
 					<div class="border border-black/5 bg-sand p-5">
 						<p class="text-3xl font-semibold">60+</p>
-						<p class="mt-1 text-xs uppercase tracking-wider text-steel">Projects reported on this website</p>
+						<p class="mt-1 text-xs uppercase tracking-wider text-steel">Projects</p>
 					</div>
 					<div class="border border-black/5 bg-sand p-5">
 						<p class="text-3xl font-semibold">{completed}</p>
-						<p class="mt-1 text-xs uppercase tracking-wider text-steel">Completed in the profile list</p>
+						<p class="mt-1 text-xs uppercase tracking-wider text-steel">Completed</p>
 					</div>
 					<div class="border border-black/5 bg-sand p-5">
 						<p class="text-3xl font-semibold">{ongoing}</p>
-						<p class="mt-1 text-xs uppercase tracking-wider text-steel">Ongoing in the profile list</p>
+						<p class="mt-1 text-xs uppercase tracking-wider text-steel">Ongoing</p>
 					</div>
 				</div>
 
