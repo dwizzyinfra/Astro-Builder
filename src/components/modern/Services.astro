@@ -6,26 +6,31 @@ const services = [
         title: "Power Transmission",
         desc: "Foundation, Erection & Stringing work, Transmission line on Monopole structures.",
         image: "/Canva/what_we_do1.webp",
+        href: "/services/power-transmission/",
     },
     {
         title: "Foundation Jobs",
-        desc: "Pile foundation Jobs and Ground Improvement engineering jobs.",
+        desc: "Pile foundation jobs and ground improvement engineering jobs.",
         image: "/Canva/what_we_do2.webp",
+        href: "/services/pile-foundation/",
     },
     {
         title: "Pile Load Testing",
         desc: "Static and Dynamic Testing jobs.",
         image: "/Canva/what_we_do3.webp",
+        href: "/services/",
     },
     {
         title: "Erection Work",
-        desc: "Erection of Power Transmission Monopoles & lattice Tower, NBT towers, I Girder, and Stringing work etc.",
+        desc: "Erection of power transmission monopoles and lattice towers, NBT towers, I-girders, and stringing work.",
         image: "/Canva/what_we_do4.webp",
+        href: "/services/",
     },
     {
         title: "Heavy Civil Work",
-        desc: "All Heavy civil structural works.",
+        desc: "All heavy civil structural works.",
         image: "/Canva/what_we_do5.webp",
+        href: "/services/",
     },
 ];
 ---
@@ -71,7 +76,7 @@ const services = [
 
                         <div class="mt-6">
                             <a
-                                href="/services/"
+                                href={service.href}
                                 class="text-sm font-bold uppercase tracking-wider text-black group-hover:text-primary transition-colors duration-300"
                             >
                                 Learn More
