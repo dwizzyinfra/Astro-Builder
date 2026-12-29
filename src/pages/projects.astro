@@ -1,111 +1,99 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/modern/PageHero.astro";
 import projectjson from "../components/projects.json";
+
+const completed = projectjson.filter((project) => project.status === "Work Completed").length;
+const ongoing = projectjson.length - completed;
 ---
 
-<Layout title="Our Projects – Dwizzy Infra" description="Explore our completed and ongoing projects at Dwizzy Infra, reflecting our unwavering commitment to precision, safety, and excellence in every infrastructure development.">
-    <style>
-        .projects-grid {
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-          gap: 2rem;
-          padding: 2rem 1rem;
-        }
-      
-        .project-card {
-          background: linear-gradient(to bottom right, #ffffff, #f9fafb);
-          border-radius: 1rem;
-          padding: 2rem;
-          transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-          box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-          border: 1px solid #e5e7eb;
-          position: relative;
-          overflow: hidden;
-        }
+<Layout
+	title="Our Projects – Dwizzy Infra"
+	description="Explore our completed and ongoing projects at Dwizzy Infra, reflecting our unwavering commitment to precision, safety, and excellence in every infrastructure development."
+>
+	<main>
+		<PageHero
+			eyebrow="Completed projects"
+			title="Project record"
+			description="The list below follows the updated company profile: 21 projects, with scope, diameter, client, completion date, and status."
+			image="/photos/owner/monopole-erection-crane-and-tower.webp"
+			imageAlt="Mobile crane erecting a transmission monopole"
+			imagePosition="center 28%"
+		/>
 
-        .project-card::before {
-          content: '';
-          position: absolute;
-          top: 0;
-          left: 0;
-          right: 0;
-          height: 4px;
-          background: linear-gradient(to right, #ff5525, #ff8800);
-          transform: scaleX(0);
-          transition: transform 0.4s ease;
-        }
+		<section class="bg-white py-12 lg:py-16">
+			<div class="mx-auto max-w-site px-4 lg:px-6">
+				<div class="mb-8 grid gap-4 sm:grid-cols-3">
+					<div class="border border-black/5 bg-sand p-5">
+						<p class="text-3xl font-semibold">60+</p>
+						<p class="mt-1 text-xs uppercase tracking-wider text-steel">Projects reported on this website</p>
+					</div>
+					<div class="border border-black/5 bg-sand p-5">
+						<p class="text-3xl font-semibold">{completed}</p>
+						<p class="mt-1 text-xs uppercase tracking-wider text-steel">Completed in the profile list</p>
+					</div>
+					<div class="border border-black/5 bg-sand p-5">
+						<p class="text-3xl font-semibold">{ongoing}</p>
+						<p class="mt-1 text-xs uppercase tracking-wider text-steel">Ongoing in the profile list</p>
+					</div>
+				</div>
 
-        .project-card:hover::before {
-          transform: scaleX(1);
-        }
-      
-        .project-card:hover {
-          transform: translateY(-8px);
-          box-shadow: 0 20px 40px rgba(255, 85, 37, 0.15);
-          border-color: #ff5525;
-        }
-      
-        .project-title {
-          font-size: 1.25rem;
-          font-weight: 700;
-          color: #1f2937;
-          margin-bottom: 1rem;
-          line-height: 1.4;
-        }
-      
-        .project-detail {
-          font-size: 0.95rem;
-          color: #4b5563;
-          margin-bottom: 0.75rem;
-          display: flex;
-          align-items: flex-start;
-        }
+				<div class="hidden overflow-x-auto border border-black/10 lg:block">
+					<table class="w-full table-fixed text-left text-sm">
+						<thead class="bg-ink text-white">
+							<tr>
+								<th class="w-14 px-3 py-3 font-medium">S.No</th>
+								<th class="w-[28%] px-3 py-3 font-medium">Name of project</th>
+								<th class="w-[18%] px-3 py-3 font-medium">Scope of work</th>
+								<th class="w-[14%] px-3 py-3 font-medium">Dia / mm</th>
+								<th class="w-[16%] px-3 py-3 font-medium">Client</th>
+								<th class="w-[12%] px-3 py-3 font-medium">Completed</th>
+								<th class="w-[12%] px-3 py-3 font-medium">Status</th>
+							</tr>
+						</thead>
+						<tbody>
+							{
+								projectjson.map((project) => (
+									<tr class="border-t border-black/5 align-top odd:bg-white even:bg-sand/60">
+										<td class="px-3 py-4 font-medium">{project.sno}</td>
+										<td class="px-3 py-4">{project.name}</td>
+										<td class="px-3 py-4">{project.scope}</td>
+										<td class="px-3 py-4">{project.dia}</td>
+										<td class="px-3 py-4">{project.client}</td>
+										<td class="px-3 py-4">{project.completed}</td>
+										<td class="px-3 py-4">
+											<span class:list={[
+												"inline-flex px-2 py-1 text-xs font-semibold uppercase tracking-wide",
+												project.status === "Work Completed" ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800",
+											]}>
+												{project.status}
+											</span>
+										</td>
+									</tr>
+								))
+							}
+						</tbody>
+					</table>
+				</div>
 
-        .project-detail strong {
-          color: #111827;
-          min-width: 90px;
-          font-weight: 600;
-        }
-      
-        .status {
-          display: inline-block;
-          padding: 0.375rem 0.875rem;
-          border-radius: 9999px;
-          font-size: 0.75rem;
-          font-weight: 700;
-          text-transform: uppercase;
-          letter-spacing: 0.025em;
-        }
-      
-        .status-completed {
-          background: linear-gradient(135deg, #d1fae5, #a7f3d0);
-          color: #065f46;
-        }
-      
-        .status-progress {
-          background: linear-gradient(135deg, #fef3c7, #fde68a);
-          color: #92400e;
-        }
-      </style>
-          <main class="container mx-auto px-4 py-12 lg:pl-20 lg:pr-20">
-      <div class="text-center mb-12">
-        <h1 class="text-5xl lg:text-6xl font-bold mb-4 bg-gradient-to-r from-primary to-orange-600 bg-clip-text text-transparent">Our Projects</h1>
-        <p class="text-xl text-gray-600">Delivering excellence across infrastructure projects</p>
-      </div>
-      <div class="projects-grid">
- {
-
-projectjson.map((project) => ( 
-<div class="project-card">
-          <h3 class="project-title">{project.Heading}</h3>
-          <p class="project-detail"><strong>Client:</strong> {project.Client}</p>
-          <p class="project-detail"><strong>Scope:</strong> {project.Scope}</p>
-          <p class="project-detail"><strong>Duration:</strong> {project.Duration}</p>
-          <p class="project-detail"><strong>Value:</strong> {project.Value}</p>
-          <p class="project-detail"><strong>Status:</strong> <span class={`status project-card status-${project.Status === 'Work Completed' ? 'completed' : 'progress'}`}>{project.Status}</span></p>
-        </div>
-      ))}
-      
-      </div>
-      </main>
+				<div class="grid gap-4 lg:hidden">
+					{
+						projectjson.map((project) => (
+							<article class="border border-black/10 p-5">
+								<p class="text-xs font-semibold uppercase tracking-wider text-primary">Project {project.sno}</p>
+								<h2 class="mt-2 text-lg font-semibold text-ink">{project.name}</h2>
+								<dl class="mt-4 space-y-2 text-sm text-steel">
+									<div><dt class="font-medium text-ink">Scope</dt><dd>{project.scope}</dd></div>
+									<div><dt class="font-medium text-ink">Dia / mm</dt><dd>{project.dia}</dd></div>
+									<div><dt class="font-medium text-ink">Client</dt><dd>{project.client}</dd></div>
+									<div><dt class="font-medium text-ink">Completed</dt><dd>{project.completed}</dd></div>
+									<div><dt class="font-medium text-ink">Status</dt><dd>{project.status}</dd></div>
+								</dl>
+							</article>
+						))
+					}
+				</div>
+			</div>
+		</section>
+	</main>
 </Layout>

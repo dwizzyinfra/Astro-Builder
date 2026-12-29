@@ -1,0 +1,58 @@
+---
+const shots = [
+	{
+		src: "/photos/owner/monopole-erection-crane-and-tower.webp",
+		alt: "Mobile crane erecting a transmission monopole beside an urban road",
+		caption: "Crane erection of a transmission monopole",
+	},
+	{
+		src: "/photos/owner/monopole-erection-two-cranes-road.webp",
+		alt: "Two cranes lifting monopole sections on a city road",
+		caption: "Section lift with two cranes",
+	},
+	{
+		src: "/photos/owner/monopole-section-placement.webp",
+		alt: "Crane lowering a monopole section onto an erected tower with crossarms",
+		caption: "Placing a monopole section",
+	},
+	{
+		src: "/photos/owner/monopole-erected-with-crane.webp",
+		alt: "Erected monopole with crossarms and a crane alongside",
+		caption: "Erected monopole with crossarms",
+	},
+];
+---
+
+<section class="bg-white py-16 lg:py-24" id="monopole-erection">
+	<div class="mx-auto max-w-site px-4 lg:px-6">
+		<div class="mb-10 max-w-3xl">
+			<p class="text-xs font-semibold uppercase tracking-[0.22em] text-primary">Headline service</p>
+			<h2 class="mt-3 text-3xl font-semibold text-ink md:text-4xl">Monopole erection</h2>
+			<p class="mt-4 text-base leading-relaxed text-steel">
+				The company profile lists erection of power transmission monopoles and lattice towers, NBT towers, I-girders, and stringing. These site photographs show Dwizzy Infra crews lifting and placing monopole sections with mobile cranes.
+			</p>
+			<a href="/services/power-transmission/" class="mt-6 inline-flex text-sm font-semibold uppercase tracking-wider text-primary hover:text-ink">
+				Power transmission services →
+			</a>
+		</div>
+		<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+			{
+				shots.map((shot) => (
+					<figure class="bg-sand">
+						<div class="aspect-[3/4] overflow-hidden bg-ink">
+							<img
+								src={shot.src}
+								alt={shot.alt}
+								class="h-full w-full object-cover object-[center_28%]"
+								width="739"
+								height="1600"
+								loading="lazy"
+							/>
+						</div>
+						<figcaption class="px-4 py-3 text-sm text-steel">{shot.caption}</figcaption>
+					</figure>
+				))
+			}
+		</div>
+	</div>
+</section>

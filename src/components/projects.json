@@ -1,182 +1,191 @@
 [
   {
-    "Heading": "66 KV Transmission Line Turnkey Basis PSPCL, Ludhiana, Punjab",
-    "Client": "Bajaj Electricals Ltd",
-    "Scope": "Monopoles Foundation & Erection Job",
-    "Dia": "2500MM",
-    "Duration": "8 May 2021 to 11 Jun 2022",
-    "Value": "₹ 6,449,467",
-    "Status": "Work Completed"
+    "sno": 1,
+    "name": "66 kV transmission line on monopoles on turnkey basis, PSPCL, Ludhiana, Punjab",
+    "scope": "Monopoles foundation & monopoles erection job",
+    "dia": "2500 MM DIA",
+    "client": "Bajaj Electricals Ltd",
+    "completed": "11 Jun 2022",
+    "status": "Work Completed"
   },
   {
-    "Heading": "Construction of 132KV Monopoles Line in OPPO Project Noida, U.P",
-    "Client": "Bajaj Electricals Ltd",
-    "Scope": "Monopoles Foundation Job",
-    "Dia": "2500MM/3000MM",
-    "Duration": "17 Aug 2021 to 25 Nov 2021",
-    "Value": "₹ 3,655,000",
-    "Status": "Work Completed"
+    "sno": 2,
+    "name": "Construction of 132 kV monopoles line in OPPO project, Greater Noida, UP",
+    "scope": "Monopoles foundation job",
+    "dia": "2500 MM / 3000 MM",
+    "client": "Bajaj Electricals Ltd",
+    "completed": "25 Nov 2021",
+    "status": "Work Completed"
   },
   {
-    "Heading": "Construction of Elevated Viaduct Delhi-Meerut RRTS Corridor Package-06 Sarai Kali Khan Station to Kondli, Delhi",
-    "Client": "Afcons Infrastructure Limited",
-    "Scope": "Pile Foundation & Pile Chipping Job",
-    "Dia": "800MM/1200MM",
-    "Duration": "2 Jun 2022 to 15 Jul 2023",
-    "Value": "₹ 9,060,000",
-    "Status": "Work Completed"
+    "sno": 3,
+    "name": "Construction of elevated viaduct, Delhi-Meerut RRTS corridor PKG-06, Sarai Kale Khan station to Kondli, Delhi",
+    "scope": "Pile foundation & pile chipping job",
+    "dia": "800 MM / 1200 MM",
+    "client": "Afcons Infrastructure Limited",
+    "completed": "15 Jul 2023",
+    "status": "Work Completed"
   },
   {
-    "Heading": "Construction of Elevated Viaduct Delhi-Meerut RRTS Corridor Package PKG-P3L1, U.P",
-    "Client": "Larsen & Toubro Ltd",
-    "Scope": "Pile Foundation",
-    "Dia": "1200 MM DIA",
-    "Duration": "23 Feb 2022 to 5 Apr 2022",
-    "Value": "₹ 1,500,000",
-    "Status": "Work Completed"
+    "sno": 4,
+    "name": "Construction of elevated viaduct, Delhi-Meerut RRTS corridor PKG-P3L1, UP",
+    "scope": "Pile foundation",
+    "dia": "1200 MM DIA",
+    "client": "Larsen & Toubro Ltd",
+    "completed": "5 Apr 2022",
+    "status": "Work Completed"
   },
   {
-    "Heading": "Pile Foundation Job 600MM DIA at 66KV Substation, BSES, Mother Dairy, Delhi",
-    "Client": "Skytech Engineers",
-    "Scope": "Pile Foundation",
-    "Dia": "400/500/600MM",
-    "Duration": "15 Oct 2022 to 10 Dec 2022",
-    "Value": "₹ 900,000",
-    "Status": "Work Completed"
+    "sno": 5,
+    "name": "Pile foundation job 600 mm dia at 66 kV substation, BSES Mother Dairy, Delhi",
+    "scope": "Pile foundation",
+    "dia": "400 / 500 / 600 MM DIA",
+    "client": "Skytech Engineers",
+    "completed": "10 Dec 2022",
+    "status": "Work Completed"
   },
   {
-    "Heading": "Construction of 132KV Monopoles Line in Gwalior, Madhya Pradesh",
-    "Client": "Bajaj Electricals Ltd",
-    "Scope": "Monopoles Foundation & Erection Job",
-    "Dia": "2500/3000/3500MM",
-    "Duration": "1 Nov 2022 to 10 Jan 2023",
-    "Value": "₹ 13,500,000",
-    "Status": "Work Completed"
+    "sno": 6,
+    "name": "Construction of 132 kV monopoles line in Gwalior, M.P.",
+    "scope": "Monopoles foundation & monopoles erection job",
+    "dia": "2500 / 3000 / 3500 MM DIA",
+    "client": "Bajaj Electricals Ltd",
+    "completed": "10 Jan 2025",
+    "status": "Work Completed"
   },
   {
-    "Heading": "PGCIL 400KV Mohanlal Ganj, Gaur City Noida to Pratap Vihar Ghaziabad",
-    "Client": "Bajaj Electricals Ltd",
-    "Scope": "Monopoles Foundation Job",
-    "Dia": "2500/3000/3500 MM DIA",
-    "Duration": "5 Nov 2022 to 15 May 2023",
-    "Value": "₹ 5,562,000",
-    "Status": "Work Completed"
+    "sno": 7,
+    "name": "PGCIL 400 kV Mohanlal Ganj construction of 400 kV monopoles line, Power Grid, Gaur City Noida to Pratap Vihar Ghaziabad, U.P.",
+    "scope": "Monopoles foundation job",
+    "dia": "2500 / 3000 / 3500 MM DIA",
+    "client": "Bajaj Electricals Ltd",
+    "completed": "15 May 2023",
+    "status": "Work Completed"
   },
   {
-    "Heading": "Ganga Expressway Hapur, U.P",
-    "Client": "Larsen & Toubro Ltd",
-    "Scope": "Pile Chipping Job",
-    "Dia": "1000/1200/1500 MM DIA",
-    "Duration": "12 May 2023 to 21 Nov 2023",
-    "Value": "₹ 1,365,000",
-    "Status": "Work Completed"
+    "sno": 8,
+    "name": "Ganga Expressway, Hapur, U.P.",
+    "scope": "Pile chipping job",
+    "dia": "1000 / 1200 / 1500 MM DIA",
+    "client": "Larsen & Toubro Ltd",
+    "completed": "21 Nov 2023",
+    "status": "Work Completed"
   },
   {
-    "Heading": "220 KV MC BN Towers Used in Creation of LILO of 400 KV SS Sector 72 Gurugram(PGCIL) & 220 KV SS Sector 72 Gurugram (HVPNL) at 220 KV SS Sector-12 II Gurugram Haryana",
-    "Client": "Bajel Projects Ltd",
-    "Scope": "NIT Tower Civil Foundation/Piling Job",
-    "Dia": "1000/1200/1500 MM DIA",
-    "Duration": "20 Jun 2023 to 28 Feb 2024",
-    "Value": "₹ 16,534,000",
-    "Status": "Work Completed"
+    "sno": 9,
+    "name": "220 kV MC NBT towers used in creation of LILO of 400 kV SS Sector 72 Gurugram (PGCIL) and 220 kV SS Sector 72 Gurugram (HVPNL) at 220 kV SS Sector-12 II Gurugram, Haryana",
+    "scope": "NBT tower civil foundation work / piling job",
+    "dia": "1000 / 1200 / 1500 MM DIA",
+    "client": "Bajel Projects Ltd",
+    "completed": "28 Feb 2024",
+    "status": "Work Completed"
   },
   {
-    "Heading": "Construction of Viaduct Work Boring, Drilling Vertical Bore by Hydraulic Rig Machine up to 25M Depth",
-    "Client": "H.G. Infra Engineering Ltd",
-    "Scope": "Piling Job with Hydraulic Rig Machine",
-    "Dia": "1200 MM DIA",
-    "Duration": "29 Nov 2023 to 18 Jul 2024",
-    "Value": "₹ 25,000,000",
-    "Status": "Work Completed"
+    "sno": 10,
+    "name": "Construction of 1200 mm pile viaduct, boring: drilling vertical bore (by hydraulic rig machine) up to 25 m depth",
+    "scope": "Piling job with hydraulic rig machine",
+    "dia": "1200 MM DIA",
+    "client": "H.G Infra Engineering Ltd.",
+    "completed": "18 Jul 2024",
+    "status": "Work Completed"
   },
   {
-    "Heading": "Construction of 220KV Monopoles Line in Becharaji, Mehsana, Gujarat",
-    "Client": "Bajel Projects Ltd",
-    "Scope": "Monopoles Foundation Job",
-    "Dia": "3000/3200/3500/4500 MM Dia",
-    "Duration": "30 Dec 2023 to 26 Mar 2024",
-    "Value": "₹ 25,500,000",
-    "Status": "Work Completed"
+    "sno": 11,
+    "name": "Construction of 220 kV monopoles, Torrent Power, at Beccahraji, Meshsana, Gujarat",
+    "scope": "Monopoles foundation job",
+    "dia": "3000 / 3200 / 3500 / 4500 MM DIA",
+    "client": "Bajel Projects Ltd",
+    "completed": "26 Mar 2024",
+    "status": "Work Completed"
   },
   {
-    "Heading": "PGCIL Maharanibagh 400 KV D/C line at Maharanibagh S/S and extension of above LILO section from Maharanibagh up to Narela S/S to form 2x400 KV D/C Maharanibagh-Narela Line-Pile Foundation Work",
-    "Client": "Bajel Projects Ltd",
-    "Scope": "Pile Foundation",
-    "Dia": "1200 MM DIA",
-    "Duration": "15 May 2024 to 26 Jun 2024",
-    "Value": "₹ 7,500,000",
-    "Status": "Work Completed"
+    "sno": 12,
+    "name": "PGCIL Maharanibagh 400 kV D/C line at Maharanibagh S/S and extension of above LILO section from Maharanibagh up to Narela S/S to form 2x400 kV D/C Maharanibagh-Narela Line - pile foundation work",
+    "scope": "Pile foundation",
+    "dia": "1200 MM DIA",
+    "client": "Bajel Projects Ltd",
+    "completed": "26 Jun 2024",
+    "status": "Work Completed"
   },
   {
-    "Heading": "Development of Six Lane Access Central Highway from Gogwan Jalalpur (Shamli) to Ranipur Barsi(Saharanpur) (from Ch. (-00+600 to 45+500) of Shamli-Ambala section [NH344GM] of Bareilly-Ludhiana Economic Corridor on EPC Mode under Bharatmala Pariyojana. Phase-1 in the State of Uttar Pradesh (Package-1)",
-    "Client": "Raj Shyama Constructions Pvt Ltd",
-    "Scope": "Piling Job with Hydraulic Rig Machine",
-    "Dia": "1200 MM DIA",
-    "Duration": "10 Jul 2024 to 17 Nov 2024",
-    "Value": "₹ 5,000,000",
-    "Status": "Work Completed"
+    "sno": 13,
+    "name": "Development of six lane access control highways from Gogwan Jalalpur (Shamli) to Ranipur Barsi (Saharanpur) (from Ch. (-00+600 to 45+500) of Shamli-Ambala section [NH344GM] of Bareilly-Ludhiana Economic Corridor on EPC mode under Bharatmala Pariyojana Phase-1 in the State of Uttar Pradesh (Package-1)",
+    "scope": "Piling job with hydraulic rig machine",
+    "dia": "1200 MM DIA",
+    "client": "Raj Shyama Constructions Pvt. Ltd.",
+    "completed": "17 Nov 2024",
+    "status": "Work Completed"
   },
   {
-    "Heading": "Piling work of Monopoles at Sector 5 Sohana, Haryana Tathastu II",
-    "Client": "Ganga Realty Pvt. Ltd",
-    "Scope": "Monopoles Foundation & Erection Job",
-    "Dia": "2000 MM DIA 1700 MM DIA 2200 MM DIA 2600 MM DIA",
-    "Duration": "5 January 2025",
-    "Value": "₹ 3,000,000",
-    "Status": "Under Progress"
+    "sno": 14,
+    "name": "Piling work of monopiles at Sector-5 Sohna, Haryana, Tathastu II",
+    "scope": "Monopoles foundation & monopoles erection job",
+    "dia": "2000 MM DIA, 1700 MM DIA, 2200 MM DIA, 2600 MM DIA",
+    "client": "Ganga Realty Pvt. Ltd",
+    "completed": "8 May 2026",
+    "status": "Work Completed"
   },
   {
-    "Heading": "Execution of Monopole Works",
-    "Client": "Ayana Renewable Power Private Limited",
-    "Scope": "Monopoles Foundation & Erection Job",
-    "Dia": "3000 MM DIA",
-    "Duration": "3 Mar 2025 to 31 March 2025",
-    "Value": "₹ 2,200,000",
-    "Status": "Work Completed"
+    "sno": 15,
+    "name": "Monopole works – 225 MWp Hindalco Solar Power Project, Gujarat (220 kV DC CT Pole Type and 220 kV CT Pole Type)",
+    "scope": "Monopoles foundation & monopoles erection job",
+    "dia": "3000 MM DIA",
+    "client": "Ayana Renewable Power Private Limited",
+    "completed": "31 Mar 2025",
+    "status": "Work Completed"
   },
   {
-    "Heading": "Construction of 400KV Monopoles Line in Greater Noida, U.P.",
-    "Client": "Tata Projects/ Bajel Projects Ltd",
-    "Scope": "Monopoles Foundation Job",
-    "Dia": "2500 MM DIA 2800 MM DIA 3400 MM DIA 3600 MM DIA",
-    "Duration": "6 Mar 2025",
-    "Value": "₹ 5,000,000",
-    "Status": "Under Progress"
+    "sno": 16,
+    "name": "Construction of 400 kV D/C Jalpura–Khurja Twin HTLS Transmission Line",
+    "scope": "Monopoles foundation job",
+    "dia": "2500 MM DIA, 2800 MM DIA, 3400 MM DIA, 3600 MM DIA",
+    "client": "Tata Projects / Bajel Project Ltd",
+    "completed": "14 May 2026",
+    "status": "Work Completed"
   },
   {
-    "Heading": "Construction of 132KV Monopoles Line Raipur",
-    "Client": "Powersol Engineers & Consultants Pvt Ltd",
-    "Scope": "Monopoles Foundation Job",
-    "Dia": "3000 MM DIA",
-    "Duration": "27 May 2025 to 8 Aug 2025",
-    "Value": "₹ 4,000,000",
-    "Status": "Work Completed"
+    "sno": 17,
+    "name": "132 kV monopoles for construction of 132 kV EHV line for providing additional 132 kV connectivity to 132 kV S/s Siltara–II from 220/132 kV S/s Kuthrel (Dharsiva) using 4 nos monopoles in respect of M/s Godawari Power & Ispat Ltd. (16 km approx)",
+    "scope": "Monopoles foundation job",
+    "dia": "3000 MM DIA",
+    "client": "Powersol Engineers & Consultants Pvt. Ltd.",
+    "completed": "15 Jul 2025",
+    "status": "Work Completed"
   },
   {
-    "Heading": "The Prestige City, Indirapuram, Ghaziabad, Uttar Pradesh",
-    "Client": "Kalpataru Projects International Limited",
-    "Scope": "Pile Chipping Job",
-    "Dia": "1000/1200/1500 MM DIA",
-    "Duration": "5 Nov 2025",
-    "Value": "₹ 800,000",
-    "Status": "Under Progress"
+    "sno": 18,
+    "name": "Agra Metro AGCC-07 | 8 mm liner punching using vibro hammer up to 25 m depth at Major Yamuna River Bridge, Ram Bagh (L&T)",
+    "scope": "Liner driving with vibro hammer up to the depth of 25 meters",
+    "dia": "1500 MM DIA",
+    "client": "Larsen & Toubro Ltd",
+    "completed": "3 Jun 2026",
+    "status": "Work Completed"
   },
   {
-    "Heading": "8 MM liner driving at Water Works, Major Yamuna Bridge, Agra Metro AGCC-07 for L&T, including mobilization, installation, depth driving",
-    "Client": "Larsen & Toubro Ltd",
-    "Scope": "Liner driving with Vibro Hammer up to the depth of 20 meters",
-    "Dia": "1500 MM DIA",
-    "Duration": "1 Dec 2025",
-    "Value": "₹ 5,000,000",
-    "Status": "Under Progress"
+    "sno": 19,
+    "name": "Executive Engineer (Pl), PTCUL, Selaqui. Power Transmission Corporation of Uttarakhand Ltd, 220/33 kV GIS substation, Selaqui Industrial Area, Shankerpur, Hakumatpur, Dehradun, Uttarakhand",
+    "scope": "Monopoles foundation & monopoles erection job",
+    "dia": "2500 MM DIA",
+    "client": "Rajesh Power Services Ltd",
+    "completed": "6 Feb 2026",
+    "status": "Work Completed"
   },
   {
-    "Heading": "Executive Engineer(Pl), PTCUL, Selaqui Power Transmission Corporation of Uttarakhand Limited 220/33kV GIS substation, Selaqui Industrial Area, Shankerpur, Hakumatpur, Dehradun Uttarakhand",
-    "Client": "Rajesh Power Services Ltd",
-    "Scope": "Monopoles Foundation and Erection Job",
-    "Dia": "2500 MM DIA",
-    "Duration": "10 Dec 2025",
-    "Value": "₹ 1,550,000",
-    "Status": "Work Completed"
+    "sno": 20,
+    "name": "132/33 kV Panchvati GIS Substation along with associated feeder bays and 5 km monopole transmission line with embedded type foundation",
+    "scope": "Monopoles foundation & monopoles erection job",
+    "dia": "1500 MM / 1600 MM DIA",
+    "client": "Suresh Techno Electro INDIA LLP",
+    "completed": "Ongoing",
+    "status": "Under Progress"
+  },
+  {
+    "sno": 21,
+    "name": "250 MW ACME Surya Power Fatehgarh-II – 33 kV, 16 km monopole transmission line, Jaisalmer, Rajasthan / 320 MW ACME Sun Power Fatehgarh-II – 33 kV multi-circuit monopole transmission line with 2000 and 2500 mm rock pile foundations, Jaisalmer, Rajasthan / Total executed scope – 22 km of 33 kV monopole transmission line in hard rock strata",
+    "scope": "Monopoles foundation & monopoles erection job",
+    "dia": "2000 MM / 2500 MM DIA",
+    "client": "ACME Solar Holdings Ltd",
+    "completed": "Ongoing",
+    "status": "Ongoing"
   }
 ]
