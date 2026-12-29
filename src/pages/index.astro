@@ -1,17 +1,49 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Hero from "../components/modern/Hero.astro";
+import MonopoleErection from "../components/modern/MonopoleErection.astro";
 import About from "../components/modern/About.astro";
 import Services from "../components/modern/Services.astro";
+import InAction from "../components/modern/InAction.astro";
+import Resources from "../components/modern/Resources.astro";
 import Clients from "../components/modern/Clients.astro";
 import CTA from "../components/modern/CTA.astro";
 ---
 
-<Layout title="Dwizzy Infra: Construction and Infrastructure Company in India" description="Dwizzy Infra is a trusted infrastructure and construction partner specializing in heavy civil and power transmission projects. We take pride in delivering excellence across roads, bridges, metro lines, monopole erection, pile foundations, and special cage construction.">
+<Layout
+	title="Dwizzy Infra: Construction and Infrastructure Company in India"
+	description="Dwizzy Infra is a trusted infrastructure and construction partner specializing in heavy civil and power transmission projects. We take pride in delivering excellence across roads, bridges, metro lines, monopole erection, pile foundations, and special cage construction."
+>
 	<main>
 		<Hero />
-		<About />
+		<MonopoleErection />
 		<Services />
+		<About />
+		<section class="bg-white py-16 lg:py-24">
+			<div class="mx-auto grid max-w-site items-center gap-10 px-4 lg:grid-cols-2 lg:px-6">
+				<div>
+					<p class="text-xs font-semibold uppercase tracking-[0.22em] text-primary">Project highlight</p>
+					<h2 class="mt-3 text-3xl font-semibold text-ink md:text-4xl">PSPCL Ludhiana 66 kV steel caisson pilot</h2>
+					<p class="mt-5 text-base leading-relaxed text-steel">
+						This was India’s first pilot using steel caisson technology driven with a vibro hammer. We completed foundation, erection, and stringing at AP15/0, Jassian Village, in 8 hours 30 minutes, as noted in Bajaj Electricals’ appreciation letter.
+					</p>
+					<p class="mt-4 text-sm text-steel">Client: Punjab State Power Corporation Ltd (PSPCL) / Bajaj Electricals</p>
+					<a href="/projects/" class="mt-7 inline-flex text-sm font-semibold uppercase tracking-wider text-primary hover:text-ink">See the project list →</a>
+				</div>
+				<div class="aspect-[4/3] overflow-hidden bg-sand">
+					<img
+						src="/photos/steel-caisson-monopole-foundation-pspcl-ludhiana.webp"
+						alt="Steel caisson monopole foundation being installed on the PSPCL Ludhiana project"
+						class="photo-cover"
+						width="1021"
+						height="1280"
+						loading="lazy"
+					/>
+				</div>
+			</div>
+		</section>
+		<InAction />
+		<Resources />
 		<Clients />
 		<CTA />
 	</main>

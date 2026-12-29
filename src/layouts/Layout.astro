@@ -18,7 +18,6 @@ import Footer from "../components/modern/Footer.astro";
 <!doctype html>
 <html lang="en">
 	<head>
-		<!-- Google tag (gtag.js) -->
 		<script
 			is:inline
 			async
@@ -39,85 +38,73 @@ import Footer from "../components/modern/Footer.astro";
 		/>
 		<meta charset="UTF-8" />
 		<meta name="description" content={description} />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="canonical" href={canonicalURL} />
 		<style>
-			:root {
-				--site-scale: 0.8;
+			@font-face {
+				font-family: "Poppins";
+				font-style: normal;
+				font-weight: 300;
+				font-display: swap;
+				src: url("/fonts/Poppins-Light.woff2") format("woff2");
+			}
+			@font-face {
+				font-family: "Poppins";
+				font-style: normal;
+				font-weight: 400;
+				font-display: swap;
+				src: url("/fonts/Poppins-Regular.woff2") format("woff2");
+			}
+			@font-face {
+				font-family: "Poppins";
+				font-style: normal;
+				font-weight: 500;
+				font-display: swap;
+				src: url("/fonts/Poppins-Medium.woff2") format("woff2");
+			}
+			@font-face {
+				font-family: "Poppins";
+				font-style: normal;
+				font-weight: 600;
+				font-display: swap;
+				src: url("/fonts/Poppins-SemiBold.woff2") format("woff2");
+			}
+			@font-face {
+				font-family: "Poppins";
+				font-style: normal;
+				font-weight: 700;
+				font-display: swap;
+				src: url("/fonts/Poppins-Bold.woff2") format("woff2");
 			}
 
-			 @font-face {
-        font-family: 'Poppins';
-        font-style: normal;
-        font-weight: 300;
-        font-display: swap;
-        src: url('/fonts/Poppins-Light.woff2') format('woff2');
-    }
-    
-    @font-face {
-        font-family: 'Poppins';
-        font-style: normal;
-        font-weight: 400;
-        font-display: swap;
-        src: url('/fonts/Poppins-Regular.woff2') format('woff2');
-    }
-    
-    @font-face {
-        font-family: 'Poppins';
-        font-style: normal;
-        font-weight: 500;
-        font-display: swap;
-        src: url('/fonts/Poppins-Medium.woff2') format('woff2');
-    }
-    
-    @font-face {
-        font-family: 'Poppins';
-        font-style: normal;
-        font-weight: 600;
-        font-display: swap;
-        src: url('/fonts/Poppins-SemiBold.woff2') format('woff2');
-    }
-    
-    @font-face {
-        font-family: 'Poppins';
-        font-style: normal;
-        font-weight: 700;
-        font-display: swap;
-        src: url('/fonts/Poppins-Bold.woff2') format('woff2');
-    }
-			:root {
-				--primary-color: #ff5525;
-				--primary-dark: #e04515;
-				--secondary-color: #000000;
-				--text-gray: #888883;
-			}
-
-			/* Enhanced smooth scrolling for the entire site */
 			html {
 				scroll-behavior: smooth;
 				overflow-x: hidden;
 			}
 
 			body {
-				scroll-behavior: smooth;
-				zoom: var(--site-scale);
+				margin: 0;
+				background: #fff;
+				color: #12171c;
+				font-family: Poppins, sans-serif;
 			}
 
-			@supports not (zoom: 1) {
-				body {
-					transform: scale(var(--site-scale));
-					transform-origin: top left;
-					width: calc(100% / var(--site-scale));
-				}
-			}
-
-			/* Smooth scrolling for anchor links with navbar offset */
 			* {
-				scroll-margin-top: 100px;
+				scroll-margin-top: 96px;
 			}
 
-			/* Respect user's motion preferences for accessibility */
+			img {
+				max-width: 100%;
+			}
+
+			.photo-cover {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				object-position: center;
+			}
+
 			@media (prefers-reduced-motion: reduce) {
 				*,
 				*::before,
@@ -126,39 +113,6 @@ import Footer from "../components/modern/Footer.astro";
 					animation-iteration-count: 1 !important;
 					transition-duration: 0.01ms !important;
 					scroll-behavior: auto !important;
-				}
-			}
-
-			.whatsapp-float {
-				animation: whatsapp-shake-loop 6s ease-in-out infinite;
-			}
-
-			@keyframes whatsapp-shake-loop {
-				0%,
-				35% {
-					transform: rotate(0deg);
-				}
-
-				3%,
-				9%,
-				15%,
-				21%,
-				27%,
-				33% {
-					transform: rotate(10deg);
-				}
-
-				6%,
-				12%,
-				18%,
-				24%,
-				30% {
-					transform: rotate(-10deg);
-				}
-
-				36%,
-				100% {
-					transform: rotate(0deg);
 				}
 			}
 		</style>
@@ -174,7 +128,7 @@ import Footer from "../components/modern/Footer.astro";
 			target="_blank"
 			rel="noopener noreferrer"
 			aria-label="Chat on WhatsApp"
-			class="whatsapp-float fixed bottom-6 right-6 z-[70] flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_24px_rgba(37,211,102,0.45)] transition-transform duration-300 hover:scale-110 focus:outline-none focus:ring-2 focus:ring-[#25D366] focus:ring-offset-2"
+			class="fixed bottom-5 right-5 z-[70] flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform duration-300 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-[#25D366] focus:ring-offset-2"
 		>
 			<svg
 				xmlns="http://www.w3.org/2000/svg"
@@ -188,5 +142,14 @@ import Footer from "../components/modern/Footer.astro";
 				></path>
 			</svg>
 		</a>
+		<script>
+			const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+			document.querySelectorAll<HTMLVideoElement>("video.site-loop").forEach((video) => {
+				if (reduceMotion.matches) {
+					video.removeAttribute("autoplay");
+					video.pause();
+				}
+			});
+		</script>
 	</body>
 </html>
