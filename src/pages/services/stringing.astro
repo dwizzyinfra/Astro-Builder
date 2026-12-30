@@ -1,0 +1,127 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PageHero from "../../components/modern/PageHero.astro";
+import CTA from "../../components/modern/CTA.astro";
+import RelatedArticles from "../../components/modern/RelatedArticles.astro";
+import ServiceFaq from "../../components/modern/ServiceFaq.astro";
+import ServiceContact from "../../components/modern/ServiceContact.astro";
+import { faqJsonLd, serviceJsonLd } from "../../lib/seo";
+
+const faqs = [
+	{
+		question: "What stringing work do you carry out?",
+		answer:
+			"Where the contract includes stringing, we install conductor, earth wire, and OPGW on transmission lines.",
+	},
+	{
+		question: "Which voltages do you cover?",
+		answer:
+			"We carry out transmission line work from 33 kV to 765 kV, Pan India, including stringing where it is part of the contract.",
+	},
+	{
+		question: "Can stringing follow monopole erection?",
+		answer:
+			"Yes, where stringing is included in the contract. We also erect monopoles, lattice towers, and NBT towers.",
+	},
+	{
+		question: "How do we request a stringing quote?",
+		answer:
+			"Call +91 9217762100 or email info@dwizzyinfra.com with the project location, line voltage, and drawings.",
+	},
+];
+
+const stringingSchema = serviceJsonLd({
+	name: "Transmission line stringing",
+	description:
+		"Transmission line stringing and conductor stringing from 33-765 kV, Pan India, including conductor, earth wire, and OPGW where the contract includes stringing.",
+	url: "/services/stringing/",
+	serviceType: "Transmission line stringing contractor",
+});
+---
+
+<Layout
+	title="Transmission Line Stringing India | Dwizzy Infra"
+	description="Transmission line stringing and conductor stringing from 33-765 kV, Pan India. ISO 9001:2015. Call Dwizzy Infra on +91 9217762100."
+	image="/photos/owner2/twin-monopoles-crossarms-insulators.webp"
+	breadcrumbs={[
+		{ name: "Home", href: "/" },
+		{ name: "Services", href: "/services/" },
+		{ name: "Stringing", href: "/services/stringing/" },
+	]}
+	jsonLd={[stringingSchema, faqJsonLd(faqs)]}
+>
+	<main>
+		<PageHero
+			eyebrow="Power transmission"
+			title="Transmission line stringing contractor in India"
+			description="Conductor stringing, earth wire, and OPGW for transmission lines from 33-765 kV, Pan India."
+			image="/photos/owner2/twin-monopoles-crossarms-insulators.webp"
+			imageAlt="Twin transmission line monopoles with crossarms and insulators"
+			imageWidth={739}
+			imageHeight={1600}
+		/>
+
+		<section class="bg-white py-16">
+			<div class="mx-auto grid max-w-site items-center gap-10 px-4 lg:grid-cols-2 lg:px-6">
+				<div>
+					<p class="text-xs font-semibold uppercase tracking-[0.22em] text-primary">Stringing</p>
+					<h2 class="mt-3 text-3xl font-semibold">Conductor stringing for transmission lines</h2>
+					<p class="mt-5 leading-relaxed text-steel">
+						Dwizzy Infra Private Limited carries out transmission line stringing where the contract includes it. We install conductor, earth wire, and OPGW. Our transmission line work covers 33-765 kV, Pan India, from the registered office at C2-36, KA-323, Sector-12, Pratap Vihar, Ghaziabad, Uttar Pradesh 201009.
+					</p>
+					<p class="mt-4 leading-relaxed text-steel">
+						Dwizzy Infra is ISO 9001:2015 certified and has completed 60+ projects. Stringing sits alongside <a href="/services/monopole-erection/" class="font-semibold text-primary hover:text-ink">monopole erection</a>, <a href="/services/monopole-foundation/" class="font-semibold text-primary hover:text-ink">monopole foundation</a>, and our <a href="/services/transmission-line/" class="font-semibold text-primary hover:text-ink">power transmission line</a> work. <a href="/contact/" class="font-semibold text-primary hover:text-ink">Contact Dwizzy Infra</a> on +91 9217762100 or at info@dwizzyinfra.com.
+					</p>
+				</div>
+				<div class="flex aspect-[4/3] items-center justify-center overflow-hidden bg-sand">
+					<img
+						src="/photos/owner3/completed-monopole-four-crossarms-field.webp"
+						alt="Completed transmission line monopole with crossarms standing in a field"
+						class="h-auto max-h-full w-auto max-w-full object-contain"
+						width="1200"
+						height="1600"
+						loading="lazy"
+					/>
+				</div>
+			</div>
+		</section>
+
+		<section class="bg-sand py-16">
+			<div class="mx-auto max-w-site px-4 lg:px-6">
+				<p class="text-xs font-semibold uppercase tracking-[0.22em] text-primary">Scope</p>
+				<h2 class="mt-3 text-3xl font-semibold">Stringing on monopole transmission lines</h2>
+				<div class="mt-8 grid gap-6 md:grid-cols-2">
+					<article class="bg-white p-6">
+						<h3 class="text-xl font-semibold">Conductor, earth wire, and OPGW</h3>
+						<p class="mt-3 text-sm leading-relaxed text-steel">
+							Where the contract includes stringing, we install conductor, earth wire, and OPGW.
+						</p>
+					</article>
+					<article class="bg-white p-6">
+						<h3 class="text-xl font-semibold">After erection</h3>
+						<p class="mt-3 text-sm leading-relaxed text-steel">
+							Stringing can follow monopole erection when it is part of the contract. See <a href="/services/power-transmission/" class="font-semibold text-primary hover:text-ink">monopole contractor</a> for the wider transmission scope.
+						</p>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<section class="bg-white py-16">
+			<div class="mx-auto max-w-3xl px-4 lg:px-6">
+				<h2 class="mb-8 text-center text-3xl font-semibold">Frequently asked questions</h2>
+				<ServiceFaq faqs={faqs} idPrefix="stringing" />
+			</div>
+		</section>
+
+		<ServiceContact heading="Discuss a transmission line stringing project" />
+
+		<RelatedArticles
+			articles={[
+				{ href: "/blog/monopole-erection-process/", title: "How monopole erection works, step by step" },
+				{ href: "/blog/monopole-vs-lattice-tower/", title: "Monopole vs lattice tower" },
+			]}
+		/>
+		<CTA />
+	</main>
+</Layout>
