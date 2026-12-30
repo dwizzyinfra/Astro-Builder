@@ -4,12 +4,12 @@ import PageHero from "../components/modern/PageHero.astro";
 
 const whatsappHref =
 	"https://wa.me/919217762100?text=" +
-	encodeURIComponent("Hi Dwizzy Infra, I want to apply for a site role. Please find my details.");
+	encodeURIComponent("Hi Dwizzy Infra, I would like to send my CV.");
 ---
 
 <Layout
-	title="Careers | Site Engineers, Supervisors and Linemen | Dwizzy Infra"
-	description="Dwizzy Infra accepts applications for site engineers, supervisors, and linemen. Apply by WhatsApp or email to the Ghaziabad office."
+	title="Careers | Dwizzy Infra Private Limited"
+	description="Work with Dwizzy Infra on transmission and monopole projects across India. ISO 9001:2015 company. Send your CV to info@dwizzyinfra.com or WhatsApp +91 9217762100."
 	image="/photos/workers-safety-gear-inspection-roadside.webp"
 	breadcrumbs={[
 		{ name: "Home", href: "/" },
@@ -20,7 +20,7 @@ const whatsappHref =
 		<PageHero
 			eyebrow="Work with us"
 			title="Careers"
-			description="General openings for site engineers, supervisors, and linemen on transmission, foundation, and piling work."
+			description="Transmission and monopole projects across India, from an ISO 9001:2015 company."
 			image="/photos/site-team-safety-briefing-hi-vis.webp"
 			imageAlt="Safety training session in a classroom"
 			imageWidth={1280}
@@ -28,28 +28,24 @@ const whatsappHref =
 		/>
 		<section class="bg-white py-16">
 			<div class="mx-auto max-w-3xl px-4 lg:px-6">
-				<h2 class="text-3xl font-semibold">Current openings</h2>
+				<h2 class="text-3xl font-semibold">Why work at Dwizzy Infra</h2>
 				<p class="mt-4 leading-relaxed text-steel">
-					Dwizzy Infra Private Limited takes applications for site roles on power transmission, monopole foundation and erection, and pile foundation projects. The company works Pan India from its registered office in Ghaziabad.
+					Dwizzy Infra Private Limited works on transmission and monopole projects across India, including foundations, erection, and related site work. The company is ISO 9001:2015 certified and works Pan India from its registered office in Ghaziabad.
 				</p>
-				<ul class="mt-6 list-disc space-y-2 pl-6 text-steel">
-					<li>Site engineers</li>
-					<li>Supervisors</li>
-					<li>Linemen</li>
-				</ul>
-				<p class="mt-6 leading-relaxed text-steel">
-					Send your name, the role you are applying for, your location, and a short note on relevant site experience. Do not send documents that you do not want shared by email or WhatsApp.
+				<h2 class="mt-10 text-3xl font-semibold">Send your CV</h2>
+				<p class="mt-4 leading-relaxed text-steel">
+					Send your CV to <a href="mailto:info@dwizzyinfra.com?subject=CV" class="font-semibold text-primary hover:text-ink">info@dwizzyinfra.com</a> or WhatsApp <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="font-semibold text-primary hover:text-ink">+91 9217762100</a>.
 				</p>
 				<div class="mt-8 flex flex-col gap-3 sm:flex-row">
 					<a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="bg-[#25D366] px-7 py-3 text-center text-sm font-semibold uppercase tracking-wider text-white hover:bg-ink">
-						Apply on WhatsApp
+						WhatsApp CV
 					</a>
-					<a href="mailto:info@dwizzyinfra.com?subject=Career%20application" class="border border-ink px-7 py-3 text-center text-sm font-semibold uppercase tracking-wider text-ink hover:bg-ink hover:text-white">
-						Email info@dwizzyinfra.com
+					<a href="mailto:info@dwizzyinfra.com?subject=CV" class="border border-ink px-7 py-3 text-center text-sm font-semibold uppercase tracking-wider text-ink hover:bg-ink hover:text-white">
+						Email CV
 					</a>
 				</div>
 				<p class="mt-6 text-sm text-steel">
-					Office: C2-36, KA-323, Sector-12, Pratap Vihar, Ghaziabad, Uttar Pradesh 201009. Phone: +91 9217762100.
+					Office: C2-36, KA-323, Sector-12, Pratap Vihar, Ghaziabad, Uttar Pradesh 201009.
 				</p>
 			</div>
 		</section>
