@@ -24,6 +24,7 @@ export const company = {
 		"https://www.facebook.com/profile.php?id=61598416914002",
 		"https://www.linkedin.com/company/dwizzy-infra/",
 		"https://www.instagram.com/dwizzy_infra/",
+		"https://www.indiamart.com/dwizzyinfra/",
 	],
 	description:
 		"Power transmission and pile foundation contractor working Pan India: monopole foundation and erection from 33–765 kV, lattice and NBT tower foundation and erection, transmission line stringing, pile foundations, DMC piling, sheet piling, rock anchoring, pile load testing, and heavy civil works.",
@@ -148,9 +149,7 @@ export const sitemapPaths = [
 	"/blog/pile-load-testing-guide/",
 	"/blog/monopole-vs-lattice-tower/",
 	"/blog/monopole-erection-process/",
-	"/blog/benefits-of-monopole-towers-for-power-transmission/",
 	"/blog/monopole-towers-complete-guide/",
-	"/blog/monopole-erection-guide/",
 	"/blog/monopole-foundation-transmission-line-india/",
 	"/contact/",
 	"/privacyPolicy/",
