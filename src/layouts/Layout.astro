@@ -1,6 +1,7 @@
 ---
 import Navbar from "../components/modern/Navbar.astro";
 import Footer from "../components/modern/Footer.astro";
+import MonopoleLinks from "../components/modern/MonopoleLinks.astro";
 import {
 	DEFAULT_OG_IMAGE,
 	SITE_NAME,
@@ -20,6 +21,7 @@ interface Props {
 	jsonLd?: unknown;
 	noindex?: boolean;
 	publishedTime?: string;
+	monopoleLinks?: boolean;
 }
 
 const {
@@ -31,6 +33,7 @@ const {
 	jsonLd,
 	noindex = false,
 	publishedTime,
+	monopoleLinks = false,
 } = Astro.props;
 
 const canonicalURL = canonicalUrl(Astro.url.pathname);
@@ -184,6 +187,7 @@ const whatsappLink = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
 	<body class="m-0 bg-white pb-16 font-poppins overflow-x-hidden md:pb-0">
 		<Navbar />
 		<slot />
+		{monopoleLinks && <MonopoleLinks />}
 		<Footer />
 		<div class="fixed inset-x-0 bottom-0 z-[80] grid grid-cols-2 md:hidden">
 			<a href="tel:+919217762100" class="bg-primary py-3 text-center text-sm font-semibold uppercase tracking-wider text-white">
