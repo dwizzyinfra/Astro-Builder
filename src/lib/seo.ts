@@ -132,7 +132,7 @@ export const sitemapPaths = [
 	"/",
 	"/about/",
 	"/services/",
-	"/services/power-transmission/",
+	"/services/monopole-contractor/",
 	"/services/transmission-line/",
 	"/services/monopole-erection/",
 	"/services/monopole-foundation/",
