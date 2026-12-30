@@ -38,7 +38,7 @@ const structuredData = {
         name: "Dwizzy Infra",
         logo: {
             "@type": "ImageObject",
-            url: "https://dwizzyinfra.com/icon.webp",
+            url: "https://dwizzyinfra.com/photos/logos/logo-dwizzy-infra.png",
         },
     },
     mainEntityOfPage: {
@@ -49,8 +49,16 @@ const structuredData = {
 ---
 
 <Layout
-    title={`${post.title} - Dwizzy Infra Blog`}
-    description={post.description}
+    title="Monopole Erection Guide | Dwizzy Infra"
+    description="What monopole erection involves, why it matters for power infrastructure, and the main installation steps on site."
+    image="/photos/owner2/crane-lifting-monopole-top-section.webp"
+    ogType="article"
+    publishedTime={post.date}
+    breadcrumbs={[
+        { name: "Home", href: "/" },
+        { name: "Blog", href: "/blog/" },
+        { name: post.title, href: `/blog/monopole-erection-guide/` },
+    ]}
 >
     <!-- Structured Data for SEO -->
     <script
@@ -63,7 +71,7 @@ const structuredData = {
         <section class="relative bg-black text-white py-20 overflow-hidden">
             <img
                 src="/photos/owner2/crane-lifting-monopole-top-section.webp"
-                alt=""
+                alt="Crane lifting a monopole top section against a blue sky"
                 width="739"
                 height="1600"
                 class="absolute left-1/2 top-1/2 h-auto max-h-full w-auto max-w-full -translate-x-1/2 -translate-y-1/2 object-contain opacity-60"
@@ -240,9 +248,7 @@ const structuredData = {
                             critical component that ensures these systems
                             function efficiently is the monopole tower. Whether
                             you are a civil engineer, project manager, or
-                            infrastructure developer, understanding monopole
-                            erection is essential for safe and long-lasting
-                            projects. In this guide, we'll break down what
+                            infrastructure developer, understanding <a href="/services/power-transmission/#erection-work" class="text-primary underline">monopole erection</a> is essential for safe and long-lasting projects. In this guide, we'll break down what
                             monopole erection involves, why it matters, and how
                             proper installation can make all the difference.
                         </p>
@@ -318,10 +324,7 @@ const structuredData = {
                             class="bg-gray-50 border-l-4 border-primary p-8 my-10"
                         >
                             <p class="text-xl text-gray-800 font-medium">
-                                <strong>Success Story:</strong> Dwizzy Infra successfully
-                                completed over 50 monopole projects for clients like
-                                L&T and Afcons, achieving 100% client satisfaction
-                                with no downtime reported.
+                                <strong>Project experience:</strong> Dwizzy Infra has completed monopole work for clients including L&amp;T and Afcons.
                             </p>
                         </div>
 
@@ -345,8 +348,7 @@ const structuredData = {
                         </h3>
 
                         <p class="text-gray-700 leading-relaxed mb-6">
-                            Pile foundations or reinforced concrete bases are
-                            installed depending on soil conditions and tower
+                            <a href="/services/pile-foundation/" class="text-primary underline">Pile foundations</a> or reinforced concrete bases are installed depending on soil conditions and tower
                             height.
                         </p>
 

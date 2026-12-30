@@ -38,7 +38,7 @@ const structuredData = {
         name: "Dwizzy Infra",
         logo: {
             "@type": "ImageObject",
-            url: "https://dwizzyinfra.com/icon.webp",
+            url: "https://dwizzyinfra.com/photos/logos/logo-dwizzy-infra.png",
         },
     },
     mainEntityOfPage: {
@@ -49,8 +49,16 @@ const structuredData = {
 ---
 
 <Layout
-    title={post.title}
-    description={post.description}
+    title="Pile Foundation Benefits in Construction"
+    description="Learn how pile foundations transfer load on weak soils, including durability, lateral resistance, and difficult ground profiles."
+    image="/photos/owner/well-foundation-workers-overhead.webp"
+    ogType="article"
+    publishedTime={post.date}
+    breadcrumbs={[
+        { name: "Home", href: "/" },
+        { name: "Blog", href: "/blog/" },
+        { name: post.title, href: `/blog/benefits-of-piling-foundations-in-construction-projects/` },
+    ]}
 >
     <!-- Structured Data for SEO -->
     <script
@@ -63,7 +71,7 @@ const structuredData = {
         <section class="relative bg-black text-white py-20 overflow-hidden">
             <img
                 src="/photos/owner/well-foundation-workers-overhead.webp"
-                alt=""
+                alt="Workers inside a circular well foundation seen from above"
                 width="1280"
                 height="576"
                 class="absolute left-1/2 top-1/2 h-auto max-h-full w-auto max-w-full -translate-x-1/2 -translate-y-1/2 object-contain opacity-60"
@@ -235,7 +243,7 @@ const structuredData = {
                             Piling foundations are a critical structural solution for engineers and project owners building on weak, waterlogged, or heavily loaded ground. When surface soils cannot safely bear a structure's weight, deep foundations transfer loads to stronger strata far below ground level.
                         </p>
                         <p class="text-gray-700 leading-relaxed mb-6">
-                            This article explains the key benefits of pile foundations, the ground conditions that make them necessary, and what engineers and project managers should know before specifying them.
+                            This article explains the key benefits of <a href="/services/pile-foundation/" class="text-primary underline">pile foundations</a>, the ground conditions that make them necessary, and what engineers and project managers should know before specifying them.
                         </p>
 
                         <h2 class="text-3xl font-bold text-black mt-12 mb-6">
@@ -279,7 +287,7 @@ const structuredData = {
                             Large-diameter bored piles or steel H-piles can carry axial loads of several hundred tonnes per pile. Shallow foundations simply cannot match this capacity.
                         </p>
                         <p class="text-gray-700 leading-relaxed mb-6">
-                            Infrastructure like power transmission towers, highway bridges, and large-span industrial sheds demands foundations that handle both vertical loads and lateral forces from wind and seismic activity. Piling systems are engineered to meet these combined demands reliably.
+                            Infrastructure like <a href="/services/power-transmission/" class="text-primary underline">power transmission</a> towers, highway bridges, and large-span industrial sheds demands foundations that handle both vertical loads and lateral forces from wind and seismic activity. Piling systems are engineered to meet these combined demands reliably.
                         </p>
 
                         <h3 class="text-2xl font-bold text-black mt-8 mb-4">

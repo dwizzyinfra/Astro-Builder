@@ -2,7 +2,14 @@
 import Layout from "../layouts/Layout.astro";
 ---
 
-<Layout title="Terms and Conditions - Dwizzy Infra" description="Review the terms and conditions for using the Dwizzy Infra website and services.">
+<Layout
+	title="Terms and Conditions | Dwizzy Infra"
+	description="Review the terms and conditions for using the Dwizzy Infra website and contacting the company about transmission and foundation work."
+	breadcrumbs={[
+		{ name: "Home", href: "/" },
+		{ name: "Terms and Conditions", href: "/terms-and-conditions/" },
+	]}
+>
   <main class="container mx-auto px-4 py-14 lg:py-20 lg:max-w-5xl">
     <div class="mb-10 text-center">
       <h1 class="text-4xl lg:text-5xl font-bold text-black">Terms &amp; Conditions</h1>

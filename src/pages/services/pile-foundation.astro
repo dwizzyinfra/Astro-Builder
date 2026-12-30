@@ -2,11 +2,28 @@
 import Layout from "../../layouts/Layout.astro";
 import PageHero from "../../components/modern/PageHero.astro";
 import CTA from "../../components/modern/CTA.astro";
+import RelatedArticles from "../../components/modern/RelatedArticles.astro";
+import { serviceJsonLd } from "../../lib/seo";
+
+const pileSchema = serviceJsonLd({
+	name: "Pile foundation and DMC piling",
+	description:
+		"Pile foundation contractor in India for bored piles, DMC piling with a 7.5 ton tripod rig, sheet piling, rock anchoring, and pile load testing, working Pan India.",
+	url: "/services/pile-foundation/",
+	serviceType: "Pile foundation contractor",
+});
 ---
 
 <Layout
-	title="Pile Foundation Company in India - Dwizzy Infra"
-	description="Dwizzy Infra delivers high-precision pile foundation solutions for monopoles, towers, bridges, and infrastructure projects with engineered quality, safety, and proven EPC expertise."
+	title="Pile Foundation Contractor and DMC Piling"
+	description="Pan India pile foundation contractor for bored piles, DMC piling with our 7.5 ton tripod rig, sheet piling, rock anchoring, and pile load testing."
+	image="/photos/owner2/red-rotary-rig-auger.webp"
+	breadcrumbs={[
+		{ name: "Home", href: "/" },
+		{ name: "Services", href: "/services/" },
+		{ name: "Pile foundation", href: "/services/pile-foundation/" },
+	]}
+	jsonLd={pileSchema}
 >
 	<main>
 		<PageHero
@@ -47,12 +64,11 @@ import CTA from "../../components/modern/CTA.astro";
 			</div>
 			<div class="mx-auto mt-8 max-w-sm overflow-hidden bg-ink">
 				<video
-					class="site-loop mx-auto block h-auto w-full"
+					class="site-loop lazy-video mx-auto block h-auto w-full"
 					muted
 					loop
 					playsinline
-					autoplay
-					preload="metadata"
+					preload="none"
 					poster="/videos/rotary-auger-drilling.webp"
 					width="576"
 					height="1024"
@@ -162,6 +178,14 @@ import CTA from "../../components/modern/CTA.astro";
 			</div>
 		</section>
 
+		<RelatedArticles
+			articles={[
+				{ href: "/blog/benefits-of-piling-foundations-in-construction-projects/", title: "Benefits of piling foundations in construction" },
+				{ href: "/blog/advantages-and-disadvantages-of-pile-foundation/", title: "Advantages and disadvantages of pile foundations" },
+				{ href: "/blog/why-dwizzy-is-the-best-infra-pile-foundation-contractors-india/", title: "Pile foundation contractors in India" },
+				{ href: "/blog/pile-load-testing-guide/", title: "Pile load testing methods and benefits" },
+			]}
+		/>
 		<CTA />
 	</main>
 </Layout>

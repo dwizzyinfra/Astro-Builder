@@ -148,17 +148,22 @@ const structuredData = {
 		name: "Dwizzy Infra",
 		logo: {
 			"@type": "ImageObject",
-			url: "https://dwizzyinfra.com/icon.webp",
+			url: "https://dwizzyinfra.com/photos/logos/logo-dwizzy-infra.png",
 		},
 	},
 };
 ---
 
 <Layout
-	title="Blog - Dwizzy Infra | Infrastructure & Construction Insights"
-	description="Explore expert insights, industry trends, and project updates from Dwizzy Infra. Stay informed about infrastructure development, power transmission, and construction best practices."
+	title="Monopole and Pile Foundation Blog | Dwizzy"
+	description="Articles on monopole erection, transmission lines, pile foundations, DMC piling, and pile load testing from Dwizzy Infra."
+	image="/photos/elevated-metro-viaduct-construction-aerial.webp"
+	breadcrumbs={[
+		{ name: "Home", href: "/" },
+		{ name: "Blog", href: "/blog/" },
+	]}
+	jsonLd={structuredData}
 >
-	<script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 
 	<main>
 		<PageHero

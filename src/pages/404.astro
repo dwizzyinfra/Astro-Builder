@@ -1,0 +1,32 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout
+	title="Page Not Found | Dwizzy Infra"
+	description="This page is not on the Dwizzy Infra website. Go to the homepage, services, or contact the Ghaziabad office."
+	noindex={true}
+>
+	<main>
+		<section class="bg-ink text-white">
+			<div class="mx-auto max-w-site px-4 py-20 lg:px-6 lg:py-28">
+				<p class="text-xs font-semibold uppercase tracking-[0.22em] text-primary">Error 404</p>
+				<h1 class="mt-4 text-4xl font-semibold md:text-5xl">Page not found</h1>
+				<p class="mt-5 max-w-2xl text-base leading-relaxed text-white/80 md:text-lg">
+					The page you requested is not available. Use the links below to return to the Dwizzy Infra website.
+				</p>
+				<div class="mt-8 flex flex-col gap-3 sm:flex-row">
+					<a href="/" class="bg-primary px-7 py-3 text-center text-sm font-semibold uppercase tracking-wider text-white hover:bg-white hover:text-ink">
+						Home
+					</a>
+					<a href="/services/" class="border border-white px-7 py-3 text-center text-sm font-semibold uppercase tracking-wider text-white hover:bg-white hover:text-ink">
+						Services
+					</a>
+					<a href="/contact/" class="border border-white px-7 py-3 text-center text-sm font-semibold uppercase tracking-wider text-white hover:bg-white hover:text-ink">
+						Contact
+					</a>
+				</div>
+			</div>
+		</section>
+	</main>
+</Layout>

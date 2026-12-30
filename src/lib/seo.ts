@@ -1,0 +1,132 @@
+export const SITE_URL = "https://dwizzyinfra.com";
+export const SITE_NAME = "Dwizzy Infra";
+export const COMPANY_NAME = "Dwizzy Infra Private Limited";
+export const DEFAULT_OG_IMAGE = "/photos/monopole-towers-looking-up-cover.webp";
+export const LOGO_PATH = "/photos/logos/logo-dwizzy-infra.png";
+
+export const company = {
+	name: COMPANY_NAME,
+	alternateName: SITE_NAME,
+	slogan: "WE DO EASY",
+	url: `${SITE_URL}/`,
+	logo: `${SITE_URL}${LOGO_PATH}`,
+	image: `${SITE_URL}${DEFAULT_OG_IMAGE}`,
+	email: "info@dwizzyinfra.com",
+	telephone: "+91 9217762100",
+	address: {
+		streetAddress: "C2-36, KA-323, Sector-12, Pratap Vihar",
+		addressLocality: "Ghaziabad",
+		addressRegion: "Uttar Pradesh",
+		postalCode: "201009",
+		addressCountry: "IN",
+	},
+	sameAs: [
+		"https://www.instagram.com/dwizzy_infra/",
+		"https://in.linkedin.com/company/dwizzy-infra",
+	],
+	description:
+		"Power transmission and pile foundation contractor working Pan India: monopole foundation and erection from 33–765 kV, lattice and NBT tower foundation and erection, transmission line stringing, pile foundations, DMC piling, sheet piling, rock anchoring, pile load testing, and heavy civil works.",
+};
+
+export type Crumb = { name: string; href: string };
+
+export function absoluteUrl(path: string): string {
+	if (path.startsWith("http://") || path.startsWith("https://")) return path;
+	const normalized = path.startsWith("/") ? path : `/${path}`;
+	return `${SITE_URL}${normalized}`;
+}
+
+export function canonicalUrl(pathname: string): string {
+	const path = pathname === "" ? "/" : pathname;
+	return absoluteUrl(path);
+}
+
+export function organizationJsonLd() {
+	return {
+		"@context": "https://schema.org",
+		"@type": ["GeneralContractor", "Organization"],
+		"@id": `${SITE_URL}/#organization`,
+		name: company.name,
+		alternateName: company.alternateName,
+		slogan: company.slogan,
+		url: company.url,
+		logo: company.logo,
+		image: company.image,
+		email: company.email,
+		telephone: company.telephone,
+		address: {
+			"@type": "PostalAddress",
+			...company.address,
+		},
+		areaServed: {
+			"@type": "Country",
+			name: "India",
+		},
+		sameAs: company.sameAs,
+		description: company.description,
+		knowsAbout: [
+			"Monopole foundation",
+			"Monopole erection",
+			"Transmission line contractor India",
+			"Pile foundation contractor",
+			"DMC piling",
+		],
+	};
+}
+
+export function breadcrumbJsonLd(crumbs: Crumb[]) {
+	return {
+		"@context": "https://schema.org",
+		"@type": "BreadcrumbList",
+		itemListElement: crumbs.map((crumb, index) => ({
+			"@type": "ListItem",
+			position: index + 1,
+			name: crumb.name,
+			item: canonicalUrl(crumb.href),
+		})),
+	};
+}
+
+export function serviceJsonLd(input: {
+	name: string;
+	description: string;
+	url: string;
+	serviceType: string;
+}) {
+	return {
+		"@context": "https://schema.org",
+		"@type": "Service",
+		name: input.name,
+		description: input.description,
+		url: canonicalUrl(input.url),
+		serviceType: input.serviceType,
+		provider: { "@id": `${SITE_URL}/#organization` },
+		areaServed: {
+			"@type": "Country",
+			name: "India",
+		},
+	};
+}
+
+export const sitemapPaths = [
+	"/",
+	"/about/",
+	"/services/",
+	"/services/power-transmission/",
+	"/services/pile-foundation/",
+	"/projects/",
+	"/certifications/",
+	"/blog/",
+	"/blog/benefits-of-piling-foundations-in-construction-projects/",
+	"/blog/advantages-and-disadvantages-of-pile-foundation/",
+	"/blog/why-dwizzy-is-the-best-infra-pile-foundation-contractors-india/",
+	"/blog/pile-load-testing-guide/",
+	"/blog/monopole-vs-lattice-tower/",
+	"/blog/monopole-erection-process/",
+	"/blog/benefits-of-monopole-towers-for-power-transmission/",
+	"/blog/monopole-towers-complete-guide/",
+	"/blog/monopole-erection-guide/",
+	"/contact/",
+	"/privacyPolicy/",
+	"/terms-and-conditions/",
+];
