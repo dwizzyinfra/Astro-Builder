@@ -1,0 +1,176 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PageHero from "../../components/modern/PageHero.astro";
+import CTA from "../../components/modern/CTA.astro";
+import RelatedArticles from "../../components/modern/RelatedArticles.astro";
+import ServiceFaq from "../../components/modern/ServiceFaq.astro";
+import ServiceContact from "../../components/modern/ServiceContact.astro";
+import { faqJsonLd, serviceJsonLd } from "../../lib/seo";
+
+const faqs = [
+	{
+		question: "What determines the foundation design?",
+		answer:
+			"The foundation follows the approved drawings, the geotechnical report, and the technical specification for the structure and the ground at the site.",
+	},
+	{
+		question: "What do you need to prepare a quote?",
+		answer:
+			"Send the site location, number of foundations, foundation drawings, geotechnical report, and expected schedule. Mention any restrictions on bringing drilling equipment to the site.",
+	},
+	{
+		question: "Which boring diameters have you used on monopole foundations?",
+		answer:
+			"For 220 kV, 132 kV and 400 kV clients we have constructed monopole foundations with boring diameters of 2200 mm, 2500 mm, 3000 mm, 3200 mm, 3500 mm and 4500 mm. Other listed projects include smaller diameters for lower-voltage lines and substations.",
+	},
+	{
+		question: "Can erection follow the foundation work?",
+		answer:
+			"Yes, where erection is part of the contract. Several listed projects include both monopole foundation and monopole erection.",
+	},
+];
+
+const foundationSchema = serviceJsonLd({
+	name: "Monopole foundation",
+	description:
+		"Monopole foundation contractor in India for 132 kV, 220 kV and 400 kV transmission lines, with listed boring diameters from 2200 mm to 4500 mm.",
+	url: "/services/monopole-foundation/",
+	serviceType: "Monopole foundation contractor",
+});
+---
+
+<Layout
+	title="Monopole Foundation Contractor | Dwizzy Infra"
+	description="Monopole foundation contractor for 132 kV, 220 kV and 400 kV lines, with boring diameters of 2200 mm, 2500 mm, 3000 mm, 3200 mm, 3500 mm and 4500 mm."
+	image="/photos/owner3/monopole-anchor-bolt-cage-steel-casing.webp"
+	breadcrumbs={[
+		{ name: "Home", href: "/" },
+		{ name: "Services", href: "/services/" },
+		{ name: "Monopole foundation", href: "/services/monopole-foundation/" },
+	]}
+	jsonLd={[foundationSchema, faqJsonLd(faqs)]}
+>
+	<main>
+		<PageHero
+			eyebrow="Power transmission"
+			title="Monopole foundation contractor in India"
+			description="Bored monopole foundations, anchor-bolt cages, and concreting for transmission lines across India."
+			image="/photos/owner3/monopole-anchor-bolt-cage-steel-casing.webp"
+			imageAlt="Monopole anchor-bolt cage with a template ring inside a steel casing"
+			imageWidth={1280}
+			imageHeight={960}
+		/>
+
+		<section class="bg-white py-16">
+			<div class="mx-auto grid max-w-site items-center gap-10 px-4 lg:grid-cols-2 lg:px-6">
+				<div>
+					<p class="text-xs font-semibold uppercase tracking-[0.22em] text-primary">Foundation jobs</p>
+					<h2 class="mt-3 text-3xl font-semibold">Monopole foundations for transmission lines</h2>
+					<p class="mt-5 leading-relaxed text-steel">
+						Dwizzy Infra Private Limited constructs foundations for transmission monopoles across India. For 132 kV, 220 kV, and 400 kV projects, we have carried out monopole foundation boring in diameters of 2200 mm, 2500 mm, 3000 mm, 3200 mm, 3500 mm, and 4500 mm. Other projects listed on our site include smaller diameters for lower-voltage lines and substations.
+					</p>
+					<p class="mt-4 leading-relaxed text-steel">
+						This work sits within our <a href="/services/power-transmission/" class="font-semibold text-primary hover:text-ink">power transmission</a> services. After the foundation is ready, see <a href="/services/monopole-erection/" class="font-semibold text-primary hover:text-ink">monopole erection</a>, or return to <a href="/services/" class="font-semibold text-primary hover:text-ink">all services</a>.
+					</p>
+				</div>
+				<div class="aspect-[4/3] overflow-hidden bg-sand">
+					<img
+						src="/photos/owner2/transit-mixers-concreting-rebar-cage.webp"
+						alt="Transit mixers concreting a large monopole foundation cage"
+						class="h-full w-full object-cover object-center"
+						width="1280"
+						height="720"
+						loading="lazy"
+					/>
+				</div>
+			</div>
+		</section>
+
+		<section class="bg-sand py-16">
+			<div class="mx-auto max-w-site px-4 lg:px-6">
+				<p class="text-xs font-semibold uppercase tracking-[0.22em] text-primary">On site</p>
+				<h2 class="mt-3 text-3xl font-semibold">Monopole foundation work</h2>
+				<ol class="mt-8 grid gap-6 md:grid-cols-2">
+					<li class="bg-white p-6">
+						<h3 class="text-xl font-semibold">1. Drawings and site conditions</h3>
+						<p class="mt-3 text-sm leading-relaxed text-steel">
+							Foundation work follows the drawing, geotechnical report, or technical specification for the project.
+						</p>
+					</li>
+					<li class="bg-white p-6">
+						<h3 class="text-xl font-semibold">2. Boring</h3>
+						<p class="mt-3 text-sm leading-relaxed text-steel">
+							We bore the foundation to the specified diameter. Listed monopole projects include both normal soil and hard rock strata.
+						</p>
+					</li>
+					<li class="bg-white p-6">
+						<h3 class="text-xl font-semibold">3. Cage, anchor bolts, and concrete</h3>
+						<p class="mt-3 text-sm leading-relaxed text-steel">
+							We place the reinforcement cage and set the anchor bolts, then pour the concrete. Site photos on this page show cage alignment and transit-mixer concreting.
+						</p>
+					</li>
+					<li class="bg-white p-6">
+						<h3 class="text-xl font-semibold">4. Erection, if included</h3>
+						<p class="mt-3 text-sm leading-relaxed text-steel">
+							Once the foundation is ready, we can proceed to erection if that is part of the contract.
+						</p>
+					</li>
+				</ol>
+				<div class="mt-8 grid gap-4 md:grid-cols-2">
+					<div class="aspect-[4/3] overflow-hidden bg-white">
+						<img src="/photos/owner3/workers-aligning-anchor-bolt-cage.webp" alt="Workers in helmets aligning an anchor-bolt cage" class="h-full w-full object-cover object-center" width="1040" height="620" loading="lazy" />
+					</div>
+					<div class="aspect-[4/3] overflow-hidden bg-white">
+						<img src="/photos/steel-caisson-monopole-foundation-pspcl-ludhiana.webp" alt="Steel caisson being driven for a monopole foundation" class="h-full w-full object-cover object-[center_35%]" width="1022" height="1280" loading="lazy" />
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="bg-white py-16">
+			<div class="mx-auto max-w-site px-4 lg:px-6">
+				<h2 class="text-3xl font-semibold">Foundation projects</h2>
+				<p class="mt-4 max-w-3xl leading-relaxed text-steel">
+					Diameters below are taken from the <a href="/projects/" class="font-semibold text-primary hover:text-ink">project list</a>.
+				</p>
+				<div class="mt-8 grid gap-6 md:grid-cols-2">
+					<article class="border border-black/10 p-6">
+						<h3 class="text-xl font-semibold">220 kV monopoles, Becharaji, Mehsana, Gujarat</h3>
+						<p class="mt-3 text-sm leading-relaxed text-steel">Monopole foundations with diameters of 3000 mm, 3200 mm, 3500 mm and 4500 mm.</p>
+					</article>
+					<article class="border border-black/10 p-6">
+						<h3 class="text-xl font-semibold">400 kV monopole line, Gaur City, Noida to Pratap Vihar, Ghaziabad</h3>
+						<p class="mt-3 text-sm leading-relaxed text-steel">Monopole foundations with diameters of 2500 mm, 3000 mm and 3500 mm.</p>
+					</article>
+					<article class="border border-black/10 p-6">
+						<h3 class="text-xl font-semibold">400 kV Jalpura–Khurja transmission line</h3>
+						<p class="mt-3 text-sm leading-relaxed text-steel">Monopole foundations with diameters of 2500 mm, 2800 mm, 3400 mm and 3600 mm.</p>
+					</article>
+					<article class="border border-black/10 p-6">
+						<h3 class="text-xl font-semibold">Jaisalmer, Rajasthan (ongoing)</h3>
+						<p class="mt-3 text-sm leading-relaxed text-steel">2000 mm and 2500 mm rock pile foundations for 33 kV monopole lines in hard rock.</p>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<section class="bg-sand py-16">
+			<div class="mx-auto max-w-3xl px-4 lg:px-6">
+				<h2 class="mb-8 text-center text-3xl font-semibold">Frequently asked questions</h2>
+				<ServiceFaq faqs={faqs} idPrefix="foundation" />
+			</div>
+		</section>
+
+		<ServiceContact heading="Discuss a monopole foundation project" />
+
+		<RelatedArticles
+			articles={[
+				{ href: "/blog/monopole-erection-process/", title: "How monopole erection works, step by step" },
+				{ href: "/blog/monopole-towers-complete-guide/", title: "Monopole towers complete guide" },
+				{ href: "/blog/benefits-of-monopole-towers-for-power-transmission/", title: "Benefits of monopole towers for power transmission" },
+				{ href: "/blog/pile-load-testing-guide/", title: "Pile load testing methods and benefits" },
+			]}
+		/>
+		<CTA />
+	</main>
+</Layout>

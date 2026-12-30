@@ -1,0 +1,31 @@
+---
+interface Props {
+	heading: string;
+}
+
+const { heading } = Astro.props;
+---
+
+<section class="bg-white py-16">
+	<div class="mx-auto max-w-site px-4 lg:px-6">
+		<p class="text-xs font-semibold uppercase tracking-[0.22em] text-primary">Contact</p>
+		<h2 class="mt-3 text-3xl font-semibold">{heading}</h2>
+		<p class="mt-4 max-w-3xl leading-relaxed text-steel">
+			Call, email, or message the Ghaziabad office with the project location and drawings.
+		</p>
+		<div class="mt-8 grid gap-4 md:grid-cols-3">
+			<a href="tel:+919217762100" class="border border-black/10 p-6 hover:border-primary">
+				<p class="text-xs font-semibold uppercase tracking-wider text-primary">Phone</p>
+				<p class="mt-2 text-lg font-semibold">+91 9217762100</p>
+			</a>
+			<a href="mailto:info@dwizzyinfra.com" class="border border-black/10 p-6 hover:border-primary">
+				<p class="text-xs font-semibold uppercase tracking-wider text-primary">Email</p>
+				<p class="mt-2 text-lg font-semibold">info@dwizzyinfra.com</p>
+			</a>
+			<a href="https://wa.me/919217762100" target="_blank" rel="noopener noreferrer" class="border border-black/10 p-6 hover:border-primary">
+				<p class="text-xs font-semibold uppercase tracking-wider text-primary">WhatsApp</p>
+				<p class="mt-2 text-lg font-semibold">wa.me/919217762100</p>
+			</a>
+		</div>
+	</div>
+</section>
