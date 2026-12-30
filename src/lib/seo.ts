@@ -21,8 +21,9 @@ export const company = {
 		addressCountry: "IN",
 	},
 	sameAs: [
+		"https://www.facebook.com/profile.php?id=61598416914002",
+		"https://www.linkedin.com/company/dwizzy-infra/",
 		"https://www.instagram.com/dwizzy_infra/",
-		"https://in.linkedin.com/company/dwizzy-infra",
 	],
 	description:
 		"Power transmission and pile foundation contractor working Pan India: monopole foundation and erection from 33–765 kV, lattice and NBT tower foundation and erection, transmission line stringing, pile foundations, DMC piling, sheet piling, rock anchoring, pile load testing, and heavy civil works.",
@@ -44,7 +45,7 @@ export function canonicalUrl(pathname: string): string {
 export function organizationJsonLd() {
 	return {
 		"@context": "https://schema.org",
-		"@type": ["GeneralContractor", "Organization"],
+		"@type": ["GeneralContractor", "LocalBusiness", "Organization"],
 		"@id": `${SITE_URL}/#organization`,
 		name: company.name,
 		alternateName: company.alternateName,
