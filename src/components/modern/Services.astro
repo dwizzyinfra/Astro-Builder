@@ -1,6 +1,4 @@
 ---
-import PhotoFrame from "./PhotoFrame.astro";
-
 const services = [
 	{
 		title: "Monopole erection",
@@ -8,8 +6,7 @@ const services = [
 		image: "/photos/owner/monopole-erection-crane-lift.webp",
 		alt: "Mobile crane lifting a monopole section during erection",
 		href: "/services/power-transmission/",
-		width: 739,
-		height: 1600,
+		position: "center 22%",
 	},
 	{
 		title: "Power transmission",
@@ -17,8 +14,7 @@ const services = [
 		image: "/photos/owner3/monopole-anchor-bolt-cage-steel-casing.webp",
 		alt: "Monopole anchor-bolt cage with a template ring inside a steel casing",
 		href: "/services/power-transmission/",
-		width: 1280,
-		height: 960,
+		position: "center",
 	},
 	{
 		title: "Foundation jobs",
@@ -26,8 +22,7 @@ const services = [
 		image: "/photos/owner/sunward-rotary-piling-rig.webp",
 		alt: "Sunward rotary piling rig drilling a foundation",
 		href: "/services/pile-foundation/",
-		width: 900,
-		height: 1600,
+		position: "center 40%",
 	},
 	{
 		title: "Pile load testing",
@@ -35,8 +30,7 @@ const services = [
 		image: "/photos/owner/pile-shaft-workers-hard-hats.webp",
 		alt: "Workers in hard hats inside a deep foundation shaft",
 		href: "/services/",
-		width: 720,
-		height: 1280,
+		position: "center 40%",
 	},
 	{
 		title: "Heavy civil work",
@@ -44,8 +38,7 @@ const services = [
 		image: "/photos/owner3/vibro-hammer-crane-canal-wide.webp",
 		alt: "Crawler crane with a vibro hammer driving a pile beside a canal",
 		href: "/services/",
-		width: 960,
-		height: 1280,
+		position: "center",
 	},
 	{
 		title: "Special cages",
@@ -53,8 +46,7 @@ const services = [
 		image: "/photos/owner/crane-lifting-reinforcement-cage.webp",
 		alt: "Crane lifting a tall reinforcement cage",
 		href: "/services/pile-foundation/",
-		width: 576,
-		height: 1280,
+		position: "center 30%",
 	},
 ];
 ---
@@ -69,13 +61,17 @@ const services = [
 			{
 				services.map((service) => (
 					<a href={service.href} class="group flex flex-col bg-white">
-						<PhotoFrame
-							src={service.image}
-							alt={service.alt}
-							width={service.width}
-							height={service.height}
-							class="aspect-[3/4] w-full p-3"
-						/>
+						<div class="aspect-[4/3] overflow-hidden bg-ink">
+							<img
+								src={service.image}
+								alt={service.alt}
+								class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+								style={`object-position: ${service.position}`}
+								width="800"
+								height="600"
+								loading="lazy"
+							/>
+						</div>
 						<div class="flex flex-1 flex-col p-6">
 							<h3 class="text-xl font-semibold text-ink group-hover:text-primary">{service.title}</h3>
 							<p class="mt-3 flex-1 text-sm leading-relaxed text-steel">{service.desc}</p>

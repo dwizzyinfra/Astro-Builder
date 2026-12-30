@@ -8,7 +8,6 @@ import InAction from "../components/modern/InAction.astro";
 import Resources from "../components/modern/Resources.astro";
 import Clients from "../components/modern/Clients.astro";
 import CTA from "../components/modern/CTA.astro";
-import PhotoFrame from "../components/modern/PhotoFrame.astro";
 ---
 
 <Layout
@@ -32,13 +31,16 @@ import PhotoFrame from "../components/modern/PhotoFrame.astro";
 					<p class="mt-4 text-sm text-steel">Client: Punjab State Power Corporation Ltd (PSPCL) / Bajaj Electricals</p>
 					<a href="/projects/" class="mt-7 inline-flex text-sm font-semibold uppercase tracking-wider text-primary hover:text-ink">See the project list →</a>
 				</div>
-				<PhotoFrame
-					src="/photos/steel-caisson-monopole-foundation-pspcl-ludhiana.webp"
-					alt="Steel caisson monopole foundation being installed on the PSPCL Ludhiana project"
-					width={1022}
-					height={1280}
-					class="min-h-[22rem] w-full p-3"
-				/>
+				<div class="aspect-[4/5] overflow-hidden bg-sand">
+					<img
+						src="/photos/steel-caisson-monopole-foundation-pspcl-ludhiana.webp"
+						alt="Steel caisson monopole foundation being installed on the PSPCL Ludhiana project"
+						class="photo-cover object-[center_42%]"
+						width="1022"
+						height="1280"
+						loading="lazy"
+					/>
+				</div>
 			</div>
 		</section>
 		<InAction />

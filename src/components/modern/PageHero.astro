@@ -5,38 +5,20 @@ interface Props {
 	description?: string;
 	image: string;
 	imageAlt: string;
-	imageWidth: number;
-	imageHeight: number;
 	imagePosition?: string;
 }
 
-const {
-	eyebrow,
-	title,
-	description,
-	image,
-	imageAlt,
-	imageWidth,
-	imageHeight,
-} = Astro.props;
+const { eyebrow, title, description, image, imageAlt, imagePosition = "center" } = Astro.props;
 ---
 
-<section class="bg-ink text-white">
-	<div class="mx-auto grid max-w-site items-center gap-8 px-4 py-10 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:px-6 lg:py-14">
+<section class="relative isolate min-h-[320px] overflow-hidden bg-ink text-white md:min-h-[380px]">
+	<img src={image} alt={imageAlt} class="photo-cover absolute inset-0" style={`object-position: ${imagePosition}`} width="1600" height="900" />
+	<div class="absolute inset-0 bg-gradient-to-r from-ink via-ink/80 to-ink/35"></div>
+	<div class="relative mx-auto flex min-h-[320px] max-w-site items-end px-4 py-12 md:min-h-[380px] lg:px-6">
 		<div class="max-w-3xl">
 			{eyebrow && <p class="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-primary">{eyebrow}</p>}
 			<h1 class="text-3xl font-semibold leading-tight md:text-5xl">{title}</h1>
 			{description && <p class="mt-4 max-w-2xl text-base text-white/80 md:text-lg">{description}</p>}
-			<slot />
-		</div>
-		<div class="photo-frame photo-frame-dark min-h-[220px] p-3 md:min-h-[280px]">
-			<img
-				src={image}
-				alt={imageAlt}
-				width={imageWidth}
-				height={imageHeight}
-				class="photo-native mx-auto max-h-[28rem]"
-			/>
 		</div>
 	</div>
 </section>

@@ -1,7 +1,3 @@
----
-import PhotoFrame from "./PhotoFrame.astro";
----
-
 <section class="bg-ink py-16 text-white lg:py-24" id="resources">
 	<div class="mx-auto max-w-site px-4 lg:px-6">
 		<div class="mb-10 max-w-3xl">
@@ -40,43 +36,27 @@ import PhotoFrame from "./PhotoFrame.astro";
 		</div>
 		<div class="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4">
 			<figure class="overflow-hidden bg-white/5">
-				<PhotoFrame
-					src="/photos/owner/sunward-rotary-piling-rig.webp"
-					alt="Sunward rotary piling rig on a foundation site"
-					width={900}
-					height={1600}
-					class="aspect-[3/4] w-full p-2"
-				/>
+				<div class="aspect-[4/3] overflow-hidden">
+					<img src="/photos/owner/sunward-rotary-piling-rig.webp" alt="Sunward rotary piling rig on a foundation site" class="h-full w-full object-cover object-[center_45%]" width="900" height="1600" loading="lazy" />
+				</div>
 				<figcaption class="px-3 py-2 text-xs text-white/60">Rotary piling rig</figcaption>
 			</figure>
 			<figure class="overflow-hidden bg-white/5">
-				<PhotoFrame
-					src="/photos/owner/dmc-winch-piling-rig.webp"
-					alt="DMC winch piling rig on an urban site"
-					width={738}
-					height={1600}
-					class="aspect-[3/4] w-full p-2"
-				/>
+				<div class="aspect-[4/3] overflow-hidden">
+					<img src="/photos/owner/dmc-winch-piling-rig.webp" alt="DMC winch piling rig on an urban site" class="h-full w-full object-cover object-[center_35%]" width="738" height="1600" loading="lazy" />
+				</div>
 				<figcaption class="px-3 py-2 text-xs text-white/60">DMC / winch piling rig</figcaption>
 			</figure>
 			<figure class="overflow-hidden bg-white/5">
-				<PhotoFrame
-					src="/photos/owner/winch-machinery-on-trailer.webp"
-					alt="Winch machinery loaded on a transport trailer"
-					width={1280}
-					height={960}
-					class="aspect-[3/4] w-full p-2"
-				/>
+				<div class="aspect-[4/3] overflow-hidden">
+					<img src="/photos/owner/winch-machinery-on-trailer.webp" alt="Winch machinery loaded on a transport trailer" class="h-full w-full object-cover" width="1280" height="960" loading="lazy" />
+				</div>
 				<figcaption class="px-3 py-2 text-xs text-white/60">Winch machinery in transport</figcaption>
 			</figure>
 			<figure class="overflow-hidden bg-white/5">
-				<PhotoFrame
-					src="/photos/owner/winch-unit-orange.webp"
-					alt="Orange winch unit on site"
-					width={1448}
-					height={1086}
-					class="aspect-[3/4] w-full p-2"
-				/>
+				<div class="aspect-[4/3] overflow-hidden">
+					<img src="/photos/owner/winch-unit-orange.webp" alt="Orange winch unit on site" class="h-full w-full object-cover" width="1448" height="1086" loading="lazy" />
+				</div>
 				<figcaption class="px-3 py-2 text-xs text-white/60">Winch unit</figcaption>
 			</figure>
 		</div>
