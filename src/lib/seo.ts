@@ -151,6 +151,7 @@ export const sitemapPaths = [
 	"/blog/benefits-of-monopole-towers-for-power-transmission/",
 	"/blog/monopole-towers-complete-guide/",
 	"/blog/monopole-erection-guide/",
+	"/blog/monopole-foundation-transmission-line-india/",
 	"/contact/",
 	"/privacyPolicy/",
 	"/terms-and-conditions/",
