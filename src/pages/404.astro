@@ -6,6 +6,10 @@ import Layout from "../layouts/Layout.astro";
 	title="Page Not Found | Dwizzy Infra"
 	description="This page is not on the Dwizzy Infra website. Go to the homepage, services, or contact the Ghaziabad office."
 	noindex={true}
+	breadcrumbs={[
+		{ name: "Home", href: "/" },
+		{ name: "Page not found", href: "/404/" },
+	]}
 >
 	<main>
 		<section class="bg-ink text-white">

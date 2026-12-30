@@ -4,7 +4,7 @@ interface Props {
 }
 
 const { compact = false } = Astro.props;
-const query = "C2-36, KA-323, Sector-12, Pratap Vihar, Ghaziabad, Uttar Pradesh 201009";
+const query = "C2-36, UG Floor, KA-323, Sector-12, Pratap Vihar, Ghaziabad, Uttar Pradesh 201009";
 const mapSrc = `https://maps.google.com/maps?q=${encodeURIComponent(query)}&z=16&output=embed`;
 const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 ---
@@ -12,7 +12,7 @@ const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
 <div class={compact ? "mt-8" : ""}>
 	<iframe
 		src={mapSrc}
-		title="Map of Dwizzy Infra office, C2-36, KA-323, Sector-12, Pratap Vihar, Ghaziabad"
+		title="Map of Dwizzy Infra office, C2-36, UG Floor, KA-323, Sector-12, Pratap Vihar, Ghaziabad, Uttar Pradesh 201009"
 		loading="lazy"
 		referrerpolicy="no-referrer-when-downgrade"
 		class:list={["w-full border border-black/10 bg-sand", compact ? "h-52" : "h-80"]}
