@@ -1,4 +1,6 @@
 ---
+import OfficeMap from "./OfficeMap.astro";
+
 const areas = [
 	{ href: "/monopole-contractor/delhi-ncr/", label: "Delhi NCR" },
 	{ href: "/monopole-contractor/uttar-pradesh/", label: "Uttar Pradesh" },
@@ -26,5 +28,8 @@ const areas = [
 				))
 			}
 		</ul>
+		<div class="mt-8 max-w-3xl">
+			<OfficeMap compact />
+		</div>
 	</div>
 </section>
