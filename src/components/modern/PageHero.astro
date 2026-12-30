@@ -29,6 +29,7 @@ const landscape = imageWidth / imageHeight >= 1.2;
 				alt={imageAlt}
 				width={imageWidth}
 				height={imageHeight}
+				fetchpriority="high"
 				class:list={["page-hero-photo h-auto w-auto max-w-full object-contain", landscape && "is-landscape"]}
 				style={`--nat-w: ${imageWidth}px; --nat-h: ${imageHeight}px;`}
 			/>

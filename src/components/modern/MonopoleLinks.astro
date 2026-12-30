@@ -1,0 +1,21 @@
+---
+interface Props {
+	heading?: string;
+}
+
+const { heading = "Monopole services" } = Astro.props;
+---
+
+<nav class="border-t border-black/10 bg-white py-10" aria-label={heading}>
+	<div class="mx-auto max-w-site px-4 lg:px-6">
+		<p class="text-xs font-semibold uppercase tracking-[0.22em] text-primary">{heading}</p>
+		<ul class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+			<li><a href="/services/monopole-contractor/" class="font-semibold text-primary hover:text-ink">Monopole contractor</a></li>
+			<li><a href="/services/monopole-foundation/" class="font-semibold text-primary hover:text-ink">Monopole pile foundation</a></li>
+			<li><a href="/services/monopole-erection/" class="font-semibold text-primary hover:text-ink">Monopole erection</a></li>
+			<li><a href="/services/transmission-line/" class="font-semibold text-primary hover:text-ink">Monopole transmission line</a></li>
+			<li><a href="/projects/" class="font-semibold text-primary hover:text-ink">Project list</a></li>
+			<li><a href="/contact/" class="font-semibold text-primary hover:text-ink">Request a quote</a></li>
+		</ul>
+	</div>
+</nav>
