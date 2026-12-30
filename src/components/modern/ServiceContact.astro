@@ -22,7 +22,7 @@ const { heading } = Astro.props;
 				<p class="text-xs font-semibold uppercase tracking-wider text-primary">Email</p>
 				<p class="mt-2 text-lg font-semibold">info@dwizzyinfra.com</p>
 			</a>
-			<a href="https://wa.me/919217762100" target="_blank" rel="noopener noreferrer" class="border border-black/10 p-6 hover:border-primary">
+			<a href={`https://wa.me/919217762100?text=${encodeURIComponent("Hi Dwizzy Infra, I need a quote for monopole / transmission line work")}`} target="_blank" rel="noopener noreferrer" class="border border-black/10 p-6 hover:border-primary">
 				<p class="text-xs font-semibold uppercase tracking-wider text-primary">WhatsApp</p>
 				<p class="mt-2 text-lg font-semibold">wa.me/919217762100</p>
 			</a>

@@ -43,7 +43,7 @@ const structuredData = [
 ];
 const whatsappNumber = "919217762100";
 const whatsappMessage = encodeURIComponent(
-	"Hello Dwizzy Infra, I would like to know more about your services."
+	"Hi Dwizzy Infra, I need a quote for monopole / transmission line work"
 );
 const whatsappLink = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
 ---
@@ -181,16 +181,24 @@ const whatsappLink = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
 	</head>
-	<body class="m-0 font-poppins bg-white overflow-x-hidden">
+	<body class="m-0 bg-white pb-16 font-poppins overflow-x-hidden md:pb-0">
 		<Navbar />
 		<slot />
 		<Footer />
+		<div class="fixed inset-x-0 bottom-0 z-[80] grid grid-cols-2 md:hidden">
+			<a href="tel:+919217762100" class="bg-primary py-3 text-center text-sm font-semibold uppercase tracking-wider text-white">
+				Call +91 9217762100
+			</a>
+			<a href={whatsappLink} target="_blank" rel="noopener noreferrer" class="bg-[#25D366] py-3 text-center text-sm font-semibold uppercase tracking-wider text-white">
+				WhatsApp
+			</a>
+		</div>
 		<a
 			href={whatsappLink}
 			target="_blank"
 			rel="noopener noreferrer"
 			aria-label="Chat on WhatsApp"
-			class="fixed bottom-5 right-5 z-[70] flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform duration-300 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-[#25D366] focus:ring-offset-2"
+			class="fixed bottom-5 right-5 z-[70] hidden h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform duration-300 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-[#25D366] focus:ring-offset-2 md:flex"
 		>
 			<svg
 				xmlns="http://www.w3.org/2000/svg"

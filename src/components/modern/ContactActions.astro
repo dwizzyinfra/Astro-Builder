@@ -1,0 +1,27 @@
+---
+interface Props {
+	align?: "start" | "center";
+}
+
+const { align = "start" } = Astro.props;
+const whatsappHref =
+	"https://wa.me/919217762100?text=" +
+	encodeURIComponent("Hi Dwizzy Infra, I need a quote for monopole / transmission line work");
+---
+
+<div class:list={["flex flex-col gap-3 sm:flex-row", align === "center" ? "items-center justify-center" : "items-stretch sm:items-center"]}>
+	<a
+		href="tel:+919217762100"
+		class="bg-primary px-7 py-3 text-center text-sm font-semibold uppercase tracking-wider text-white hover:bg-white hover:text-ink"
+	>
+		Call +91 9217762100
+	</a>
+	<a
+		href={whatsappHref}
+		target="_blank"
+		rel="noopener noreferrer"
+		class="bg-[#25D366] px-7 py-3 text-center text-sm font-semibold uppercase tracking-wider text-white hover:bg-white hover:text-ink"
+	>
+		WhatsApp
+	</a>
+</div>
