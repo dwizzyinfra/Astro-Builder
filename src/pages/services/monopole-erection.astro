@@ -1,0 +1,190 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PageHero from "../../components/modern/PageHero.astro";
+import CTA from "../../components/modern/CTA.astro";
+import RelatedArticles from "../../components/modern/RelatedArticles.astro";
+import ServiceFaq from "../../components/modern/ServiceFaq.astro";
+import ServiceContact from "../../components/modern/ServiceContact.astro";
+import { faqJsonLd, serviceJsonLd } from "../../lib/seo";
+
+const faqs = [
+	{
+		question: "Can you do both the foundation and the erection?",
+		answer:
+			"Yes. We have completed monopole foundation and erection on the same projects, including the 66 kV PSPCL line in Ludhiana and the 132 kV line in Gwalior.",
+	},
+	{
+		question: "What should we send for an erection quote?",
+		answer:
+			"Send the project location, line voltage, number of monopoles, drawings or monopole details, and site access. Tell us whether the foundations are already complete, and whether stringing is included.",
+	},
+	{
+		question: "Do you also erect lattice towers and NBT towers?",
+		answer:
+			"Yes. Erection work covers power transmission monopoles and lattice towers, NBT towers, I-girders, and stringing.",
+	},
+	{
+		question: "Do you carry out stringing after erection?",
+		answer:
+			"Where the contract includes stringing, we install conductor, earth wire, and OPGW.",
+	},
+];
+
+const erectionSchema = serviceJsonLd({
+	name: "Monopole erection",
+	description:
+		"Monopole erection contractor in India for power transmission and lighting projects, with lattice and NBT tower erection and transmission line stringing.",
+	url: "/services/monopole-erection/",
+	serviceType: "Monopole erection contractor",
+});
+---
+
+<Layout
+	title="Monopole Erection Contractor | Dwizzy Infra"
+	description="Dwizzy Infra erects transmission line monopoles across India and also handles foundations and stringing. Send us your project details for a quote."
+	image="/photos/owner2/urban-monopole-erection-crane-crew.webp"
+	breadcrumbs={[
+		{ name: "Home", href: "/" },
+		{ name: "Services", href: "/services/" },
+		{ name: "Monopole erection", href: "/services/monopole-erection/" },
+	]}
+	jsonLd={[erectionSchema, faqJsonLd(faqs)]}
+>
+	<main>
+		<PageHero
+			eyebrow="Power transmission"
+			title="Monopole erection contractor in India"
+			description="Erection of transmission and lighting monopoles, with lattice towers, NBT towers, and stringing where the contract includes them."
+			image="/photos/owner2/urban-monopole-erection-crane-crew.webp"
+			imageAlt="Crew and crane erecting a monopole on an urban site"
+			imageWidth={739}
+			imageHeight={1600}
+		/>
+
+		<section class="bg-white py-16">
+			<div class="mx-auto grid max-w-site items-center gap-10 px-4 lg:grid-cols-2 lg:px-6">
+				<div>
+					<p class="text-xs font-semibold uppercase tracking-[0.22em] text-primary">Scope</p>
+					<h2 class="mt-3 text-3xl font-semibold">Monopole erection across India</h2>
+					<p class="mt-5 leading-relaxed text-steel">
+						Dwizzy Infra Private Limited erects monopoles for power transmission and lighting projects across India. We work from Ghaziabad, Uttar Pradesh, and can take on erection alone or combine it with monopole foundations and transmission line stringing. Our erection work also covers lattice towers and NBT towers.
+					</p>
+					<p class="mt-4 leading-relaxed text-steel">
+						See the wider <a href="/services/power-transmission/" class="font-semibold text-primary hover:text-ink">power transmission</a> scope, including <a href="/services/monopole-foundation/" class="font-semibold text-primary hover:text-ink">monopole foundations</a>, or return to <a href="/services/" class="font-semibold text-primary hover:text-ink">all services</a>.
+					</p>
+				</div>
+				<div class="aspect-[3/4] overflow-hidden bg-sand">
+					<img
+						src="/photos/owner2/monopole-section-being-lifted.webp"
+						alt="Monopole section being lifted against a blue sky"
+						class="h-full w-full object-cover object-[center_28%]"
+						width="739"
+						height="1600"
+						loading="lazy"
+					/>
+				</div>
+			</div>
+		</section>
+
+		<section class="bg-sand py-16">
+			<div class="mx-auto max-w-site px-4 lg:px-6">
+				<p class="text-xs font-semibold uppercase tracking-[0.22em] text-primary">Erection work</p>
+				<h2 class="mt-3 text-3xl font-semibold">How we carry out monopole erection</h2>
+				<p class="mt-4 max-w-3xl leading-relaxed text-steel">
+					The steps below follow the erection sequence already described on this site: foundation readiness, material checks, crane setup, section assembly, and final inspection.
+				</p>
+				<div class="mt-8 grid gap-6 md:grid-cols-2">
+					<article class="bg-white p-6">
+						<h3 class="text-xl font-semibold">Foundation readiness</h3>
+						<p class="mt-3 text-sm leading-relaxed text-steel">
+							Anchor bolts are positioned to the monopole bolt pattern, and the foundation is allowed to cure before erection begins.
+						</p>
+					</article>
+					<article class="bg-white p-6">
+						<h3 class="text-xl font-semibold">Preparing for the lift</h3>
+						<p class="mt-3 text-sm leading-relaxed text-steel">
+							Monopole sections are inspected on site. Crane capacity is selected for the pole weight, height, and reach, and a lifting plan sets the exclusion zone around the lift.
+						</p>
+					</article>
+					<article class="bg-white p-6">
+						<h3 class="text-xl font-semibold">Erecting and bolting</h3>
+						<p class="mt-3 text-sm leading-relaxed text-steel">
+							A crane lifts the monopole sections into place. Each section is bolted and its alignment is checked before the next section is added.
+						</p>
+					</article>
+					<article class="bg-white p-6">
+						<h3 class="text-xl font-semibold">Final checks</h3>
+						<p class="mt-3 text-sm leading-relaxed text-steel">
+							The completed structure is checked for alignment and bolted connections. Where the contract includes stringing, we also install conductor, earth wire, and OPGW.
+						</p>
+					</article>
+				</div>
+				<div class="mt-8 grid gap-4 md:grid-cols-3">
+					<div class="aspect-[3/4] overflow-hidden bg-white">
+						<img src="/photos/owner/monopole-crossarm-section-lift.webp" alt="Crane lifting a monopole section beside an erected tower with crossarms" class="h-full w-full object-cover object-[center_30%]" width="739" height="1600" loading="lazy" />
+					</div>
+					<div class="aspect-[3/4] overflow-hidden bg-white">
+						<img src="/photos/owner/monopole-erected-with-crane.webp" alt="Erected monopole with a crane alongside" class="h-full w-full object-cover object-[center_25%]" width="739" height="1600" loading="lazy" />
+					</div>
+					<div class="aspect-[3/4] overflow-hidden bg-white">
+						<img src="/photos/owner3/completed-monopole-four-crossarms-field.webp" alt="Completed monopole with four crossarms standing in a field" class="h-full w-full object-cover object-[center_30%]" width="1200" height="1600" loading="lazy" />
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="bg-white py-16">
+			<div class="mx-auto max-w-site px-4 lg:px-6">
+				<h2 class="text-3xl font-semibold">Foundation and erection examples</h2>
+				<p class="mt-4 max-w-3xl leading-relaxed text-steel">
+					These projects are listed on our <a href="/projects/" class="font-semibold text-primary hover:text-ink">projects page</a>.
+				</p>
+				<div class="mt-8 grid gap-6 md:grid-cols-2">
+					<article class="border border-black/10 p-6">
+						<h3 class="text-xl font-semibold">66 kV PSPCL, Ludhiana</h3>
+						<p class="mt-3 text-sm leading-relaxed text-steel">
+							66 kV transmission line on monopoles on a turnkey basis for PSPCL, Ludhiana, Punjab. Scope: monopole foundation and monopole erection. Client: Bajaj Electricals Ltd.
+						</p>
+					</article>
+					<article class="border border-black/10 p-6">
+						<h3 class="text-xl font-semibold">132 kV line, Gwalior</h3>
+						<p class="mt-3 text-sm leading-relaxed text-steel">
+							Construction of a 132 kV monopole line in Gwalior, Madhya Pradesh. Scope: monopole foundation and monopole erection. Client: Bajaj Electricals Ltd.
+						</p>
+					</article>
+					<article class="border border-black/10 p-6">
+						<h3 class="text-xl font-semibold">225 MWp solar project, Gujarat</h3>
+						<p class="mt-3 text-sm leading-relaxed text-steel">
+							Monopole works for the 225 MWp Hindalco Solar Power Project, Gujarat, including 220 kV pole structures. Scope: monopole foundation and monopole erection. Client: Ayana Renewable Power Private Limited.
+						</p>
+					</article>
+					<article class="border border-black/10 p-6">
+						<h3 class="text-xl font-semibold">33 kV lines, Jaisalmer</h3>
+						<p class="mt-3 text-sm leading-relaxed text-steel">
+							Ongoing 33 kV monopole transmission line work in hard rock at Jaisalmer, Rajasthan, with 2000 mm and 2500 mm rock pile foundations. Scope: monopole foundation and monopole erection. Client: ACME Solar Holdings Ltd.
+						</p>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<section class="bg-sand py-16">
+			<div class="mx-auto max-w-3xl px-4 lg:px-6">
+				<h2 class="mb-8 text-center text-3xl font-semibold">Frequently asked questions</h2>
+				<ServiceFaq faqs={faqs} idPrefix="erection" />
+			</div>
+		</section>
+
+		<ServiceContact heading="Discuss a monopole erection project" />
+
+		<RelatedArticles
+			articles={[
+				{ href: "/blog/monopole-erection-guide/", title: "What is monopole erection? A simple guide" },
+				{ href: "/blog/monopole-erection-process/", title: "How monopole erection works, step by step" },
+				{ href: "/blog/benefits-of-monopole-towers-for-power-transmission/", title: "Benefits of monopole towers for power transmission" },
+				{ href: "/blog/monopole-vs-lattice-tower/", title: "Monopole vs lattice tower" },
+			]}
+		/>
+		<CTA />
+	</main>
+</Layout>

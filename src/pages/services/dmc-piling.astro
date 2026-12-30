@@ -1,0 +1,179 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PageHero from "../../components/modern/PageHero.astro";
+import CTA from "../../components/modern/CTA.astro";
+import RelatedArticles from "../../components/modern/RelatedArticles.astro";
+import ServiceFaq from "../../components/modern/ServiceFaq.astro";
+import ServiceContact from "../../components/modern/ServiceContact.astro";
+import { faqJsonLd, serviceJsonLd } from "../../lib/seo";
+
+const faqs = [
+	{
+		question: "Which piling methods do you use?",
+		answer:
+			"We install bored cast-in-situ pile foundations and carry out DMC and conventional piling with our own 7.5 ton tripod rig. On the Delhi–Meerut RRTS corridor we used truck mounted rig, conventional, and DMC methods.",
+	},
+	{
+		question: "What should we send for a piling quote?",
+		answer:
+			"Send the project location, number of piles, pile diameters and depths, drawings, geotechnical report, and details of site access.",
+	},
+	{
+		question: "Do you carry out pile load testing?",
+		answer:
+			"Yes. Pile load testing covers static, dynamic, and pile integrity testing.",
+	},
+	{
+		question: "What related foundation work do you take on?",
+		answer:
+			"We also carry out rock pile work, liner driving with a vibro hammer, micro piling, sheet piling, pile chipping, and reinforcement cage fabrication.",
+	},
+];
+
+const dmcSchema = serviceJsonLd({
+	name: "DMC piling",
+	description:
+		"DMC piling contractor in India for bored cast-in-situ piles using DMC and conventional methods, including a 7.5 ton tripod rig, for transmission, metro, highway, and bridge projects.",
+	url: "/services/dmc-piling/",
+	serviceType: "DMC piling contractor",
+});
+---
+
+<Layout
+	title="DMC Piling Contractor in India | Dwizzy Infra"
+	description="Dwizzy Infra carries out DMC and conventional piling for transmission, metro, highway, and bridge projects across India. Request a quote for your site."
+	image="/photos/owner/dmc-winch-piling-rig.webp"
+	breadcrumbs={[
+		{ name: "Home", href: "/" },
+		{ name: "Services", href: "/services/" },
+		{ name: "DMC piling", href: "/services/dmc-piling/" },
+	]}
+	jsonLd={[dmcSchema, faqJsonLd(faqs)]}
+>
+	<main>
+		<PageHero
+			eyebrow="Foundations"
+			title="DMC piling contractor in India"
+			description="DMC and conventional piling with our own 7.5 ton tripod rig, for transmission, metro, highway, and bridge projects."
+			image="/photos/owner/dmc-winch-piling-rig.webp"
+			imageAlt="DMC winch piling rig on site"
+			imageWidth={738}
+			imageHeight={1600}
+		/>
+
+		<section class="bg-white py-16">
+			<div class="mx-auto grid max-w-site items-center gap-10 px-4 lg:grid-cols-2 lg:px-6">
+				<div>
+					<p class="text-xs font-semibold uppercase tracking-[0.22em] text-primary">Pile foundation</p>
+					<h2 class="mt-3 text-3xl font-semibold">DMC and conventional piling</h2>
+					<p class="mt-5 leading-relaxed text-steel">
+						Dwizzy Infra Private Limited installs bored cast-in-situ pile foundations using DMC and conventional piling methods. Our work covers transmission lines, metro and rail projects, highways, and bridges across India. We carry out DMC and conventional piling with our own 7.5 ton tripod rig.
+					</p>
+					<p class="mt-4 leading-relaxed text-steel">
+						See the full <a href="/services/pile-foundation/" class="font-semibold text-primary hover:text-ink">pile foundation</a> scope, or return to <a href="/services/" class="font-semibold text-primary hover:text-ink">all services</a>.
+					</p>
+				</div>
+				<div class="aspect-[4/3] overflow-hidden bg-sand">
+					<img
+						src="/photos/owner/sunward-rotary-piling-rig.webp"
+						alt="Sunward rotary piling rig drilling a foundation"
+						class="h-full w-full object-cover object-[center_40%]"
+						width="900"
+						height="1600"
+						loading="lazy"
+					/>
+				</div>
+			</div>
+			<div class="mx-auto mt-8 grid max-w-site gap-4 px-4 md:grid-cols-2 lg:px-6">
+				<div class="aspect-[4/3] overflow-hidden bg-sand">
+					<img src="/photos/owner2/jindal-piling-rig-drilling-crew.webp" alt="Piling rig drilling a foundation while a crew watches" class="h-full w-full object-cover object-[center_35%]" width="900" height="1600" loading="lazy" />
+				</div>
+				<div class="aspect-[4/3] overflow-hidden bg-sand">
+					<img src="/photos/lattice-tower-crane-delhi-meerut-rrts.webp" alt="Piling rig and crew on the Delhi-Meerut RRTS site" class="h-full w-full object-cover object-center" width="1080" height="906" loading="lazy" />
+				</div>
+			</div>
+		</section>
+
+		<section class="bg-sand py-16">
+			<div class="mx-auto max-w-site px-4 lg:px-6">
+				<p class="text-xs font-semibold uppercase tracking-[0.22em] text-primary">On site</p>
+				<h2 class="mt-3 text-3xl font-semibold">How the piling work is organised</h2>
+				<p class="mt-4 max-w-3xl leading-relaxed text-steel">
+					Pile installation follows the drawing, geotechnical report, or technical specification. On the Delhi–Meerut RRTS work, piles were bored in normal soil with bentonite.
+				</p>
+				<ol class="mt-8 grid gap-6 md:grid-cols-2">
+					<li class="bg-white p-6">
+						<h3 class="text-xl font-semibold">1. Drawings and pile locations</h3>
+						<p class="mt-3 text-sm leading-relaxed text-steel">
+							Pile locations and the installation method follow the project drawings and geotechnical report.
+						</p>
+					</li>
+					<li class="bg-white p-6">
+						<h3 class="text-xl font-semibold">2. Boring</h3>
+						<p class="mt-3 text-sm leading-relaxed text-steel">
+							We bore each pile to the required diameter and depth using DMC, conventional, truck mounted, or hydraulic rig methods as the project requires.
+						</p>
+					</li>
+					<li class="bg-white p-6">
+						<h3 class="text-xl font-semibold">3. Reinforcement cage</h3>
+						<p class="mt-3 text-sm leading-relaxed text-steel">
+							We fabricate reinforcement cages, including special cages, and check cage spacing during fabrication.
+						</p>
+					</li>
+					<li class="bg-white p-6">
+						<h3 class="text-xl font-semibold">4. Chipping and testing</h3>
+						<p class="mt-3 text-sm leading-relaxed text-steel">
+							Where the contract includes them, we carry out pile chipping and pile load testing, covering static, dynamic, and pile integrity testing.
+						</p>
+					</li>
+				</ol>
+			</div>
+		</section>
+
+		<section class="bg-white py-16">
+			<div class="mx-auto max-w-site px-4 lg:px-6">
+				<h2 class="text-3xl font-semibold">Project example</h2>
+				<article class="mt-8 border border-black/10 p-6">
+					<h3 class="text-xl font-semibold">Delhi–Meerut RRTS</h3>
+					<p class="mt-3 text-sm leading-relaxed text-steel">
+						Pile foundation job with truck mounted rig, conventional, and DMC methods, of 800 mm and 1200 mm diameter and 55 m depth, in normal soil with bentonite, at Afcons Ashok Nagar Station and L&amp;T P3L1 RRTS Rapid Rail Viaduct Muradnagar.
+					</p>
+					<p class="mt-3 text-sm leading-relaxed text-steel">
+						The <a href="/projects/" class="font-semibold text-primary hover:text-ink">project list</a> records 800 mm / 1200 mm piles for Afcons on PKG-06 and 1200 mm piles for Larsen &amp; Toubro on PKG-P3L1.
+					</p>
+				</article>
+			</div>
+		</section>
+
+		<section class="bg-sand py-16">
+			<div class="mx-auto max-w-site px-4 lg:px-6">
+				<h2 class="text-3xl font-semibold">Related foundation services</h2>
+				<p class="mt-4 max-w-3xl leading-relaxed text-steel">
+					We also carry out rock pile work, liner driving with a vibro hammer, micro piling, sheet piling, pile chipping, and reinforcement cage fabrication. Our pile load testing includes static, dynamic, and pile integrity testing.
+				</p>
+				<p class="mt-4">
+					<a href="/services/pile-foundation/" class="text-sm font-semibold uppercase tracking-wider text-primary hover:text-ink">Pile foundation services →</a>
+				</p>
+			</div>
+		</section>
+
+		<section class="bg-white py-16">
+			<div class="mx-auto max-w-3xl px-4 lg:px-6">
+				<h2 class="mb-8 text-center text-3xl font-semibold">Frequently asked questions</h2>
+				<ServiceFaq faqs={faqs} idPrefix="dmc" />
+			</div>
+		</section>
+
+		<ServiceContact heading="Discuss a DMC piling project" />
+
+		<RelatedArticles
+			articles={[
+				{ href: "/blog/benefits-of-piling-foundations-in-construction-projects/", title: "Benefits of piling foundations in construction" },
+				{ href: "/blog/advantages-and-disadvantages-of-pile-foundation/", title: "Advantages and disadvantages of pile foundations" },
+				{ href: "/blog/why-dwizzy-is-the-best-infra-pile-foundation-contractors-india/", title: "Pile foundation contractors in India" },
+				{ href: "/blog/pile-load-testing-guide/", title: "Pile load testing methods and benefits" },
+			]}
+		/>
+		<CTA />
+	</main>
+</Layout>

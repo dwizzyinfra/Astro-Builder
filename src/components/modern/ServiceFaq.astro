@@ -1,0 +1,57 @@
+---
+interface Faq {
+	question: string;
+	answer: string;
+}
+
+interface Props {
+	faqs: Faq[];
+	idPrefix: string;
+}
+
+const { faqs, idPrefix } = Astro.props;
+---
+
+<div class="space-y-3">
+	{
+		faqs.map((faq, index) => (
+			<div class="border border-black/10">
+				<button
+					type="button"
+					class="flex w-full items-center justify-between p-4 text-left"
+					id={`${idPrefix}-faq-button-${index}`}
+					aria-expanded="false"
+					aria-controls={`${idPrefix}-faq-answer-${index}`}
+				>
+					<span class="font-semibold">{faq.question}</span>
+					<svg class="h-5 w-5 text-steel" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+					</svg>
+				</button>
+				<div class="hidden px-4 pb-4" id={`${idPrefix}-faq-answer-${index}`}>
+					<p class="text-sm leading-relaxed text-steel">{faq.answer}</p>
+				</div>
+			</div>
+		))
+	}
+</div>
+
+<script>
+	document.querySelectorAll<HTMLButtonElement>('[id*="-faq-button-"]').forEach((button) => {
+		button.addEventListener("click", () => {
+			const answerId = button.getAttribute("aria-controls");
+			const answer = answerId ? document.getElementById(answerId) : null;
+			const icon = button.querySelector("svg");
+			const open = button.getAttribute("aria-expanded") === "true";
+			button.setAttribute("aria-expanded", open ? "false" : "true");
+			answer?.classList.toggle("hidden");
+			icon?.classList.toggle("rotate-180");
+		});
+	});
+</script>
+
+<style>
+	.rotate-180 {
+		transform: rotate(180deg);
+	}
+</style>

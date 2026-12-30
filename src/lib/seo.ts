@@ -108,12 +108,30 @@ export function serviceJsonLd(input: {
 	};
 }
 
+export function faqJsonLd(faqs: { question: string; answer: string }[]) {
+	return {
+		"@context": "https://schema.org",
+		"@type": "FAQPage",
+		mainEntity: faqs.map((faq) => ({
+			"@type": "Question",
+			name: faq.question,
+			acceptedAnswer: {
+				"@type": "Answer",
+				text: faq.answer,
+			},
+		})),
+	};
+}
+
 export const sitemapPaths = [
 	"/",
 	"/about/",
 	"/services/",
 	"/services/power-transmission/",
+	"/services/monopole-erection/",
+	"/services/monopole-foundation/",
 	"/services/pile-foundation/",
+	"/services/dmc-piling/",
 	"/projects/",
 	"/certifications/",
 	"/blog/",
