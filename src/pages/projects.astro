@@ -1,32 +1,31 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import PhotoFrame from "../components/modern/PhotoFrame.astro";
 import projectjson from "../components/projects.json";
 
 type Category = "transmission" | "pile" | "civil";
 
-const photos: Record<number, { src: string; alt: string; width: number; height: number }> = {
-	1: { src: "/photos/steel-caisson-monopole-foundation-pspcl-ludhiana.webp", alt: "Steel caisson monopole foundation", width: 1022, height: 1280 },
-	2: { src: "/photos/owner3/monopole-anchor-bolt-cage-steel-casing.webp", alt: "Monopole anchor-bolt cage inside a steel casing", width: 1280, height: 960 },
-	3: { src: "/photos/elevated-metro-viaduct-construction-aerial.webp", alt: "Elevated viaduct construction site", width: 1600, height: 1066 },
-	4: { src: "/photos/lattice-tower-crane-delhi-meerut-rrts.webp", alt: "Piling rig and crew on the Delhi-Meerut RRTS site", width: 1080, height: 906 },
-	5: { src: "/photos/owner/sunward-rotary-piling-rig.webp", alt: "Rotary piling rig drilling a foundation", width: 900, height: 1600 },
-	6: { src: "/photos/owner2/urban-monopole-erection-crane-crew.webp", alt: "Crew and crane erecting a monopole", width: 739, height: 1600 },
-	7: { src: "/photos/owner3/workers-aligning-anchor-bolt-cage.webp", alt: "Workers aligning a monopole anchor-bolt cage", width: 1040, height: 620 },
-	8: { src: "/photos/owner3/vibro-hammer-crane-canal-wide.webp", alt: "Crawler crane driving a pile beside a canal", width: 960, height: 1280 },
-	9: { src: "/photos/lattice-transmission-tower-blue-sky.webp", alt: "Lattice transmission towers behind a monopole being erected", width: 740, height: 1600 },
-	10: { src: "/photos/pile-reinforcement-cage-viaduct-dmrc.webp", alt: "Reinforcement cage being placed for a viaduct pile", width: 720, height: 1600 },
-	11: { src: "/photos/owner2/transit-mixers-concreting-rebar-cage.webp", alt: "Transit mixers concreting a foundation cage", width: 1280, height: 720 },
-	12: { src: "/photos/owner2/jindal-piling-rig-drilling-crew.webp", alt: "Piling rig drilling a foundation", width: 900, height: 1600 },
-	13: { src: "/photos/piling-rig-highway-shamli-ambala.webp", alt: "Piling rig working on a highway package", width: 1200, height: 1600 },
-	14: { src: "/photos/owner2/monopole-section-being-lifted.webp", alt: "Monopole section being lifted", width: 739, height: 1600 },
-	15: { src: "/photos/owner3/completed-monopole-four-crossarms-field.webp", alt: "Completed monopole with four crossarms", width: 1200, height: 1600 },
-	16: { src: "/photos/owner2/twin-monopoles-crossarms-insulators.webp", alt: "Twin monopoles with crossarms and insulators", width: 739, height: 1600 },
-	17: { src: "/photos/owner3/anchor-bolts-wrapped-water-pit.webp", alt: "Anchor bolts around a foundation pit", width: 530, height: 360 },
-	18: { src: "/photos/owner3/vibro-hammer-crawler-crane-canal.webp", alt: "Vibro hammer driving a pile beside a canal", width: 960, height: 1280 },
-	19: { src: "/photos/owner2/erected-roadside-monopole-sany-crane.webp", alt: "Erected roadside monopole with a crane", width: 739, height: 1600 },
-	20: { src: "/photos/owner/monopole-erection-crane-and-tower.webp", alt: "Crane erecting a transmission monopole", width: 739, height: 1600 },
-	21: { src: "/photos/owner2/crane-lifting-monopole-top-section.webp", alt: "Crane lifting a monopole top section", width: 739, height: 1600 },
+const photos: Record<number, { src: string; alt: string; position: string }> = {
+	1: { src: "/photos/steel-caisson-monopole-foundation-pspcl-ludhiana.webp", alt: "Steel caisson monopole foundation", position: "center 35%" },
+	2: { src: "/photos/owner3/monopole-anchor-bolt-cage-steel-casing.webp", alt: "Monopole anchor-bolt cage inside a steel casing", position: "center" },
+	3: { src: "/photos/elevated-metro-viaduct-construction-aerial.webp", alt: "Elevated viaduct construction site", position: "center" },
+	4: { src: "/photos/lattice-tower-crane-delhi-meerut-rrts.webp", alt: "Piling rig and crew on the Delhi-Meerut RRTS site", position: "center" },
+	5: { src: "/photos/owner/sunward-rotary-piling-rig.webp", alt: "Rotary piling rig drilling a foundation", position: "center 40%" },
+	6: { src: "/photos/owner2/urban-monopole-erection-crane-crew.webp", alt: "Crew and crane erecting a monopole", position: "center 28%" },
+	7: { src: "/photos/owner3/workers-aligning-anchor-bolt-cage.webp", alt: "Workers aligning a monopole anchor-bolt cage", position: "center" },
+	8: { src: "/photos/owner3/vibro-hammer-crane-canal-wide.webp", alt: "Crawler crane driving a pile beside a canal", position: "center 40%" },
+	9: { src: "/photos/lattice-transmission-tower-blue-sky.webp", alt: "Lattice transmission towers behind a monopole being erected", position: "center 40%" },
+	10: { src: "/photos/pile-reinforcement-cage-viaduct-dmrc.webp", alt: "Reinforcement cage being placed for a viaduct pile", position: "center 30%" },
+	11: { src: "/photos/owner2/transit-mixers-concreting-rebar-cage.webp", alt: "Transit mixers concreting a foundation cage", position: "center" },
+	12: { src: "/photos/owner2/jindal-piling-rig-drilling-crew.webp", alt: "Piling rig drilling a foundation", position: "center 35%" },
+	13: { src: "/photos/piling-rig-highway-shamli-ambala.webp", alt: "Piling rig working on a highway package", position: "center 35%" },
+	14: { src: "/photos/owner2/monopole-section-being-lifted.webp", alt: "Monopole section being lifted", position: "center 28%" },
+	15: { src: "/photos/owner3/completed-monopole-four-crossarms-field.webp", alt: "Completed monopole with four crossarms", position: "center 30%" },
+	16: { src: "/photos/owner2/twin-monopoles-crossarms-insulators.webp", alt: "Twin monopoles with crossarms and insulators", position: "center 28%" },
+	17: { src: "/photos/owner3/anchor-bolts-wrapped-water-pit.webp", alt: "Anchor bolts around a foundation pit", position: "center" },
+	18: { src: "/photos/owner3/vibro-hammer-crawler-crane-canal.webp", alt: "Vibro hammer driving a pile beside a canal", position: "center 40%" },
+	19: { src: "/photos/owner2/erected-roadside-monopole-sany-crane.webp", alt: "Erected roadside monopole with a crane", position: "center 25%" },
+	20: { src: "/photos/owner/monopole-erection-crane-and-tower.webp", alt: "Crane erecting a transmission monopole", position: "center 28%" },
+	21: { src: "/photos/owner2/crane-lifting-monopole-top-section.webp", alt: "Crane lifting a monopole top section", position: "center 28%" },
 };
 
 function categoryFor(project: (typeof projectjson)[number]): Category {
@@ -73,42 +72,40 @@ const filters = [
 	]}
 >
 	<main>
-		<section class="bg-ink text-white">
-			<div class="mx-auto grid max-w-site items-center gap-8 px-4 py-10 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:px-6 lg:py-14">
-				<div>
-					<p class="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-primary">Project record</p>
-					<h1 class="max-w-3xl text-3xl font-semibold leading-tight md:text-5xl">Projects</h1>
-					<p class="mt-4 max-w-2xl text-base text-white/80 md:text-lg">
-						Completed and ongoing projects, with scope, diameter, client, completion date, and status.
-					</p>
-					<dl class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
-						<div class="border border-white/15 bg-ink/40 px-4 py-3">
-							<dt class="text-xs uppercase tracking-wider text-white/70">Projects listed</dt>
-							<dd class="mt-1 text-2xl font-semibold">{projects.length}</dd>
-						</div>
-						<div class="border border-white/15 bg-ink/40 px-4 py-3">
-							<dt class="text-xs uppercase tracking-wider text-white/70">Clients</dt>
-							<dd class="mt-1 text-2xl font-semibold">{clients}</dd>
-						</div>
-						<div class="border border-white/15 bg-ink/40 px-4 py-3">
-							<dt class="text-xs uppercase tracking-wider text-white/70">Work completed</dt>
-							<dd class="mt-1 text-2xl font-semibold">{completed}</dd>
-						</div>
-						<div class="border border-white/15 bg-ink/40 px-4 py-3">
-							<dt class="text-xs uppercase tracking-wider text-white/70">Ongoing</dt>
-							<dd class="mt-1 text-2xl font-semibold">{ongoing}</dd>
-						</div>
-					</dl>
-				</div>
-				<div class="photo-frame photo-frame-dark min-h-[220px] p-3">
-					<img
-						src="/photos/elevated-viaduct-piers-underside.webp"
-						alt="Elevated viaduct piers and deck under construction"
-						class="photo-native mx-auto max-h-[28rem]"
-						width="1600"
-						height="1060"
-					/>
-				</div>
+		<section class="relative isolate min-h-[380px] overflow-hidden bg-ink text-white md:min-h-[460px]">
+			<img
+				src="/photos/elevated-viaduct-piers-underside.webp"
+				alt="Elevated viaduct piers and deck under construction"
+				class="photo-cover absolute inset-0"
+				style="object-position: center 45%"
+				width="1600"
+				height="1060"
+			/>
+			<div class="absolute inset-0 bg-gradient-to-r from-ink via-ink/80 to-ink/40"></div>
+			<div class="relative mx-auto flex min-h-[380px] max-w-site flex-col justify-end px-4 py-12 md:min-h-[460px] lg:px-6">
+				<p class="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-primary">Project record</p>
+				<h1 class="max-w-3xl text-3xl font-semibold leading-tight md:text-5xl">Projects</h1>
+				<p class="mt-4 max-w-2xl text-base text-white/80 md:text-lg">
+					Completed and ongoing projects, with scope, diameter, client, completion date, and status.
+				</p>
+				<dl class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+					<div class="border border-white/15 bg-ink/40 px-4 py-3">
+						<dt class="text-xs uppercase tracking-wider text-white/70">Projects listed</dt>
+						<dd class="mt-1 text-2xl font-semibold">{projects.length}</dd>
+					</div>
+					<div class="border border-white/15 bg-ink/40 px-4 py-3">
+						<dt class="text-xs uppercase tracking-wider text-white/70">Clients</dt>
+						<dd class="mt-1 text-2xl font-semibold">{clients}</dd>
+					</div>
+					<div class="border border-white/15 bg-ink/40 px-4 py-3">
+						<dt class="text-xs uppercase tracking-wider text-white/70">Work completed</dt>
+						<dd class="mt-1 text-2xl font-semibold">{completed}</dd>
+					</div>
+					<div class="border border-white/15 bg-ink/40 px-4 py-3">
+						<dt class="text-xs uppercase tracking-wider text-white/70">Ongoing</dt>
+						<dd class="mt-1 text-2xl font-semibold">{ongoing}</dd>
+					</div>
+				</dl>
 			</div>
 		</section>
 
@@ -146,19 +143,22 @@ const filters = [
 					{
 						projects.map((project) => (
 							<article
-								class="project-card flex flex-col overflow-hidden border border-black/10 bg-white text-ink"
+								class="project-card relative isolate min-h-[32rem] overflow-hidden bg-ink text-white"
 								data-category={project.category}
 							>
-								<PhotoFrame
+								<img
 									src={project.photo.src}
 									alt={project.photo.alt}
-									width={project.photo.width}
-									height={project.photo.height}
-									class="aspect-[3/4] w-full p-3"
+									class="absolute inset-0 h-full w-full object-cover"
+									style={`object-position: ${project.photo.position}`}
+									width="900"
+									height="1200"
+									loading="lazy"
 								/>
-								<div class="flex flex-1 flex-col p-5">
+								<div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/75 to-ink/25"></div>
+								<div class="relative flex h-full min-h-[32rem] flex-col justify-end p-5">
 									<div class="flex items-start justify-between gap-3">
-										<p class="text-xs font-semibold uppercase tracking-wider text-steel">Project {project.sno}</p>
+										<p class="text-xs font-semibold uppercase tracking-wider text-white/70">Project {project.sno}</p>
 										<span
 											class:list={[
 												"inline-flex px-2 py-1 text-[11px] font-semibold uppercase tracking-wide",
@@ -169,22 +169,22 @@ const filters = [
 										</span>
 									</div>
 									<h2 class="mt-3 text-lg font-semibold leading-snug">{project.name}</h2>
-									<dl class="mt-4 space-y-2 text-sm text-steel">
+									<dl class="mt-4 space-y-2 text-sm text-white/85">
 										<div>
-											<dt class="text-xs uppercase tracking-wider text-steel/80">Client</dt>
+											<dt class="text-xs uppercase tracking-wider text-white/60">Client</dt>
 											<dd>{project.client}</dd>
 										</div>
 										<div>
-											<dt class="text-xs uppercase tracking-wider text-steel/80">Scope</dt>
+											<dt class="text-xs uppercase tracking-wider text-white/60">Scope</dt>
 											<dd>{project.scope}</dd>
 										</div>
 										<div class="grid grid-cols-2 gap-3">
 											<div>
-												<dt class="text-xs uppercase tracking-wider text-steel/80">Diameter</dt>
+												<dt class="text-xs uppercase tracking-wider text-white/60">Diameter</dt>
 												<dd>{project.dia}</dd>
 											</div>
 											<div>
-												<dt class="text-xs uppercase tracking-wider text-steel/80">Completed</dt>
+												<dt class="text-xs uppercase tracking-wider text-white/60">Completed</dt>
 												<dd>{project.completed}</dd>
 											</div>
 										</div>
