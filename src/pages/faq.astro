@@ -1,0 +1,47 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/modern/PageHero.astro";
+import ServiceFaq from "../components/modern/ServiceFaq.astro";
+import { faqJsonLd } from "../lib/seo";
+import { siteFaqs } from "../lib/siteFaqs";
+
+const groups = [...new Set(siteFaqs.map((faq) => faq.group))];
+---
+
+<Layout
+	title="FAQ | Monopole, Foundation, Erection and Piling | Dwizzy Infra"
+	description="Answers on monopole contracting, foundations, erection, stringing, and piling from Dwizzy Infra, based in Ghaziabad and working Pan India."
+	image="/photos/owner2/urban-monopole-erection-crane-crew.webp"
+	breadcrumbs={[
+		{ name: "Home", href: "/" },
+		{ name: "FAQ", href: "/faq/" },
+	]}
+	jsonLd={faqJsonLd(siteFaqs)}
+>
+	<main>
+		<PageHero
+			eyebrow="Questions"
+			title="Frequently asked questions"
+			description="Monopole, foundation, erection, stringing, and piling questions answered from the published service pages."
+			image="/photos/owner3/monopole-anchor-bolt-cage-steel-casing.webp"
+			imageAlt="Monopole anchor-bolt cage inside a steel casing"
+			imageWidth={1280}
+			imageHeight={960}
+		/>
+		<section class="bg-white py-16">
+			<div class="mx-auto max-w-3xl space-y-12 px-4 lg:px-6">
+				{
+					groups.map((group) => (
+						<div>
+							<h2 class="mb-4 text-2xl font-semibold">{group}</h2>
+							<ServiceFaq faqs={siteFaqs.filter((faq) => faq.group === group)} idPrefix={group.toLowerCase().replace(/\s+/g, "-")} />
+						</div>
+					))
+				}
+				<p class="text-sm leading-relaxed text-steel">
+					For a quote, call <a href="tel:+919217762100" class="font-semibold text-primary">+91 9217762100</a>, email <a href="mailto:info@dwizzyinfra.com" class="font-semibold text-primary">info@dwizzyinfra.com</a>, or use the <a href="/contact/" class="font-semibold text-primary">contact page</a>.
+				</p>
+			</div>
+		</section>
+	</main>
+</Layout>
