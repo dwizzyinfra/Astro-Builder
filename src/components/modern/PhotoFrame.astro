@@ -1,0 +1,35 @@
+---
+interface Props {
+	src: string;
+	alt: string;
+	width: number;
+	height: number;
+	loading?: "lazy" | "eager";
+	class?: string;
+	imgClass?: string;
+	fetchpriority?: "high" | "low" | "auto";
+}
+
+const {
+	src,
+	alt,
+	width,
+	height,
+	loading = "lazy",
+	class: className,
+	imgClass,
+	fetchpriority,
+} = Astro.props;
+---
+
+<div class:list={["photo-frame", className]}>
+	<img
+		src={src}
+		alt={alt}
+		width={width}
+		height={height}
+		class:list={["photo-native", imgClass]}
+		loading={loading}
+		fetchpriority={fetchpriority}
+	/>
+</div>

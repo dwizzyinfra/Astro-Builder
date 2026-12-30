@@ -1,6 +1,7 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import PageHero from "../../components/modern/PageHero.astro";
+import PhotoFrame from "../../components/modern/PhotoFrame.astro";
 import CTA from "../../components/modern/CTA.astro";
 
 interface BlogPost {
@@ -172,7 +173,8 @@ const structuredData = {
 			description="Notes on infrastructure, construction, and power transmission projects."
 			image="/photos/elevated-metro-viaduct-construction-aerial.webp"
 			imageAlt="Aerial view of elevated metro viaduct construction"
-			imagePosition="center 40%"
+			imageWidth={1600}
+			imageHeight={1066}
 		/>
 
 		<section class="bg-white py-16 lg:py-20">
@@ -193,14 +195,12 @@ const structuredData = {
 							{blogPosts.map((post) => (
 								<article class="flex flex-col border border-black/10 bg-white">
 									<a href={`/blog/${post.slug}/`} class="block overflow-hidden bg-sand">
-										<img
+										<PhotoFrame
 											src={post.image}
 											alt={post.imageAlt}
 											width={post.imageWidth}
 											height={post.imageHeight}
-											class="aspect-[4/3] w-full object-cover"
-											style={`object-position: ${post.imagePosition}`}
-											loading="lazy"
+											class="aspect-[3/4] w-full p-3"
 										/>
 									</a>
 									<div class="flex flex-1 flex-col p-6">
