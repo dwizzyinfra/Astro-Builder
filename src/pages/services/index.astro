@@ -3,6 +3,16 @@ import Layout from "../../layouts/Layout.astro";
 import PageHero from "../../components/modern/PageHero.astro";
 import Resources from "../../components/modern/Resources.astro";
 import CTA from "../../components/modern/CTA.astro";
+import RelatedArticles from "../../components/modern/RelatedArticles.astro";
+import { serviceJsonLd } from "../../lib/seo";
+
+const servicesSchema = serviceJsonLd({
+	name: "Power transmission and pile foundation services",
+	description:
+		"Monopole foundation and erection from 33–765 kV, lattice and NBT towers, transmission line stringing, pile foundations, DMC piling, and pile load testing Pan India.",
+	url: "/services/",
+	serviceType: "Power transmission and pile foundation contracting",
+});
 
 const powerTransmission = [
 	{
@@ -79,14 +89,20 @@ const gallery = [
 ---
 
 <Layout
-	title="Our Services - Dwizzy Infra"
-	description="Explore our services at Dwizzy Infra, including power transmission erection, pile foundation work, pile chipping, vertical pile construction, and special cage fabrication."
+	title="Transmission and Pile Foundation Services"
+	description="Monopole erection, 33–765 kV transmission line work, pile foundations, DMC piling, and pile load testing from Dwizzy Infra, working Pan India."
+	image="/photos/owner2/monopole-section-being-lifted.webp"
+	breadcrumbs={[
+		{ name: "Home", href: "/" },
+		{ name: "Services", href: "/services/" },
+	]}
+	jsonLd={servicesSchema}
 >
 	<main>
 		<PageHero
 			eyebrow="What we do"
 			title="Services"
-			description="Foundation, erection and stringing job, transmission line on NBT, lattice towers and monopole towers of 33 to 765 kV line."
+			description="Foundation, erection and stringing job, transmission line on NBT, lattice towers and monopole towers of 33–765 kV line."
 			image="/photos/owner2/monopole-section-being-lifted.webp"
 			imageAlt="Monopole section being lifted against a blue sky"
 			imagePosition="center 28%"
@@ -161,6 +177,14 @@ const gallery = [
 		</section>
 
 		<Resources />
+		<RelatedArticles
+			articles={[
+				{ href: "/blog/monopole-erection-guide/", title: "What is monopole erection? A simple guide" },
+				{ href: "/blog/monopole-erection-process/", title: "How monopole erection works, step by step" },
+				{ href: "/blog/benefits-of-piling-foundations-in-construction-projects/", title: "Benefits of piling foundations in construction" },
+				{ href: "/blog/pile-load-testing-guide/", title: "Pile load testing methods and benefits" },
+			]}
+		/>
 		<CTA />
 	</main>
 </Layout>

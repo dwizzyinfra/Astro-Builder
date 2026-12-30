@@ -2,11 +2,28 @@
 import Layout from "../../layouts/Layout.astro";
 import PageHero from "../../components/modern/PageHero.astro";
 import CTA from "../../components/modern/CTA.astro";
+import RelatedArticles from "../../components/modern/RelatedArticles.astro";
+import { serviceJsonLd } from "../../lib/seo";
+
+const powerSchema = serviceJsonLd({
+	name: "Monopole foundation and erection",
+	description:
+		"Transmission line contractor in India for monopole foundation and erection, lattice and NBT towers, and stringing from 33–765 kV, working Pan India.",
+	url: "/services/power-transmission/",
+	serviceType: "Monopole erection contractor",
+});
 ---
 
 <Layout
-	title="Power Transmission Company in India - Dwizzy Infra"
-	description="We deliver reliable EPC power transmission solutions, including foundations, monopole erection, tower installation, and HT/LT stringing for 66kV–400kV projects across India."
+	title="Monopole Erection Contractor 33–765 kV | Dwizzy"
+	description="Pan India transmission line contractor for monopole foundation and erection, lattice and NBT towers, and stringing from 33–765 kV."
+	image="/photos/owner2/monopole-section-being-lifted.webp"
+	breadcrumbs={[
+		{ name: "Home", href: "/" },
+		{ name: "Services", href: "/services/" },
+		{ name: "Power transmission", href: "/services/power-transmission/" },
+	]}
+	jsonLd={powerSchema}
 >
 	<main>
 		<PageHero
@@ -24,7 +41,7 @@ import CTA from "../../components/modern/CTA.astro";
 					<p class="text-xs font-semibold uppercase tracking-[0.22em] text-primary">Scope</p>
 					<h2 class="mt-3 text-3xl font-semibold">Foundation, erection and stringing</h2>
 					<p class="mt-5 leading-relaxed text-steel">
-						We carry out foundation, erection and stringing jobs for transmission lines on NBT, lattice and monopole towers from 33 kV to 765 kV. Erection work covers power transmission monopoles and lattice towers, NBT towers, I-girders, and stringing.
+						We carry out foundation, erection and stringing jobs for transmission lines on NBT, lattice and monopole towers from 33–765 kV. Erection work covers power transmission monopoles and lattice towers, NBT towers, I-girders, and stringing.
 					</p>
 					<p class="mt-4 leading-relaxed text-steel">
 						We deliver foundations, monopole erection, lattice tower installation, and HT/LT stringing across 66 kV, 132 kV, 220 kV, and 400 kV and higher voltage levels.
@@ -94,12 +111,11 @@ import CTA from "../../components/modern/CTA.astro";
 				</div>
 				<div class="mt-8 overflow-hidden bg-ink">
 					<video
-						class="site-loop mx-auto block max-h-[32rem] w-full object-contain"
+						class="site-loop lazy-video mx-auto block max-h-[32rem] w-full object-contain"
 						muted
 						loop
 						playsinline
-						autoplay
-						preload="metadata"
+						preload="none"
 						poster="/videos/monopole-crew-at-height.webp"
 						width="464"
 						height="832"
@@ -127,6 +143,14 @@ import CTA from "../../components/modern/CTA.astro";
 			</div>
 		</section>
 
+		<RelatedArticles
+			articles={[
+				{ href: "/blog/monopole-erection-guide/", title: "What is monopole erection? A simple guide" },
+				{ href: "/blog/monopole-erection-process/", title: "How monopole erection works, step by step" },
+				{ href: "/blog/benefits-of-monopole-towers-for-power-transmission/", title: "Benefits of monopole towers for power transmission" },
+				{ href: "/blog/monopole-vs-lattice-tower/", title: "Monopole vs lattice tower" },
+			]}
+		/>
 		<CTA />
 	</main>
 </Layout>

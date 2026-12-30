@@ -2,7 +2,14 @@
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout title="Privacy Policy - Dwizzy Infra" description="Read the privacy policy for Dwizzy Infra to understand how we collect, use, and protect your information.">
+<Layout
+	title="Privacy Policy | Dwizzy Infra"
+	description="Read how Dwizzy Infra Private Limited collects, uses, and protects information shared through this website."
+	breadcrumbs={[
+		{ name: "Home", href: "/" },
+		{ name: "Privacy Policy", href: "/privacyPolicy/" },
+	]}
+>
 	<main class="container mx-auto px-4 py-14 lg:py-20 lg:max-w-5xl">
 		<div class="mb-10 text-center">
 			<h1 class="text-4xl lg:text-5xl font-bold text-black">Privacy Policy</h1>

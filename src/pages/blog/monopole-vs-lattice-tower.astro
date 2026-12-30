@@ -39,7 +39,7 @@ const structuredData = {
         name: "Dwizzy Infra",
         logo: {
             "@type": "ImageObject",
-            url: "https://dwizzyinfra.com/icon.webp",
+            url: "https://dwizzyinfra.com/photos/logos/logo-dwizzy-infra.png",
         },
     },
     mainEntityOfPage: {
@@ -50,8 +50,16 @@ const structuredData = {
 ---
 
 <Layout
-    title={`${post.title} - Dwizzy Infra Blog`}
-    description={post.description}
+    title="Monopole vs Lattice Tower | Dwizzy Infra"
+    description="Compare monopole and lattice towers on structure, installation, and use for power transmission projects in India."
+    image="/photos/lattice-transmission-tower-blue-sky.webp"
+    ogType="article"
+    publishedTime={post.date}
+    breadcrumbs={[
+        { name: "Home", href: "/" },
+        { name: "Blog", href: "/blog/" },
+        { name: post.title, href: `/blog/monopole-vs-lattice-tower/` },
+    ]}
 >
     <!-- Structured Data for SEO -->
     <script
@@ -64,7 +72,7 @@ const structuredData = {
         <section class="relative bg-black text-white py-20 overflow-hidden">
             <img
                 src="/photos/lattice-transmission-tower-blue-sky.webp"
-                alt=""
+                alt="Transmission monopole with lattice towers in the background"
                 width="740"
                 height="1600"
                 class="absolute left-1/2 top-1/2 h-auto max-h-full w-auto max-w-full -translate-x-1/2 -translate-y-1/2 object-contain opacity-60"
@@ -252,7 +260,7 @@ const structuredData = {
                             Monopoles are widely used in power transmission lines, 5G telecom installations, and smart grid infrastructure across India and globally.
                         </p>
                         <p class="text-gray-700 leading-relaxed mb-6">
-                            Key advantages include minimal land footprint, faster erection time, aesthetic appeal in urban settings, and lower long-term maintenance costs. At Dwizzy Infra, our team specializes in monopole erection for power transmission projects across India, delivering precision and speed at every stage.
+                            Key advantages include minimal land footprint, faster erection time, aesthetic appeal in urban settings, and lower long-term maintenance costs. At Dwizzy Infra, our team specializes in <a href="/services/power-transmission/" class="text-primary underline">monopole erection</a> for power transmission projects across India, delivering precision and speed at every stage.
                         </p>
 
                         <h2 class="text-3xl font-bold text-black mt-12 mb-6">
@@ -398,7 +406,7 @@ const structuredData = {
                                     Q4. What type of foundation does a monopole tower require?
                                 </h4>
                                 <p class="text-gray-700">
-                                    Monopoles typically require deep bored pile foundations or spread footings depending on soil conditions. A detailed geotechnical investigation is essential before selecting the foundation type. Dwizzy Infra provides end-to-end pile foundation solutions tailored to your project site.
+                                    Monopoles typically require deep bored pile foundations or spread footings depending on soil conditions. A detailed geotechnical investigation is essential before selecting the foundation type. Dwizzy Infra provides end-to-end <a href="/services/pile-foundation/" class="text-primary underline">pile foundation solutions</a> tailored to your project site.
                                 </p>
                             </div>
 

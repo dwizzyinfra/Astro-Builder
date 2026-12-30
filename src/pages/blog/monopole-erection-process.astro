@@ -39,7 +39,7 @@ const structuredData = {
         name: "Dwizzy Infra",
         logo: {
             "@type": "ImageObject",
-            url: "https://dwizzyinfra.com/icon.webp",
+            url: "https://dwizzyinfra.com/photos/logos/logo-dwizzy-infra.png",
         },
     },
     mainEntityOfPage: {
@@ -50,8 +50,16 @@ const structuredData = {
 ---
 
 <Layout
-    title={`${post.title} - Dwizzy Infra Blog`}
-    description={post.description}
+    title="Monopole Erection Process Step by Step"
+    description="Step-by-step monopole erection: site survey, foundation, crane lifting, assembly, and inspection for power transmission towers."
+    image="/photos/owner2/urban-monopole-erection-crane-crew.webp"
+    ogType="article"
+    publishedTime={post.date}
+    breadcrumbs={[
+        { name: "Home", href: "/" },
+        { name: "Blog", href: "/blog/" },
+        { name: post.title, href: `/blog/monopole-erection-process/` },
+    ]}
 >
     <!-- Structured Data for SEO -->
     <script
@@ -64,7 +72,7 @@ const structuredData = {
         <section class="relative bg-black text-white py-20 overflow-hidden">
             <img
                 src="/photos/owner2/urban-monopole-erection-crane-crew.webp"
-                alt=""
+                alt="Crew and mobile crane erecting a monopole beside an urban road"
                 width="739"
                 height="1600"
                 class="absolute left-1/2 top-1/2 h-auto max-h-full w-auto max-w-full -translate-x-1/2 -translate-y-1/2 object-contain opacity-60"
@@ -242,7 +250,7 @@ const structuredData = {
                             These structures are widely used in power transmission, telecom, and infrastructure projects - and erecting them correctly is both a science and a skill. Understanding how monopole erection works helps engineers, contractors, and project managers plan better, avoid costly errors, and ensure long-term structural safety.
                         </p>
                         <p class="text-gray-700 leading-relaxed mb-6">
-                            At Dwizzy Infra, we specialize in high-quality monopole erection services across power transmission and infrastructure projects. Here's a clear, step-by-step breakdown of how the process actually works on the ground.
+                            At Dwizzy Infra, we specialize in high-quality <a href="/services/power-transmission/" class="text-primary underline">monopole erection services</a> across power transmission and infrastructure projects. Here's a clear, step-by-step breakdown of how the process actually works on the ground.
                         </p>
 
                         <!-- Step 1 -->
@@ -250,7 +258,7 @@ const structuredData = {
                             Step 1: Site Survey and Foundation Design
                         </h2>
                         <p class="text-gray-700 leading-relaxed mb-6">
-                            Every successful monopole erection begins long before any steel goes into the ground. Engineers conduct a thorough site survey to assess soil conditions, topography, load requirements, and environmental factors. Based on this data, a pile foundation or anchor bolt foundation is designed to support the monopole's weight, height, and expected wind loads.
+                            Every successful monopole erection begins long before any steel goes into the ground. Engineers conduct a thorough site survey to assess soil conditions, topography, load requirements, and environmental factors. Based on this data, a <a href="/services/pile-foundation/" class="text-primary underline">pile foundation</a> or anchor bolt foundation is designed to support the monopole's weight, height, and expected wind loads.
                         </p>
                         <p class="text-gray-700 leading-relaxed mb-6">
                             Getting the foundation right is non-negotiable. A poorly designed base compromises the entire structure.

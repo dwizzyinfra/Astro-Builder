@@ -39,7 +39,7 @@ const structuredData = {
         name: "Dwizzy Infra",
         logo: {
             "@type": "ImageObject",
-            url: "https://dwizzyinfra.com/icon.webp",
+            url: "https://dwizzyinfra.com/photos/logos/logo-dwizzy-infra.png",
         },
     },
     mainEntityOfPage: {
@@ -50,8 +50,16 @@ const structuredData = {
 ---
 
 <Layout
-    title={`${post.title} - Dwizzy Infra Blog`}
-    description={post.description}
+    title="Monopole Towers Guide for EPC Projects"
+    description="Monopole tower types, uses, and advantages for EPC and power transmission projects, including erection considerations."
+    image="/photos/owner/dmc-winch-piling-rig.webp"
+    ogType="article"
+    publishedTime={post.date}
+    breadcrumbs={[
+        { name: "Home", href: "/" },
+        { name: "Blog", href: "/blog/" },
+        { name: post.title, href: `/blog/monopole-towers-complete-guide/` },
+    ]}
 >
     <!-- Structured Data for SEO -->
     <script
@@ -64,7 +72,7 @@ const structuredData = {
         <section class="relative bg-black text-white py-20 overflow-hidden">
             <img
                 src="/photos/owner/dmc-winch-piling-rig.webp"
-                alt=""
+                alt="Tripod DMC winch piling rig on a foundation site"
                 width="738"
                 height="1600"
                 class="absolute left-1/2 top-1/2 h-auto max-h-full w-auto max-w-full -translate-x-1/2 -translate-y-1/2 object-contain opacity-60"
@@ -236,7 +244,7 @@ const structuredData = {
                         <p
                             class="text-xl text-gray-700 leading-relaxed mb-8 font-medium"
                         >
-                            Power transmission is the backbone of modern infrastructure. Whether you are managing an urban metro project, constructing a highway transmission line, or designing a high-voltage grid, the choice of tower can significantly impact project efficiency, safety, and cost. At Dwizzy Infra, we often explain to our clients that monopole towers are a modern, space-efficient solution ideal for EPC (Engineering, Procurement, and Construction) projects across India.
+                            <a href="/services/power-transmission/" class="text-primary underline">Power transmission</a> is the backbone of modern infrastructure. Whether you are managing an urban metro project, constructing a highway transmission line, or designing a high-voltage grid, the choice of tower can significantly impact project efficiency, safety, and cost. At Dwizzy Infra, we often explain to our clients that monopole towers are a modern, space-efficient solution ideal for EPC (Engineering, Procurement, and Construction) projects across India.
                         </p>
                         <p class="text-gray-700 leading-relaxed mb-6">
                             In this article, we will explore what monopole towers are, their types, applications, advantages, and why they are increasingly preferred over traditional lattice towers. If you’re an EPC contractor, project manager, or engineer, this Monopole guide will provide the technical insights needed to make informed infrastructure decisions.
@@ -393,7 +401,7 @@ const structuredData = {
                             At Dwizzy Infra, we have completed 60+ EPC projects involving monopole erection. One notable example is a metro rail electrification project, where tapered monopoles were used to optimize space while maintaining high-voltage transmission capacity. Challenges such as urban congestion and wind load stability were efficiently managed, showcasing our technical expertise and commitment to quality.
                         </p>
                         <p class="text-gray-700 leading-relaxed mb-6 font-semibold">
-                            Contact us today to start your project or learn more about our monopole erection services.
+                            Contact us today to start your project or learn more about our <a href="/services/power-transmission/#erection-work" class="text-primary underline">monopole erection services</a>.
                         </p>
 
                         <!-- Conclusion -->
