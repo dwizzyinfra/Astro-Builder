@@ -193,7 +193,7 @@ const whatsappLink = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
 			<a href="tel:+919217762100" class="bg-primary py-3 text-center text-sm font-semibold uppercase tracking-wider text-white">
 				Call +91 9217762100
 			</a>
-			<a href={whatsappLink} target="_blank" rel="noopener noreferrer" class="bg-[#25D366] py-3 text-center text-sm font-semibold uppercase tracking-wider text-white">
+			<a href={whatsappLink} target="_blank" rel="noopener noreferrer" class="bg-[#25D366] py-3 text-center text-sm font-semibold uppercase tracking-wider text-ink">
 				WhatsApp
 			</a>
 		</div>
@@ -202,7 +202,7 @@ const whatsappLink = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
 			target="_blank"
 			rel="noopener noreferrer"
 			aria-label="Chat on WhatsApp"
-			class="fixed bottom-5 right-5 z-[70] hidden h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform duration-300 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-[#25D366] focus:ring-offset-2 md:flex"
+			class="fixed bottom-5 right-5 z-[70] hidden h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-ink shadow-lg transition-transform duration-300 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-[#25D366] focus:ring-offset-2 md:flex"
 		>
 			<svg
 				xmlns="http://www.w3.org/2000/svg"
@@ -245,6 +245,21 @@ const whatsappLink = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
 				);
 
 				observer.observe(video);
+			});
+
+			const track = (eventName: string, params: Record<string, string> = {}) => {
+				const w = window as Window & { dataLayer?: Record<string, unknown>[]; gtag?: (...args: unknown[]) => void };
+				w.dataLayer = w.dataLayer || [];
+				w.dataLayer.push({ event: eventName, ...params });
+				if (typeof w.gtag === "function") w.gtag("event", eventName, params);
+			};
+
+			document.addEventListener("click", (event) => {
+				const link = (event.target as HTMLElement | null)?.closest("a");
+				if (!link) return;
+				const href = link.getAttribute("href") || "";
+				if (href.startsWith("tel:")) track("phone_click", { link_url: href });
+				if (href.includes("wa.me") || href.includes("whatsapp.com")) track("whatsapp_click", { link_url: href });
 			});
 		</script>
 	</body>
