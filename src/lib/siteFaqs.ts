@@ -82,7 +82,7 @@ export const siteFaqs: SiteFaq[] = [
 		group: "Monopole erection",
 		question: "Can you do both the foundation and the erection?",
 		answer:
-			"Yes. We have completed monopole foundation and erection on the same projects, including the 66 kV PSPCL line in Ludhiana and the 132 kV line in Gwalior.",
+			"Yes. We have completed monopole foundation and erection on the same projects, including the 132 kV line in Gwalior.",
 	},
 	{
 		group: "Monopole erection",
