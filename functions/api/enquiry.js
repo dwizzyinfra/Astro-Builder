@@ -69,13 +69,24 @@ async function handleEnquiry(context) {
 	const turnstileSecret = context.env.TURNSTILE_SECRET_KEY;
 	if (turnstileSecret) {
 		const token = text(form, "cf-turnstile-response");
-		const verify = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
-			method: "POST",
-			headers: { "Content-Type": "application/x-www-form-urlencoded" },
-			body: new URLSearchParams({ secret: turnstileSecret, response: token }),
-		});
-		const result = await verify.json().catch(() => ({ success: false }));
-		if (!result.success) {
+		if (!token) {
+			return json({ ok: false, error: "Please complete the spam check, or call +91 9217762100." }, 400);
+		}
+		try {
+			const verify = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+				method: "POST",
+				headers: { "Content-Type": "application/x-www-form-urlencoded" },
+				body: new URLSearchParams({
+					secret: turnstileSecret,
+					response: token,
+					remoteip: context.request.headers.get("CF-Connecting-IP") || "",
+				}),
+			});
+			const result = await verify.json().catch(() => ({ success: false }));
+			if (!result.success) {
+				return json({ ok: false, error: "Please complete the spam check, or call +91 9217762100." }, 400);
+			}
+		} catch {
 			return json({ ok: false, error: "Please complete the spam check, or call +91 9217762100." }, 400);
 		}
 	}
