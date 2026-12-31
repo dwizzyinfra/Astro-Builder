@@ -1,0 +1,195 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+const post = {
+	title: "How to Choose a Monopole Contractor for Transmission Line Projects in India",
+	description:
+		"A practical checklist for choosing a monopole contractor in India: scope, voltage experience, foundation, erection, stringing, ISO 9001:2015, documents, and site photos.",
+	author: "Vashu Dev",
+	date: "2026-12-31",
+	category: "Infrastructure",
+	readTime: "7 min read",
+	image: "/photos/owner3/workers-aligning-anchor-bolt-cage.webp",
+	keywords: [
+		"monopole contractor",
+		"monopole contractor India",
+		"how to choose a monopole contractor",
+		"monopole foundation",
+		"monopole erection",
+	],
+};
+
+const faqs = [
+	{
+		question: "What should a monopole contractor be able to show before award?",
+		answer:
+			"Ask for the scope the firm actually executes, voltage experience that matches the line, ISO 9001:2015 certification, a project list with clients and dates, and site photos of foundation or erection work. Drawings and the geotechnical report should come from the project, not from a generic brochure.",
+	},
+	{
+		question: "Can one monopole contractor do foundation, erection, and stringing?",
+		answer:
+			"Yes, where the contract includes those scopes. Some published Dwizzy Infra jobs are foundation only. Others include monopole foundation and monopole erection. Stringing of conductor, earth wire, and OPGW is carried out where the contract includes it.",
+	},
+	{
+		question: "Does a contractor near the site matter more than voltage experience?",
+		answer:
+			"Site access matters, but a nearby office is not enough on its own. The contractor still has to match the line voltage, the foundation drawing, and whether erection or stringing is included. Dwizzy Infra works Pan India from its Ghaziabad office.",
+	},
+	{
+		question: "Which voltage should the project list show?",
+		answer:
+			"Completed monopole work on the Dwizzy Infra project list includes 33 kV, 66 kV, 132 kV, 220 kV, and 400 kV lines. Transmission line capability is 33–765 kV. The highest monopole voltage on the published project list is 400 kV.",
+	},
+];
+
+const structuredData = {
+	"@context": "https://schema.org",
+	"@type": "Article",
+	headline: post.title,
+	description: post.description,
+	image: "https://dwizzyinfra.com/photos/owner3/workers-aligning-anchor-bolt-cage.webp",
+	datePublished: post.date,
+	dateModified: post.date,
+	author: { "@type": "Person", name: post.author },
+	publisher: {
+		"@type": "Organization",
+		name: "Dwizzy Infra Private Limited",
+		logo: { "@type": "ImageObject", url: "https://dwizzyinfra.com/photos/logos/logo-dwizzy-infra.png" },
+	},
+	mainEntityOfPage: {
+		"@type": "WebPage",
+		"@id": "https://dwizzyinfra.com/blog/how-to-choose-a-monopole-contractor-india/",
+	},
+	keywords: post.keywords.join(", "),
+};
+
+const faqSchema = {
+	"@context": "https://schema.org",
+	"@type": "FAQPage",
+	mainEntity: faqs.map((faq) => ({
+		"@type": "Question",
+		name: faq.question,
+		acceptedAnswer: { "@type": "Answer", text: faq.answer },
+	})),
+};
+---
+
+<Layout
+	title="How to Choose a Monopole Contractor in India | Dwizzy"
+	description={post.description}
+	image={post.image}
+	ogType="article"
+	publishedTime={post.date}
+	breadcrumbs={[
+		{ name: "Home", href: "/" },
+		{ name: "Blog", href: "/blog/" },
+		{ name: post.title, href: "/blog/how-to-choose-a-monopole-contractor-india/" },
+	]}
+	jsonLd={[structuredData, faqSchema]}
+	monopoleLinks
+>
+	<main>
+		<article class="bg-white py-16">
+			<div class="mx-auto max-w-3xl px-4 lg:px-6">
+				<p class="text-xs font-semibold uppercase tracking-[0.22em] text-primary">{post.category}</p>
+				<h1 class="mt-3 text-3xl font-semibold leading-tight md:text-5xl">{post.title}</h1>
+				<p class="mt-4 text-sm text-steel">{post.author} · {post.date} · {post.readTime}</p>
+				<img
+					src={post.image}
+					alt="Workers aligning a monopole anchor-bolt cage"
+					width="1040"
+					height="620"
+					class="mt-8 h-auto w-full object-contain"
+				/>
+				<div class="mt-8 space-y-5 text-base leading-relaxed text-steel">
+					<p>
+						Choosing a monopole contractor is a scope decision before it is a price decision. A transmission line may need only the foundation, or it may need foundation, erection, and stringing together. The firm that is right for one package can be the wrong firm for another. This note is a checklist for utilities, EPC contractors, and project managers who are comparing monopole contractors in India. It does not replace the tender, the drawing, or the geotechnical report.
+					</p>
+					<p>
+						Dwizzy Infra Private Limited is a monopole contractor working Pan India from its registered office in Ghaziabad. The company is ISO 9001:2015 certified and has completed 60+ projects. For the service pages, see <a href="/services/monopole-contractor/" class="font-semibold text-primary">monopole contractor</a>, <a href="/services/monopole-foundation/" class="font-semibold text-primary">monopole foundation</a>, and <a href="/services/monopole-erection/" class="font-semibold text-primary">monopole erection</a>. The published job list is on the <a href="/projects/" class="font-semibold text-primary">projects</a> page.
+					</p>
+
+					<h2 class="pt-4 text-2xl font-semibold text-ink">Write down the scope before you compare firms</h2>
+					<p>
+						Start with what the contract actually asks for. A foundation package needs boring or the specified foundation method, the reinforcement cage, anchor bolts, and concrete. An erection package needs a cured foundation, the monopole sections, and a lift plan. Stringing, where it is included, covers conductor, earth wire, and OPGW. If the enquiry does not say which of these are included, two contractors can quote different jobs and both look complete.
+					</p>
+					<p>
+						The project list already shows this split. The 66 kV PSPCL line in Ludhiana records Dwizzy Infra’s role as the monopole foundation work. The 132 kV Gwalior line records monopole foundation and monopole erection. The ongoing 33 kV Jaisalmer work also records foundation and erection. Ask every bidder to mark the same split on their offer, location by location.
+					</p>
+
+					<h2 class="pt-4 text-2xl font-semibold text-ink">Match voltage experience to the line, not to a slogan</h2>
+					<p>
+						A monopole contractor should be able to point to completed work at or near the voltage of your line. On the published list, completed monopole work includes 33 kV, 66 kV, 132 kV, 220 kV, and 400 kV lines. The 400 kV examples are the monopole line from Gaur City, Noida to Pratap Vihar, Ghaziabad, and the Jalpura–Khurja transmission line. Both of those records are foundation jobs. Transmission line capability is 33–765 kV. The highest monopole voltage on the project list itself is 400 kV, so a 765 kV enquiry should be discussed against capability and the drawing, not treated as a completed monopole reference.
+					</p>
+					<p>
+						Voltage also changes the foundation. For 132 kV, 220 kV, and 400 kV work, published boring diameters include 2200 mm, 2500 mm, 3000 mm, 3200 mm, 3500 mm, and 4500 mm. Other projects use smaller diameters. The diameter on your line still comes from that location’s drawing. A contractor who quotes a typical size from another project has not yet read the job.
+					</p>
+
+					<h2 class="pt-4 text-2xl font-semibold text-ink">Check foundation, erection, and stringing as separate skills</h2>
+					<h3 class="pt-2 text-xl font-semibold text-ink">Foundation</h3>
+					<p>
+						Foundation work follows the approved drawing, the geotechnical report, and the technical specification. The crew has to reach the specified diameter and depth, place the cage, set the anchor bolts to the monopole bolt pattern, and concrete the foundation. Ground can change along one line. Hard rock, as on the Jaisalmer work, changes the boring method and the time needed. Ask how the contractor will handle the ground described in your report. The foundation types already used on published work are set out in the <a href="/blog/monopole-foundation-design-pile-caisson-open/" class="font-semibold text-primary">pile, caisson, and open foundation note</a>, and the site sequence is in the <a href="/blog/monopole-foundation-transmission-line-india/" class="font-semibold text-primary">monopole foundation guide</a>.
+					</p>
+					<h3 class="pt-2 text-xl font-semibold text-ink">Erection</h3>
+					<p>
+						Erection should not start on a foundation that has not cured. On this site, erection on site typically takes 2–7 days after the foundation has cured for 21–28 days. Ask whether erection is in the same contract, and whether the foundation record and the bolt template will be handed over together. The lift sequence is explained in <a href="/blog/monopole-erection-process/" class="font-semibold text-primary">how monopole erection works</a>. If the line could use a lattice tower instead, the comparison is in <a href="/blog/monopole-vs-lattice-tower/" class="font-semibold text-primary">monopole vs lattice tower</a>.
+					</p>
+					<h3 class="pt-2 text-xl font-semibold text-ink">Stringing</h3>
+					<p>
+						Stringing is not automatic once the monopole is up. Where the contract includes it, the work is installation of conductor, earth wire, and OPGW. Ask the contractor to say plainly whether stringing is included, excluded, or to be confirmed after erection. A monopole contractor who is silent on stringing has left a gap in the programme.
+					</p>
+
+					<h2 class="pt-4 text-2xl font-semibold text-ink">Look at safety records, certification, and documents</h2>
+					<p>
+						ISO 9001:2015 is the certification published for Dwizzy Infra. Ask any bidder for the certificate, and ask who is responsible for the method statement, the cage and bolt checks, and the handover record. Safety on a monopole site is practical: helmets and harnesses where the lift requires them, a clear lift area, and no erection before the foundation is ready. Do not treat a certificate as a substitute for the drawing. The certificate says the firm runs a quality system. The drawing says what has to be built at that location.
+					</p>
+					<p>
+						Documents worth asking for are the foundation drawing, the monopole drawing or bolt template, the geotechnical report, the technical specification, and the programme. If erection is included, ask for the lift plan before the crane is booked. If the site cannot take the planned rig or crane, that limit should be known before the start date is fixed.
+					</p>
+
+					<h2 class="pt-4 text-2xl font-semibold text-ink">Ask for site photos and a project list you can check</h2>
+					<p>
+						A project list is useful only if you can read the scope, the client, and the status. The projects page shows 22 selected projects from 60+ completed projects, with scope, diameter, client, completion date, and status. Site photos should match the work being claimed. A foundation photo should show the cage, the bolts, or the finished foundation. An erection photo should show the monopole and the crane, not a stock tower from another line. If a bidder cannot show either a checkable project or a site photo, keep asking.
+					</p>
+					<p>
+						For a plain explanation of what a monopole is and where it is used, see <a href="/blog/monopole-towers-complete-guide/" class="font-semibold text-primary">monopole towers explained</a>. Use that as background. Use the project list and the drawings to choose the contractor.
+					</p>
+
+					<h2 class="pt-4 text-2xl font-semibold text-ink">A short checklist before you award</h2>
+					<ul class="list-disc space-y-2 pl-6">
+						<li>Write whether the package is foundation only, foundation and erection, or foundation, erection, and stringing.</li>
+						<li>Match the line voltage to completed work the contractor can name, and keep 765 kV capability separate from the highest published monopole voltage of 400 kV.</li>
+						<li>Confirm the foundation method and diameter from the drawing for each location, including hard rock where the report shows it.</li>
+						<li>Ask for ISO 9001:2015 certification and for the documents the site team will actually use.</li>
+						<li>Ask for site photos and a project list with scope, client, and status.</li>
+						<li>Confirm curing time before erection, and whether stringing is included.</li>
+						<li>Send the location, voltage, number of monopoles, drawings, and access limits with the enquiry.</li>
+					</ul>
+					<p>
+						People searching for a monopole contractor near the site still need this same check. A nearby office helps coordination, but the firm also has to reach the line and execute the contracted scope. Dwizzy Infra’s office is at C2-36, UG Floor, KA-323, Sector-12, Pratap Vihar, Ghaziabad, Uttar Pradesh 201009, and the work is taken Pan India.
+					</p>
+
+					<h2 class="pt-4 text-2xl font-semibold text-ink">Frequently asked questions</h2>
+					<div class="space-y-4">
+						{
+							faqs.map((faq) => (
+								<div class="border border-black/10 p-5">
+									<h3 class="text-lg font-semibold text-ink">{faq.question}</h3>
+									<p class="mt-2">{faq.answer}</p>
+								</div>
+							))
+						}
+					</div>
+
+					<h2 class="pt-4 text-2xl font-semibold text-ink">Send the line details before you appoint</h2>
+					<p>
+						A useful enquiry includes the site location, line voltage, number of monopoles, drawings, and whether the foundations are already complete. Say if erection or stringing is also required, and mention any restriction on bringing a rig or crane to the site. Call +91 9217762100 or use the <a href="/contact/" class="font-semibold text-primary">contact page</a>. The Ghaziabad office can then check the scope against the drawing before a programme is agreed.
+					</p>
+					<p>
+						<a href="/contact/" class="inline-flex bg-primary px-6 py-3 text-sm font-semibold uppercase tracking-wider text-white hover:bg-ink">Get a quote</a>
+					</p>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>
