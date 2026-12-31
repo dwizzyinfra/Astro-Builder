@@ -15,34 +15,42 @@ const articles = [
 	{ href: "/blog/benefits-of-piling-foundations-in-construction-projects/", title: "Benefits of Piling Foundations in Construction Projects" },
 ];
 
+const bio =
+	"Akshay Panwar is the Director of Dwizzy Infra Private Limited in Ghaziabad, the company he founded. Before Dwizzy Infra, he worked as Marketing Manager at Sapphire Infracare LLP and as Assistant Project Coordinator at Auskini Infraqp Private Limited, and started his career as a management trainee with Indian Railways. He holds an MBA from Uttarakhand Technical University.";
+
 const personSchema = {
 	"@context": "https://schema.org",
 	"@type": "Person",
-	name: "Vashu Dev",
+	name: "Akshay Panwar",
 	jobTitle: "Director",
 	worksFor: {
 		"@type": "Organization",
 		name: "Dwizzy Infra Private Limited",
 		url: "https://dwizzyinfra.com/",
 	},
-	url: "https://dwizzyinfra.com/author/vashu-dev/",
+	url: "https://dwizzyinfra.com/author/akshay-panwar/",
+	sameAs: ["https://www.linkedin.com/in/akshay-panwar0002/"],
 };
 ---
 
 <Layout
-	title="Vashu Dev, Director | Dwizzy Infra"
-	description="Vashu Dev is Director of Dwizzy Infra Private Limited and the author of the company’s technical articles."
+	title="Akshay Panwar, Director | Dwizzy Infra"
+	description="Akshay Panwar is Director of Dwizzy Infra Private Limited in Ghaziabad and the author of the company’s technical articles."
 	breadcrumbs={[
 		{ name: "Home", href: "/" },
-		{ name: "Vashu Dev", href: "/author/vashu-dev/" },
+		{ name: "Akshay Panwar", href: "/author/akshay-panwar/" },
 	]}
 	jsonLd={personSchema}
 >
 	<main class="bg-white py-16">
 		<div class="mx-auto max-w-3xl px-4 lg:px-6">
 			<p class="text-xs font-semibold uppercase tracking-[0.22em] text-primary">Author</p>
-			<h1 class="mt-3 text-3xl font-semibold md:text-5xl">Vashu Dev</h1>
+			<h1 class="mt-3 text-3xl font-semibold md:text-5xl">Akshay Panwar</h1>
 			<p class="mt-4 text-lg text-steel">Director, Dwizzy Infra Private Limited</p>
+			<p class="mt-6 leading-relaxed text-steel">{bio}</p>
+			<p class="mt-4">
+				<a href="https://www.linkedin.com/in/akshay-panwar0002/" class="font-semibold text-primary hover:text-ink" rel="noopener noreferrer">LinkedIn</a>
+			</p>
 			<h2 class="mt-12 text-2xl font-semibold">Articles</h2>
 			<ul class="mt-6 space-y-3">
 				{
