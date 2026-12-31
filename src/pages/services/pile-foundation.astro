@@ -3,7 +3,7 @@ import Layout from "../../layouts/Layout.astro";
 import PageHero from "../../components/modern/PageHero.astro";
 import CTA from "../../components/modern/CTA.astro";
 import RelatedArticles from "../../components/modern/RelatedArticles.astro";
-import { serviceJsonLd } from "../../lib/seo";
+import { serviceJsonLd, videoJsonLd } from "../../lib/seo";
 
 const pileSchema = serviceJsonLd({
 	name: "Pile foundation and DMC piling",
@@ -23,7 +23,16 @@ const pileSchema = serviceJsonLd({
 		{ name: "Services", href: "/services/" },
 		{ name: "Pile foundation", href: "/services/pile-foundation/" },
 	]}
-	jsonLd={pileSchema}
+	jsonLd={[
+		pileSchema,
+		videoJsonLd({
+			name: "Rotary auger drilling a pile foundation",
+			description: "A rotary auger drilling a pile foundation.",
+			thumbnailUrl: "/videos/rotary-auger-drilling.webp",
+			contentUrl: "/videos/rotary-auger-drilling.mp4",
+			uploadDate: "2026-12-29",
+		}),
+	]}
 >
 	<main>
 		<PageHero

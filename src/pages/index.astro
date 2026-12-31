@@ -1,5 +1,30 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { videoJsonLd } from "../lib/seo";
+
+const homepageVideos = [
+	videoJsonLd({
+		name: "Crane lifting a monopole section",
+		description: "Crane lifting a monopole section on a live site.",
+		thumbnailUrl: "/videos/monopole-erection-lift.webp",
+		contentUrl: "/videos/monopole-erection-lift.mp4",
+		uploadDate: "2026-12-29",
+	}),
+	videoJsonLd({
+		name: "Tripod piling rig on a foundation site",
+		description: "A tripod piling rig at work on a foundation site.",
+		thumbnailUrl: "/videos/dmc-piling-in-action.webp",
+		contentUrl: "/videos/dmc-piling-in-action.mp4",
+		uploadDate: "2026-12-29",
+	}),
+	videoJsonLd({
+		name: "Rotary auger drilling a foundation",
+		description: "A rotary auger drilling a foundation.",
+		thumbnailUrl: "/videos/rotary-auger-drilling.webp",
+		contentUrl: "/videos/rotary-auger-drilling.mp4",
+		uploadDate: "2026-12-29",
+	}),
+];
 import Hero from "../components/modern/Hero.astro";
 import MonopoleErection from "../components/modern/MonopoleErection.astro";
 import About from "../components/modern/About.astro";
@@ -16,6 +41,7 @@ import ServiceArea from "../components/modern/ServiceArea.astro";
 	title="EPC Monopole Contractor | Dwizzy Infra Private Limited"
 	description="EPC monopole contractor for transmission lines, foundation and erection. Based in Ghaziabad, Delhi NCR, serving Pan India."
 	image="/photos/monopole-towers-looking-up-cover.webp"
+	jsonLd={homepageVideos}
 >
 	<main>
 		<Hero />

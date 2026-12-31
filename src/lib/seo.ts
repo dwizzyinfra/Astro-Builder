@@ -81,6 +81,7 @@ export function organizationJsonLd() {
 			},
 		],
 		sameAs: company.sameAs,
+		taxID: "09AALCD1974E1ZH",
 		description: company.description,
 		knowsAbout: [
 			"Monopole",
@@ -114,6 +115,7 @@ export function serviceJsonLd(input: {
 	description: string;
 	url: string;
 	serviceType: string;
+	areaServed?: string;
 }) {
 	return {
 		"@context": "https://schema.org",
@@ -127,10 +129,27 @@ export function serviceJsonLd(input: {
 			"@id": `${SITE_URL}/#organization`,
 			name: COMPANY_NAME,
 		},
-		areaServed: {
-			"@type": "Country",
-			name: "India",
-		},
+		areaServed: input.areaServed
+			? { "@type": "AdministrativeArea", name: input.areaServed }
+			: { "@type": "Country", name: "India" },
+	};
+}
+
+export function videoJsonLd(input: {
+	name: string;
+	description: string;
+	thumbnailUrl: string;
+	contentUrl: string;
+	uploadDate: string;
+}) {
+	return {
+		"@context": "https://schema.org",
+		"@type": "VideoObject",
+		name: input.name,
+		description: input.description,
+		thumbnailUrl: absoluteUrl(input.thumbnailUrl),
+		contentUrl: absoluteUrl(input.contentUrl),
+		uploadDate: input.uploadDate,
 	};
 }
 
