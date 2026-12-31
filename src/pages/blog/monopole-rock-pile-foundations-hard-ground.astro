@@ -4,14 +4,32 @@ import Layout from "../../layouts/Layout.astro";
 const post = {
 	title: "Rock Pile Foundations for Monopole Lines in Hard Ground",
 	description:
-		"What changes when a monopole foundation is bored in hard rock, using 33 kV rock pile work in Jaisalmer and the foundation checks used by Dwizzy Infra.",
+		"What changes when a monopole foundation is bored in hard rock, using 33 kV rock pile work in Jaisalmer, the checks used before boring, and the BIS guidelines that apply to rock-founded piles.",
 	author: "Vashu Dev",
 	date: "2026-12-30",
 	category: "Infrastructure",
-	readTime: "6 min read",
+	readTime: "8 min read",
 	image: "/photos/owner2/crane-lifting-monopole-top-section.webp",
-	keywords: ["rock pile foundation", "monopole foundation hard rock", "33 kV monopole"],
+	keywords: ["rock pile foundation", "monopole foundation hard rock", "33 kV monopole", "IS 14593"],
 };
+
+const faqs = [
+	{
+		question: "Does hard rock change the monopole foundation method?",
+		answer:
+			"Yes. Hard rock changes boring progress, the equipment needed to reach the specified depth, and the time allowed in the programme. The founding level still has to match the drawing.",
+	},
+	{
+		question: "Can the Jaisalmer diameters be copied onto another line?",
+		answer:
+			"No. The Jaisalmer work uses 2000 mm and 2500 mm rock pile foundations. A diameter from that work should not be copied onto a different voltage or a different drawing.",
+	},
+	{
+		question: "Does IS 14593 cover the Jaisalmer rock pile diameters?",
+		answer:
+			"IS 14593:1998 is the BIS guideline for design and construction of bored cast-in-situ piles founded on rocks. Its published scope covers piles of diameter less than or equal to 1500 mm. The Jaisalmer rock piles are 2000 mm and 2500 mm, so that guideline’s diameter limit does not cover those piles. The project drawing and specification govern.",
+	},
+];
 
 const structuredData = {
 	"@context": "https://schema.org",
@@ -21,7 +39,7 @@ const structuredData = {
 	image: "https://dwizzyinfra.com/photos/owner2/crane-lifting-monopole-top-section.webp",
 	datePublished: post.date,
 	dateModified: "2026-12-31",
-	author: { "@type": "Person", name: post.author },
+	author: { "@type": "Person", name: post.author, url: "https://dwizzyinfra.com/author/vashu-dev/" },
 	publisher: {
 		"@type": "Organization",
 		name: "Dwizzy Infra Private Limited",
@@ -32,6 +50,16 @@ const structuredData = {
 		"@id": "https://dwizzyinfra.com/blog/monopole-rock-pile-foundations-hard-ground/",
 	},
 	keywords: post.keywords.join(", "),
+};
+
+const faqSchema = {
+	"@context": "https://schema.org",
+	"@type": "FAQPage",
+	mainEntity: faqs.map((faq) => ({
+		"@type": "Question",
+		name: faq.question,
+		acceptedAnswer: { "@type": "Answer", text: faq.answer },
+	})),
 };
 ---
 
@@ -46,7 +74,7 @@ const structuredData = {
 		{ name: "Blog", href: "/blog/" },
 		{ name: post.title, href: "/blog/monopole-rock-pile-foundations-hard-ground/" },
 	]}
-	jsonLd={structuredData}
+	jsonLd={[structuredData, faqSchema]}
 	monopoleLinks
 >
 	<main>
@@ -54,7 +82,9 @@ const structuredData = {
 			<div class="mx-auto max-w-3xl px-4 lg:px-6">
 				<p class="text-xs font-semibold uppercase tracking-[0.22em] text-primary">{post.category}</p>
 				<h1 class="mt-3 text-3xl font-semibold leading-tight md:text-5xl">{post.title}</h1>
-				<p class="mt-4 text-sm text-steel">{post.author} · {post.date} · {post.readTime}</p>
+				<p class="mt-4 text-sm text-steel">
+					<a href="/author/vashu-dev/" class="font-semibold text-primary">{post.author}</a> · {post.date} · {post.readTime}
+				</p>
 				<img
 					src={post.image}
 					alt="Crane lifting a monopole top section"
@@ -75,7 +105,15 @@ const structuredData = {
 						Ongoing 33 kV monopole transmission line work in Jaisalmer, Rajasthan, for ACME Solar Holdings Ltd covers monopole foundation and monopole erection. Diameters are 2000 mm and 2500 mm. The work includes 2000 mm and 2500 mm rock pile foundations and a total executed scope of 22 km of 33 kV monopole transmission line in hard rock strata.
 					</p>
 					<p>
-						The Jaisalmer work is Dwizzy Infra’s hard-rock monopole example. Other monopole foundations include normal-soil and mixed sites, with larger boring diameters on 132 kV, 220 kV, and 400 kV lines. A rock pile diameter from the Jaisalmer work should not be copied onto a different voltage or a different drawing.
+						The published record is two related lines. One is the 250 MW ACME Surya Power Fatehgarh-II 33 kV line, about 16 km. The other is the 320 MW ACME Sun Power Fatehgarh-II 33 kV multi-circuit line with 2000 mm and 2500 mm rock pile foundations. Both are recorded as ongoing. The Jaisalmer work is Dwizzy Infra’s hard-rock monopole example. Other monopole foundations include normal-soil and mixed sites, with larger boring diameters on 132 kV, 220 kV, and 400 kV lines.
+					</p>
+
+					<h2 class="pt-4 text-2xl font-semibold text-ink">What changes on a hard-rock location</h2>
+					<p>
+						On a normal-soil location, the bore, the cage, and the concrete still follow the drawing. On hard rock, the same drawing still governs, but the crew has to confirm that the rig can reach the specified depth before the programme is fixed. A rock pile diameter from one line is not a default for the next line. Voltage, load, and ground can all differ.
+					</p>
+					<p>
+						The foundation still has to hold the reinforcement cage and the anchor bolts for the monopole base plate. Rock does not relax the bolt pattern. If the bore stops short of the specified depth, or the cage cannot be set to the drawing, erection should not be planned on that foundation.
 					</p>
 
 					<h2 class="pt-4 text-2xl font-semibold text-ink">What to confirm before boring</h2>
@@ -85,12 +123,33 @@ const structuredData = {
 						<li>The bore should stay within the specified diameter and reach the specified depth.</li>
 						<li>Cage alignment and anchor-bolt position still have to match the monopole bolt pattern.</li>
 						<li>Site access for the rig, the cage, and concrete supply should be checked with the enquiry.</li>
+						<li>Erection should stay a separate handover unless the contract includes it. The Jaisalmer record includes both foundation and erection.</li>
 					</ul>
+
+					<h2 class="pt-4 text-2xl font-semibold text-ink">BIS guidelines that relate to rock-founded piles</h2>
+					<p>
+						The Bureau of Indian Standards lists IS 14593:1998, Design and construction of bored cast-in-situ piles founded on rocks – Guidelines. The published scope covers load-bearing concrete bored cast-in-situ piles of diameter less than or equal to 1500 mm that carry load to rock. The Jaisalmer rock piles are 2000 mm and 2500 mm, so that diameter limit does not cover those piles. Use the project drawing and specification for the Jaisalmer sizes.
+					</p>
+					<p>
+						BIS also lists IS 2911 (Part 1/Sec 2):2010, Design and construction of pile foundations – Code of practice, bored cast in-situ concrete piles, and IS 2911 (Part 4):2013 for load tests on piles. Those documents do not replace the monopole foundation drawing. They are the published Indian references a technical reviewer can check. The BIS committee record lists IS 14593:1998 as reaffirmed in November 2023.
+					</p>
 
 					<h2 class="pt-4 text-2xl font-semibold text-ink">What to send with the enquiry</h2>
 					<p>
-						Send the site location, number of foundations, foundation drawings, geotechnical report, and expected schedule. Mention any restriction on bringing drilling equipment to the site. If erection is also required, say so. Call +91 9217762100, email info@dwizzyinfra.com, or use the <a href="/contact/" class="font-semibold text-primary">contact page</a>.
+						Send the site location, number of foundations, foundation drawings, geotechnical report, and expected schedule. Mention any restriction on bringing drilling equipment to the site. If erection is also required, say so. Call +91 9217762100, Monday to Friday, 10:00 AM to 6:00 PM, email info@dwizzyinfra.com, or use the <a href="/contact/" class="font-semibold text-primary">contact page</a>.
 					</p>
+
+					<h2 class="pt-4 text-2xl font-semibold text-ink">Frequently asked questions</h2>
+					<div class="space-y-4">
+						{
+							faqs.map((faq) => (
+								<div class="border border-black/10 p-5">
+									<h3 class="text-lg font-semibold text-ink">{faq.question}</h3>
+									<p class="mt-2">{faq.answer}</p>
+								</div>
+							))
+						}
+					</div>
 				</div>
 			</div>
 		</article>

@@ -33,6 +33,7 @@ const structuredData = {
     author: {
         "@type": "Person",
         name: post.author,
+        url: "https://dwizzyinfra.com/author/vashu-dev/",
     },
     publisher: {
         "@type": "Organization",
@@ -186,7 +187,7 @@ const structuredData = {
                                     d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"
                                     clip-rule="evenodd"></path>
                             </svg>
-                            <span>{post.author}</span>
+                            <a href="/author/vashu-dev/" class="hover:text-primary">{post.author}</a>
                         </div>
                         <div class="flex items-center gap-2">
                             <svg
