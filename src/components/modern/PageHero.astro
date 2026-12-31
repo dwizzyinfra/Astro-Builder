@@ -12,6 +12,11 @@ interface Props {
 
 const { eyebrow, title, description, image, imageAlt, imageWidth, imageHeight } = Astro.props;
 const landscape = imageWidth / imageHeight >= 1.2;
+const mobileSrc = image.replace(/\.webp$/, "-800.webp");
+const { existsSync } = await import("node:fs");
+const { join } = await import("node:path");
+const hasMobile = image.endsWith(".webp") && existsSync(join(process.cwd(), "public", mobileSrc));
+const mobileWidth = 800;
 ---
 
 <section class="bg-ink text-white">
@@ -26,6 +31,8 @@ const landscape = imageWidth / imageHeight >= 1.2;
 		<div class="order-1 flex items-center justify-center px-4 py-6 lg:order-2 lg:px-8 lg:py-8">
 			<img
 				src={image}
+				srcset={hasMobile ? `${mobileSrc} ${mobileWidth}w, ${image} ${imageWidth}w` : undefined}
+				sizes={hasMobile ? "(max-width: 1023px) 92vw, 42vw" : undefined}
 				alt={imageAlt}
 				width={imageWidth}
 				height={imageHeight}

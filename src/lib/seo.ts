@@ -28,6 +28,8 @@ export const company = {
 		"https://www.linkedin.com/company/dwizzy-infra/",
 		"https://www.instagram.com/dwizzy_infra/",
 		"https://www.indiamart.com/dwizzyinfra/",
+		"https://www.tradeindia.com/dwizzy-infra-private-limited-180333316/",
+		"https://www.justdial.com/Ghaziabad/Dwizzy-Infra-Private-Limited-Vishal-Mega-Mart-Pratap-Vihar-Sector-12/011PXX11-XX11-261230113413-N3P7_BZDET",
 	],
 	description:
 		"Power transmission and pile foundation contractor working Pan India: monopole foundation and erection from 33–765 kV, lattice and NBT tower foundation and erection, transmission line stringing, pile foundations, DMC piling, sheet piling, rock anchoring, pile load testing, and heavy civil works.",
@@ -71,6 +73,10 @@ export function organizationJsonLd() {
 			{ "@type": "AdministrativeArea", name: "Punjab" },
 			{ "@type": "AdministrativeArea", name: "Madhya Pradesh" },
 			{ "@type": "AdministrativeArea", name: "Maharashtra" },
+			{ "@type": "AdministrativeArea", name: "Haryana" },
+			{ "@type": "AdministrativeArea", name: "Rajasthan" },
+			{ "@type": "AdministrativeArea", name: "Uttarakhand" },
+			{ "@type": "AdministrativeArea", name: "Chhattisgarh" },
 		],
 		openingHoursSpecification: [
 			{
