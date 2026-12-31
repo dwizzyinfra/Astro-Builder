@@ -4,6 +4,9 @@ export const COMPANY_NAME = "Dwizzy Infra Private Limited";
 export const DEFAULT_OG_IMAGE = "/photos/monopole-towers-looking-up-cover.webp";
 export const LOGO_PATH = "/photos/logos/logo-dwizzy-infra.png";
 
+export const OFFICE_ADDRESS =
+	"C2-36, UG Floor, KA-323, Sector-12, Pratap Vihar, Ghaziabad, Uttar Pradesh 201009";
+
 export const company = {
 	name: COMPANY_NAME,
 	alternateName: SITE_NAME,
@@ -14,7 +17,7 @@ export const company = {
 	email: "info@dwizzyinfra.com",
 	telephone: "+91 9217762100",
 	address: {
-		streetAddress: "C2-36, KA-323, Sector-12, Pratap Vihar",
+		streetAddress: "C2-36, UG Floor, KA-323, Sector-12, Pratap Vihar",
 		addressLocality: "Ghaziabad",
 		addressRegion: "Uttar Pradesh",
 		postalCode: "201009",

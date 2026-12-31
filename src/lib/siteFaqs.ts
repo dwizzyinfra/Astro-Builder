@@ -1,3 +1,5 @@
+import { OFFICE_ADDRESS } from "./seo";
+
 export interface SiteFaq {
 	question: string;
 	answer: string;
@@ -14,7 +16,7 @@ export const siteFaqs: SiteFaq[] = [
 	{
 		group: "Company",
 		question: "Where is the office?",
-		answer: "C2-36, KA-323, Sector-12, Pratap Vihar, Ghaziabad, Uttar Pradesh, 201009, India.",
+		answer: OFFICE_ADDRESS,
 	},
 	{
 		group: "Company",
@@ -32,19 +34,19 @@ export const siteFaqs: SiteFaq[] = [
 		group: "Monopole contractor",
 		question: "Do you work as a monopole contractor near Ghaziabad?",
 		answer:
-			"Yes. The registered office is C2-36, KA-323, Sector-12, Pratap Vihar, Ghaziabad, Uttar Pradesh 201009. Listed work includes the 400 kV monopole line from Gaur City, Noida to Pratap Vihar, Ghaziabad.",
+			"Yes. The registered office is C2-36, UG Floor, KA-323, Sector-12, Pratap Vihar, Ghaziabad, Uttar Pradesh 201009. Completed work includes the 400 kV monopole line from Gaur City, Noida to Pratap Vihar, Ghaziabad.",
 	},
 	{
 		group: "Monopole contractor",
 		question: "Which voltages have you completed?",
 		answer:
-			"Listed monopole work includes 33 kV, 66 kV, 132 kV, 220 kV, and 400 kV lines. Transmission line capability on this site is stated as 33-765 kV.",
+			"Completed monopole work includes 33 kV, 66 kV, 132 kV, 220 kV, and 400 kV lines. Transmission line capability is 33-765 kV.",
 	},
 	{
 		group: "Monopole contractor",
 		question: "Can one contractor do foundation, erection, and stringing?",
 		answer:
-			"Yes, where those scopes are in the contract. Several listed projects include both monopole foundation and monopole erection. Stringing of conductor, earth wire, and OPGW is carried out where the contract includes it.",
+			"Yes, where those scopes are in the contract. Several completed projects include both monopole foundation and monopole erection. Stringing of conductor, earth wire, and OPGW is carried out where the contract includes it.",
 	},
 	{
 		group: "Monopole foundation",
@@ -56,13 +58,13 @@ export const siteFaqs: SiteFaq[] = [
 		group: "Monopole foundation",
 		question: "Which foundation types do you use for monopoles?",
 		answer:
-			"Listed work includes bored monopole foundations, monopole pile foundations, rock pile foundations, and the PSPCL Ludhiana steel caisson pilot driven with a vibro hammer. The type follows the project drawing and ground conditions.",
+			"Foundation work includes bored monopole foundations, monopole pile foundations, rock pile foundations, and the PSPCL Ludhiana steel caisson pilot driven with a vibro hammer. The type follows the project drawing and ground conditions.",
 	},
 	{
 		group: "Monopole foundation",
 		question: "Which boring diameters have you used on monopole foundations?",
 		answer:
-			"For 220 kV, 132 kV and 400 kV clients we have constructed monopole foundations with boring diameters of 2200 mm, 2500 mm, 3000 mm, 3200 mm, 3500 mm and 4500 mm. Other listed projects include smaller diameters for lower-voltage lines and substations.",
+			"For 220 kV, 132 kV and 400 kV clients we have constructed monopole foundations with boring diameters of 2200 mm, 2500 mm, 3000 mm, 3200 mm, 3500 mm and 4500 mm. Other projects include smaller diameters for lower-voltage lines and substations.",
 	},
 	{
 		group: "Monopole foundation",

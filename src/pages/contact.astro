@@ -47,6 +47,22 @@ import OfficeMap from "../components/modern/OfficeMap.astro";
 							<input type="email" id="email" name="email" class="w-full border border-black/15 px-4 py-3 focus:border-primary focus:outline-none" required />
 						</div>
 						<div>
+							<label for="phone" class="mb-2 block text-sm font-medium">Phone</label>
+							<input type="tel" id="phone" name="phone" class="w-full border border-black/15 px-4 py-3 focus:border-primary focus:outline-none" required />
+						</div>
+						<div>
+							<label for="project_location" class="mb-2 block text-sm font-medium">Project location</label>
+							<input type="text" id="project_location" name="project_location" class="w-full border border-black/15 px-4 py-3 focus:border-primary focus:outline-none" required />
+						</div>
+						<div>
+							<label for="line_voltage" class="mb-2 block text-sm font-medium">Line voltage</label>
+							<input type="text" id="line_voltage" name="line_voltage" class="w-full border border-black/15 px-4 py-3 focus:border-primary focus:outline-none" required />
+						</div>
+						<div>
+							<label for="monopole_count" class="mb-2 block text-sm font-medium">Number of monopoles</label>
+							<input type="text" id="monopole_count" name="monopole_count" class="w-full border border-black/15 px-4 py-3 focus:border-primary focus:outline-none" required />
+						</div>
+						<div>
 							<label for="message" class="mb-2 block text-sm font-medium">Message</label>
 							<textarea id="message" name="message" rows="5" class="w-full border border-black/15 px-4 py-3 focus:border-primary focus:outline-none" required></textarea>
 						</div>
@@ -54,7 +70,7 @@ import OfficeMap from "../components/modern/OfficeMap.astro";
 							Send on WhatsApp
 						</button>
 						<p class="text-sm text-steel">
-							Submitting opens WhatsApp with your name, email, and message filled in.
+							Submitting opens WhatsApp with your name, email, phone, project location, line voltage, number of monopoles, and message filled in.
 							<button type="button" id="emailInstead" class="font-semibold text-primary hover:text-ink">Send by email instead</button>
 						</p>
 					</form>
@@ -64,7 +80,7 @@ import OfficeMap from "../components/modern/OfficeMap.astro";
 					<div class="bg-ink p-8 text-white">
 						<h2 class="text-2xl font-semibold">Our office</h2>
 						<div class="mt-5 space-y-3 text-sm text-white/80">
-							<p>C2-36, KA-323, Sector-12<br />Pratap Vihar, Ghaziabad<br />Uttar Pradesh, 201009, India</p>
+							<p>C2-36, UG Floor, KA-323, Sector-12, Pratap Vihar, Ghaziabad, Uttar Pradesh 201009</p>
 							<p><a href="tel:+919217762100" class="hover:text-white">+91 9217762100</a></p>
 							<p><a href="mailto:info@dwizzyinfra.com" class="hover:text-white">info@dwizzyinfra.com</a></p>
 							<p class="flex flex-wrap gap-x-4 gap-y-2 pt-1">
@@ -103,15 +119,33 @@ import OfficeMap from "../components/modern/OfficeMap.astro";
 		return {
 			name: (document.getElementById("name") as HTMLInputElement).value,
 			email: (document.getElementById("email") as HTMLInputElement).value,
+			phone: (document.getElementById("phone") as HTMLInputElement).value,
+			location: (document.getElementById("project_location") as HTMLInputElement).value,
+			voltage: (document.getElementById("line_voltage") as HTMLInputElement).value,
+			monopoles: (document.getElementById("monopole_count") as HTMLInputElement).value,
 			message: (document.getElementById("message") as HTMLTextAreaElement).value,
 		};
+	}
+
+	function enquiryBody(fields: NonNullable<ReturnType<typeof readForm>>) {
+		return [
+			`Name: ${fields.name}`,
+			`Email: ${fields.email}`,
+			`Phone: ${fields.phone}`,
+			`Project location: ${fields.location}`,
+			`Line voltage: ${fields.voltage}`,
+			`Number of monopoles: ${fields.monopoles}`,
+			"",
+			"Message:",
+			fields.message,
+		].join("\n");
 	}
 
 	document.getElementById("contactForm")?.addEventListener("submit", function (e) {
 		e.preventDefault();
 		const fields = readForm();
 		if (!fields) return;
-		const text = `Hi Dwizzy Infra,\nName: ${fields.name}\nEmail: ${fields.email}\n\n${fields.message}`;
+		const text = `Hi Dwizzy Infra,\n${enquiryBody(fields)}`;
 		window.location.href = `https://wa.me/919217762100?text=${encodeURIComponent(text)}`;
 	});
 
@@ -119,7 +153,6 @@ import OfficeMap from "../components/modern/OfficeMap.astro";
 		const fields = readForm();
 		if (!fields) return;
 		const subject = `Contact Form Submission from ${fields.name}`;
-		const body = `Name: ${fields.name}\nEmail: ${fields.email}\n\nMessage:\n${fields.message}`;
-		window.location.href = `mailto:info@dwizzyinfra.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+		window.location.href = `mailto:info@dwizzyinfra.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(enquiryBody(fields))}`;
 	});
 </script>
