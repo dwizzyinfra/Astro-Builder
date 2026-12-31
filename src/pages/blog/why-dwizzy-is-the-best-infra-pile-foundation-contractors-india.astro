@@ -1,450 +1,186 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 
-// Blog post metadata
 const post = {
-    title: "Why Dwizzy Infra is Among the Best Pile Foundation Contractors in India",
-    description:
-        "Discover why Dwizzy Infra is among the best pile foundation contractors in India. Expert solutions for transmission lines, metro projects, and deep foundation engineering.",
-    author: "Vashu Dev",
-    date: "2026-04-20",
-    category: "Infrastructure",
-    readTime: "8 min read",
-    image: "/photos/owner/reinforcement-cage-crane-substation.webp",
-    keywords: [
-        "best pile foundation contractors in India",
-        "pile foundation contractors",
-        "deep foundation engineering",
-        "transmission line foundations",
-        "metro rail foundations",
-        "Dwizzy Infra",
-    ],
+	title: "How to Choose a Pile Foundation Contractor in India",
+	description:
+		"A practical checklist for choosing a pile foundation contractor in India: method, rig, drawings, geotechnical report, testing, project records, and what to send with the enquiry.",
+	author: "Vashu Dev",
+	date: "2026-04-20",
+	category: "Infrastructure",
+	readTime: "7 min read",
+	image: "/photos/owner/reinforcement-cage-crane-substation.webp",
+	keywords: [
+		"pile foundation contractor",
+		"pile foundation contractor India",
+		"how to choose a pile foundation contractor",
+		"DMC piling",
+		"pile load testing",
+	],
 };
 
-// Structured data for SEO
+const faqs = [
+	{
+		question: "What should a pile foundation contractor show before award?",
+		answer:
+			"Ask for the piling method the firm actually uses, the rig that will reach the specified depth, a project list with diameter, client, and status, and whether pile load testing is included. The drawing and the geotechnical report should come from the project.",
+	},
+	{
+		question: "Is a bored pile the same as DMC piling?",
+		answer:
+			"Bored cast-in-situ piles can be installed by more than one method. Dwizzy Infra installs bored cast-in-situ piles and carries out DMC and conventional piling with its own 7.5 ton tripod rig. The method for a site still follows that project’s drawing and specification.",
+	},
+	{
+		question: "Should pile load testing be part of the contractor check?",
+		answer:
+			"Yes, where the contract requires testing. Pile load testing on this site covers static, dynamic, and pile integrity testing. Ask which test the specification requires before the programme is fixed.",
+	},
+	{
+		question: "What should we send with a pile foundation enquiry?",
+		answer:
+			"Send the location, number of piles, diameters and depths, drawings, geotechnical report, and site access. Mention any restriction on bringing a rig to the site.",
+	},
+];
+
 const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: post.title,
-    description: post.description,
-    image: "https://dwizzyinfra.com/photos/owner/reinforcement-cage-crane-substation.webp",
-    datePublished: post.date,
-    dateModified: "2026-12-31",
-    author: {
-        "@type": "Person",
-        name: post.author,
-    },
-    publisher: {
-        "@type": "Organization",
-        name: "Dwizzy Infra",
-        logo: {
-            "@type": "ImageObject",
-            url: "https://dwizzyinfra.com/photos/logos/logo-dwizzy-infra.png",
-        },
-    },
-    mainEntityOfPage: {
-        "@type": "WebPage",
-        "@id": "https://dwizzyinfra.com/blog/why-dwizzy-is-the-best-infra-pile-foundation-contractors-india/",
-    },
+	"@context": "https://schema.org",
+	"@type": "Article",
+	headline: post.title,
+	description: post.description,
+	image: "https://dwizzyinfra.com/photos/owner/reinforcement-cage-crane-substation.webp",
+	datePublished: post.date,
+	dateModified: "2026-12-31",
+	author: {
+		"@type": "Person",
+		name: post.author,
+		url: "https://dwizzyinfra.com/author/vashu-dev/",
+	},
+	publisher: {
+		"@type": "Organization",
+		name: "Dwizzy Infra Private Limited",
+		logo: {
+			"@type": "ImageObject",
+			url: "https://dwizzyinfra.com/photos/logos/logo-dwizzy-infra.png",
+		},
+	},
+	mainEntityOfPage: {
+		"@type": "WebPage",
+		"@id": "https://dwizzyinfra.com/blog/why-dwizzy-is-the-best-infra-pile-foundation-contractors-india/",
+	},
+	keywords: post.keywords.join(", "),
+};
+
+const faqSchema = {
+	"@context": "https://schema.org",
+	"@type": "FAQPage",
+	mainEntity: faqs.map((faq) => ({
+		"@type": "Question",
+		name: faq.question,
+		acceptedAnswer: { "@type": "Answer", text: faq.answer },
+	})),
 };
 ---
 
 <Layout
-    title="Pile Foundation Contractor India | Dwizzy"
-    description="How Dwizzy Infra approaches pile foundation work for transmission lines, metro projects, and deep foundations Pan India."
-    image="/photos/owner/reinforcement-cage-crane-substation.webp"
-    ogType="article"
-    publishedTime={post.date}
-    breadcrumbs={[
-        { name: "Home", href: "/" },
-        { name: "Blog", href: "/blog/" },
-        { name: post.title, href: `/blog/why-dwizzy-is-the-best-infra-pile-foundation-contractors-india/` },
-    ]}
+	title="How to Choose a Pile Foundation Contractor in India | Dwizzy"
+	description={post.description}
+	image={post.image}
+	ogType="article"
+	publishedTime={post.date}
+	breadcrumbs={[
+		{ name: "Home", href: "/" },
+		{ name: "Blog", href: "/blog/" },
+		{ name: post.title, href: "/blog/why-dwizzy-is-the-best-infra-pile-foundation-contractors-india/" },
+	]}
+	jsonLd={[structuredData, faqSchema]}
 	monopoleLinks
 >
-    <!-- Structured Data for SEO -->
-    <script
-        type="application/ld+json"
-        set:html={JSON.stringify(structuredData)}
-    />
+	<main>
+		<article class="bg-white py-16">
+			<div class="mx-auto max-w-3xl px-4 lg:px-6">
+				<p class="text-xs font-semibold uppercase tracking-[0.22em] text-primary">{post.category}</p>
+				<h1 class="mt-3 text-3xl font-semibold leading-tight md:text-5xl">{post.title}</h1>
+				<p class="mt-4 text-sm text-steel">
+					<a href="/author/vashu-dev/" class="font-semibold text-primary">{post.author}</a> · {post.date} · {post.readTime}
+				</p>
+				<img
+					src={post.image}
+					alt="Crane holding a reinforcement cage at a substation site"
+					width="1200"
+					height="1600"
+					class="mt-8 h-auto w-full object-contain"
+				/>
+				<div class="mt-8 space-y-5 text-base leading-relaxed text-steel">
+					<p>
+						Choosing a pile foundation contractor is a method and document check before it is a rate check. A pile job may be a bored cast-in-situ pile, DMC or conventional piling, a rock pile, or liner driving. This note is a checklist for teams comparing pile foundation contractors in India. It does not replace the drawing, the geotechnical report, or the technical specification.
+					</p>
+					<p>
+						Dwizzy Infra Private Limited carries out pile foundation work Pan India from its registered office in Ghaziabad. The company is ISO 9001:2015 certified. The service scope is on the <a href="/services/pile-foundation/" class="font-semibold text-primary">pile foundation</a> and <a href="/services/dmc-piling/" class="font-semibold text-primary">DMC piling</a> pages. Published jobs are on the <a href="/projects/" class="font-semibold text-primary">projects</a> page.
+					</p>
 
-    <main>
-        <!-- Hero Section with Featured Image -->
-        <section class="relative bg-black text-white py-20 overflow-hidden">
-            <img
-                src="/photos/owner/reinforcement-cage-crane-substation.webp"
-                alt="Crane holding a reinforcement cage at a substation site"
-                width="1200"
-                height="1600"
-                class="absolute left-1/2 top-1/2 h-auto max-h-full w-auto max-w-full -translate-x-1/2 -translate-y-1/2 object-contain opacity-60"
-                style="max-width: min(100%, 1200px); max-height: min(100%, 1600px)"
-            />
-            <div
-                class="absolute inset-0 bg-gradient-to-r from-ink via-ink/75 to-ink/45"
-            >
-            </div>
+					<h2 class="pt-4 text-2xl font-semibold text-ink">Write down the pile, not just the word piling</h2>
+					<p>
+						Start with the pile the drawing asks for: diameter, depth, number of piles, and whether the work is a bored pile, a rock pile, or another specified method. A contractor who quotes “piling” without those figures has not yet priced the job. Related work on this site includes pile chipping, cage fabrication, micro piling, and sheet piling. Those are separate items unless the enquiry includes them.
+					</p>
+					<p>
+						Published examples show why the record matters. Delhi-Meerut RRTS pile work used 800 mm and 1200 mm piles. The Shamli-Ambala highway package used 1200 mm piles. The PGCIL Maharanibagh 400 kV line used 1200 mm pile foundations. Ask every bidder to mark diameter, depth, and method against the same drawing.
+					</p>
 
-            <div class="container mx-auto px-4 relative z-10">
-                <!-- Breadcrumb Navigation -->
-                <nav class="mb-8" aria-label="Breadcrumb">
-                    <ol
-                        class="flex items-center space-x-2 text-sm text-gray-300"
-                        itemscope
-                        itemtype="https://schema.org/BreadcrumbList"
-                    >
-                        <li
-                            itemprop="itemListElement"
-                            itemscope
-                            itemtype="https://schema.org/ListItem"
-                        >
-                            <a
-                                href="/"
-                                class="hover:text-primary transition-colors"
-                                itemprop="item"
-                            >
-                                <span itemprop="name">Home</span>
-                            </a>
-                            <meta itemprop="position" content="1" />
-                        </li>
-                        <li class="text-gray-300">
-                            <svg
-                                class="w-4 h-4"
-                                fill="currentColor"
-                                viewBox="0 0 20 20"
-                            >
-                                <path
-                                    fill-rule="evenodd"
-                                    d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
-                                    clip-rule="evenodd"></path>
-                            </svg>
-                        </li>
-                        <li
-                            itemprop="itemListElement"
-                            itemscope
-                            itemtype="https://schema.org/ListItem"
-                        >
-                            <a
-                                href="/blog/"
-                                class="hover:text-primary transition-colors"
-                                itemprop="item"
-                            >
-                                <span itemprop="name">Blog</span>
-                            </a>
-                            <meta itemprop="position" content="2" />
-                        </li>
-                        <li class="text-gray-300">
-                            <svg
-                                class="w-4 h-4"
-                                fill="currentColor"
-                                viewBox="0 0 20 20"
-                            >
-                                <path
-                                    fill-rule="evenodd"
-                                    d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
-                                    clip-rule="evenodd"></path>
-                            </svg>
-                        </li>
-                        <li
-                            itemprop="itemListElement"
-                            itemscope
-                            itemtype="https://schema.org/ListItem"
-                        >
-                            <span
-                                class="text-white font-semibold"
-                                itemprop="name">{post.title}</span
-                            >
-                            <meta itemprop="position" content="3" />
-                        </li>
-                    </ol>
-                </nav>
+					<h2 class="pt-4 text-2xl font-semibold text-ink">Match the rig to the depth and the access</h2>
+					<p>
+						The rig has to reach the specified depth and fit the site. Dwizzy Infra uses hydraulic rigs and its own 7.5 ton tripod rig for DMC and conventional piling. On the RRTS corridor, the recorded methods include truck mounted rig, conventional, and DMC. Ask which rig will be used, and whether the site can take it. A method that worked on a highway package is not automatically the method for a restricted urban site.
+					</p>
 
-                <!-- Post Header -->
-                <div class="max-w-4xl mx-auto text-center">
-                    <span
-                        class="inline-block bg-primary text-white px-4 py-2 font-bold uppercase tracking-wider text-sm mb-6"
-                    >
-                        {post.category}
-                    </span>
+					<h2 class="pt-4 text-2xl font-semibold text-ink">Check the cage, the concrete, and the test</h2>
+					<p>
+						A pile is not finished when the bore is complete. The reinforcement cage has to match the drawing, including bar spacing, and the concrete has to be placed as specified. Where the contract requires testing, ask whether the test is static, dynamic, or pile integrity testing. The Bureau of Indian Standards lists IS 2911 (Part 1/Sec 2):2010 for bored cast in-situ concrete piles, and IS 2911 (Part 4):2013 for load tests on piles. The project specification still decides which test is required on your site.
+					</p>
+					<p>
+						IS 2911 (Part 4):2013 covers load tests on the pile types in that series. Its published scope states that high-strain dynamic testing is outside that part. If your specification asks for a dynamic test, ask the contractor to name the method separately from the static load test.
+					</p>
 
-                    <h1
-                        class="text-4xl md:text-6xl font-bold mb-6 leading-tight"
-                    >
-                        {post.title}
-                    </h1>
-
-                    <div
-                        class="flex items-center justify-center gap-6 text-gray-300 text-sm"
-                    >
-                        <div class="flex items-center gap-2">
-                            <svg
-                                class="w-5 h-5 text-primary"
-                                fill="currentColor"
-                                viewBox="0 0 20 20"
-                            >
-                                <path
-                                    fill-rule="evenodd"
-                                    d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"
-                                    clip-rule="evenodd"></path>
-                            </svg>
-                            <span>{post.author}</span>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <svg
-                                class="w-5 h-5 text-primary"
-                                fill="currentColor"
-                                viewBox="0 0 20 20"
-                            >
-                                <path
-                                    fill-rule="evenodd"
-                                    d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z"
-                                    clip-rule="evenodd"></path>
-                            </svg>
-                            <time datetime={post.date}>
-                                {
-                                    new Date(post.date).toLocaleDateString(
-                                        "en-US",
-                                        {
-                                            year: "numeric",
-                                            month: "long",
-                                            day: "numeric",
-                                        },
-                                    )
-                                }
-                            </time>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <svg
-                                class="w-5 h-5 text-primary"
-                                fill="currentColor"
-                                viewBox="0 0 20 20"
-                            >
-                                <path
-                                    fill-rule="evenodd"
-                                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"
-                                    clip-rule="evenodd"></path>
-                            </svg>
-                            <span>{post.readTime}</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Blog Content -->
-        <article class="py-16 bg-white">
-            <div class="container mx-auto px-4">
-                <div class="max-w-4xl mx-auto">
-                    <!-- Featured Image -->
-                    <div class="mb-12 rounded-lg overflow-hidden shadow-2xl">
-                        <img src={post.image} alt={post.title} width="1200" height="1600" class="mx-auto block h-auto max-w-full object-contain" style="max-width: min(100%, 1200px)" loading="eager" />
-                    </div>
-
-                    <!-- Article Content -->
-                    <div class="prose prose-lg max-w-none">
-                        <!-- Introduction -->
-                        <p
-                            class="text-xl text-gray-700 leading-relaxed mb-8 font-medium"
-                        >
-                            When infrastructure demands unshakable ground support, the choice of foundation partner determines project success. Across India's rapidly expanding transportation and energy sectors, Dwizzy Infra has earned recognition as one of the best pile foundation contractors in India.
-                        </p>
-                        <p class="text-gray-700 leading-relaxed mb-6">
-                            Our expertise spans heavy civil structures, transmission lines, and metro rail foundations, where precision and load-bearing reliability are non-negotiable.
-                        </p>
-
-                        <h2 class="text-3xl font-bold text-black mt-12 mb-6">
-                            Our Deep Foundation Expertise
-                        </h2>
-
-                        <p class="text-gray-700 leading-relaxed mb-6">
-                            We specialize in <a href="/services/pile-foundation/" class="text-primary underline">pile foundation solutions</a> and <a href="/services/dmc-piling/" class="text-primary underline">DMC piling</a> for complex geotechnical conditions. From bored cast-in-situ piles to driven precast piles, our team executes projects with modern rigs and strict quality controls.
-                        </p>
-                        <p class="text-gray-700 leading-relaxed mb-6">
-                            Our portfolio includes power transmission line construction foundations, railway bridges, and heavy structural columns for industrial plants.
-                        </p>
-                        <p class="text-gray-700 leading-relaxed mb-6">
-                            Each pile is engineered to resist axial compression, uplift, and lateral forces, which is critical for India's seismic and wind-prone zones.
-                        </p>
-
-                        <h2 class="text-3xl font-bold text-black mt-12 mb-6">
-                            What Sets Us Apart in Pile Foundation Contracting
-                        </h2>
-
-                        <p class="text-gray-700 leading-relaxed mb-6">
-                            Being counted among the best pile foundation contractors in India requires more than equipment, it demands methodology. At Dwizzy Infra, we integrate advanced <a href="/services/pile-foundation/#pile-testing" class="text-primary underline">pile load testing</a> into every project, verifying capacity through static and dynamic methods.
-                        </p>
-                        <p class="text-gray-700 leading-relaxed mb-6">
-                            Our engineering team analyzes soil investigation reports to optimize pile diameter, depth, and reinforcement, ensuring safety without over-engineering.
-                        </p>
-                        <p class="text-gray-700 leading-relaxed mb-6">
+					<h2 class="pt-4 text-2xl font-semibold text-ink">Read the project list and the site photos</h2>
+					<p>
+						A useful project list shows the scope, diameter, client, date, and status. Site photos should match the work being claimed: a rig, a cage, or a pile head, not a general construction picture.
+					</p>
+					<p>
                             We have successfully delivered 60+ foundation projects for industry leaders like Larsen & Toubro, Afcons, and Bajaj Electricals.
-                        </p>
+					</p>
+					<p>
+						ISO 9001:2015 is the certification published for Dwizzy Infra. Ask any bidder for the certificate. A certificate does not replace the geotechnical report.
+					</p>
 
-                        <h2 class="text-3xl font-bold text-black mt-12 mb-6">
-                            End-to-End Pile Foundation Services
-                        </h2>
+					<h2 class="pt-4 text-2xl font-semibold text-ink">A short checklist before you award</h2>
+					<ul class="list-disc space-y-2 pl-6">
+						<li>Confirm diameter, depth, number of piles, and the specified method from the drawing.</li>
+						<li>Ask which rig will be used and whether the site can take it.</li>
+						<li>Ask how cage spacing and concrete placement will be checked.</li>
+						<li>Confirm whether static, dynamic, or integrity testing is required.</li>
+						<li>Ask for a project list with diameter, client, and status, and for site photos of pile work.</li>
+						<li>Send the location, drawings, geotechnical report, and access limits with the enquiry.</li>
+					</ul>
 
-                        <p class="text-gray-700 leading-relaxed mb-6">
-                            Our services include site investigation, pile design, installation, and integrity testing. We manage monopole erection foundations for transmission corridors, pile caps for flyovers, and deep foundations for metro stations.
-                        </p>
-                        <p class="text-gray-700 leading-relaxed mb-6">
-                            We also provide pile load testing and foundation certification, giving clients complete confidence in subsurface stability.
-                        </p>
+					<h2 class="pt-4 text-2xl font-semibold text-ink">Frequently asked questions</h2>
+					<div class="space-y-4">
+						{
+							faqs.map((faq) => (
+								<div class="border border-black/10 p-5">
+									<h3 class="text-lg font-semibold text-ink">{faq.question}</h3>
+									<p class="mt-2">{faq.answer}</p>
+								</div>
+							))
+						}
+					</div>
 
-                        <h2 class="text-3xl font-bold text-black mt-12 mb-6">
-                            Why Major Contractors Trust Dwizzy Infra
-                        </h2>
-
-                        <p class="text-gray-700 leading-relaxed mb-6">
-                            We deliver on time, within budget, and with uncompromised safety. Our quality assurance includes real-time monitoring of concrete pouring, reinforcement checks, and non-destructive testing.
-                        </p>
-                        <p class="text-gray-700 leading-relaxed mb-6">
-                            We have executed projects for HG Infra Engineering, Raj Shyama Constructions, and Bajel Projects, reinforcing our reputation as reliable pile foundation contractors.
-                        </p>
-                        <p class="text-gray-700 leading-relaxed mb-6">
-                            Our team works 24/7 to meet tight deadlines, ensuring foundation work never becomes a project bottleneck.
-                        </p>
-
-                        <!-- FAQs Section -->
-                        <h2 class="text-3xl font-bold text-black mt-16 mb-8">
-                            Frequently Asked Questions
-                        </h2>
-
-                        <div class="space-y-6">
-                            <div class="bg-gray-50 p-6 rounded-lg">
-                                <h3 class="text-xl font-bold text-black mb-3">
-                                    What types of pile foundations do you install?
-                                </h3>
-                                <p class="text-gray-700">
-                                    We install bored cast-in-situ piles, driven precast piles, micro piles, and under-reamed piles, selected based on soil strata and load requirements.
-                                </p>
-                            </div>
-
-                            <div class="bg-gray-50 p-6 rounded-lg">
-                                <h3 class="text-xl font-bold text-black mb-3">
-                                    Do you provide pile load testing services?
-                                </h3>
-                                <p class="text-gray-700">
-                                    Yes. We conduct static, dynamic, and rapid load testing to validate pile capacity and integrity, adhering to ASTM and IS codes.
-                                </p>
-                            </div>
-
-                            <div class="bg-gray-50 p-6 rounded-lg">
-                                <h3 class="text-xl font-bold text-black mb-3">
-                                    Which regions in India do you serve?
-                                </h3>
-                                <p class="text-gray-700">
-                                    We operate across India, with specialized focus on infrastructure corridors in Maharashtra, Gujarat, Madhya Pradesh, and Uttar Pradesh.
-                                </p>
-                            </div>
-
-                            <div class="bg-gray-50 p-6 rounded-lg">
-                                <h3 class="text-xl font-bold text-black mb-3">
-                                    How do you ensure quality in pile installation?
-                                </h3>
-                                <p class="text-gray-700">
-                                    We use real-time concrete volume logging, low-strain integrity testing, and supervised reinforcement cages. Every pile is documented and certified.
-                                </p>
-                            </div>
-                        </div>
-
-                        <h2 class="text-3xl font-bold text-black mt-12 mb-6">
-                            Build on Strong Foundations with Dwizzy Infra
-                        </h2>
-
-                        <p class="text-gray-700 leading-relaxed mb-6">
-                            For mission-critical infrastructure, foundation certainty is essential. Partner with Dwizzy Infra for high-performance pile foundation contracting backed by engineering rigor, testing expertise, and dependable execution.
-                        </p>
-                    </div>
-
-                    <!-- Share Section -->
-                    <div class="mt-12 pt-8 border-t-2 border-gray-200">
-                        <h3 class="text-xl font-bold text-black mb-4">
-                            Share this article
-                        </h3>
-                        <div class="flex gap-4">
-                            <a
-                                href={`https://www.linkedin.com/sharing/share-offsite/?url=https://dwizzyinfra.com/blog/why-dwizzy-is-the-best-infra-pile-foundation-contractors-india/`}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="px-6 py-3 bg-black text-white font-semibold hover:bg-primary transition-colors duration-300"
-                                aria-label="Share on LinkedIn"
-                            >
-                                LinkedIn
-                            </a>
-                            <a
-                                href={`https://twitter.com/intent/tweet?url=https://dwizzyinfra.com/blog/why-dwizzy-is-the-best-infra-pile-foundation-contractors-india/&text=${encodeURIComponent(post.title)}`}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="px-6 py-3 bg-black text-white font-semibold hover:bg-primary transition-colors duration-300"
-                                aria-label="Share on Twitter"
-                            >
-                                Twitter
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Back to Blog -->
-                    <div class="mt-12 text-center">
-                        <a
-                            href="/blog/"
-                            class="inline-flex items-center gap-2 px-8 py-4 bg-primary text-white font-bold hover:bg-black transition-colors duration-300 uppercase tracking-wider"
-                        >
-                            <svg
-                                class="w-5 h-5"
-                                fill="none"
-                                stroke="currentColor"
-                                viewBox="0 0 24 24"
-                            >
-                                <path
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    stroke-width="2"
-                                    d="M7 16l-4-4m0 0l4-4m-4 4h18"></path>
-                            </svg>
-                            Back to Blog
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </article>
-
-        <!-- Related Posts / CTA Section -->
-        <section class="relative py-24 bg-black text-white overflow-hidden">
-            <div
-                class="absolute inset-0 bg-[url('/photos/owner/reinforcement-cage-crane-substation.webp')] bg-cover bg-center opacity-20 bg-fixed"
-            >
-            </div>
-            <div
-                class="absolute inset-0 bg-gradient-to-r from-ink via-ink/75 to-ink/45"
-            >
-            </div>
-
-            <div class="container mx-auto px-4 relative z-10 text-center">
-                <h2
-                    class="text-3xl md:text-5xl font-bold mb-8 leading-tight max-w-4xl mx-auto"
-                >
-                    Need Expert Pile Foundation Support for Your Project?
-                </h2>
-                <p class="text-xl text-gray-300 mb-10 max-w-2xl mx-auto">
-                    Work with Dwizzy Infra for dependable execution, certified testing,
-                    and end-to-end deep foundation engineering across India.
-                </p>
-
-                <div class="flex flex-col sm:flex-row gap-6 justify-center">
-                    <a
-                        href="/contact/"
-                        class="px-10 py-5 bg-primary text-white font-bold rounded-none hover:bg-white hover:text-black transition-all duration-300 uppercase tracking-wider shadow-lg hover:shadow-primary/50 transform hover:-translate-y-1"
-                    >
-                        Get a Quote
-                    </a>
-                    <a
-                        href="/services/"
-                        class="px-10 py-5 border-2 border-white text-white font-bold rounded-none hover:bg-white hover:text-black transition-all duration-300 uppercase tracking-wider hover:shadow-lg transform hover:-translate-y-1"
-                    >
-                        Our Services
-                    </a>
-                </div>
-            </div>
-        </section>
-    </main>
+					<h2 class="pt-4 text-2xl font-semibold text-ink">Send the pile details before you appoint</h2>
+					<p>
+						A useful enquiry includes the site location, number of piles, diameters and depths, drawings, geotechnical report, and expected schedule. Call +91 9217762100, Monday to Friday, 10:00 AM to 6:00 PM, or use the <a href="/contact/" class="font-semibold text-primary">contact page</a>. The office is at C2-36, UG Floor, KA-323, Sector-12, Pratap Vihar, Ghaziabad, Uttar Pradesh 201009.
+					</p>
+					<p>
+						<a href="/contact/" class="inline-flex bg-primary px-6 py-3 text-sm font-semibold uppercase tracking-wider text-white hover:bg-ink">Get a quote</a>
+					</p>
+				</div>
+			</div>
+		</article>
+	</main>
 </Layout>

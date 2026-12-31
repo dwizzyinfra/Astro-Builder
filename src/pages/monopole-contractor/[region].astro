@@ -4,7 +4,8 @@ import PageHero from "../../components/modern/PageHero.astro";
 import CTA from "../../components/modern/CTA.astro";
 import TrustStrip from "../../components/modern/TrustStrip.astro";
 import ServiceContact from "../../components/modern/ServiceContact.astro";
-import { serviceJsonLd } from "../../lib/seo";
+import ServiceFaq from "../../components/modern/ServiceFaq.astro";
+import { faqJsonLd, serviceJsonLd } from "../../lib/seo";
 
 export function getStaticPaths() {
 	return [
@@ -18,13 +19,34 @@ export function getStaticPaths() {
 				h1: "Monopole contractor in Delhi NCR",
 				intro:
 					"Dwizzy Infra Private Limited is a monopole contractor working from Ghaziabad, which sits in Delhi NCR. Monopole work in this region includes foundation jobs in Greater Noida and on the 400 kV line from Gaur City, Noida to Pratap Vihar, Ghaziabad. Nearby transmission and civil work also covers Delhi, Gurugram, and Sohna.",
+				image: "/photos/lattice-tower-crane-delhi-meerut-rrts.webp",
+				imageAlt: "Piling rig and crew on the Delhi-Meerut RRTS site",
+				imageWidth: 1080,
+				imageHeight: 906,
 				projects: [
 					"Construction of a 132 kV monopole line for the OPPO project, Greater Noida, Uttar Pradesh. Scope: monopole foundation. Diameters: 2500 mm and 3000 mm. Client: Bajaj Electricals Ltd. Completed 25 Nov 2021.",
 					"PGCIL 400 kV Mohanlal Ganj monopole line from Gaur City, Noida to Pratap Vihar, Ghaziabad. Scope: monopole foundation. Diameters: 2500 mm, 3000 mm, and 3500 mm. Client: Bajaj Electricals Ltd. Completed 15 May 2023.",
-					"Piling work of monopiles at Sector-5 Sohna, Haryana. Scope: monopole foundation and monopole erection. Diameters: 1700 mm, 2000 mm, 2200 mm, and 2600 mm. Client: Ganga Realty Pvt. Ltd.",
+					"Piling work of monopiles at Sector-5 Sohna, Haryana. Scope: monopole foundation and monopole erection. Diameters: 1700 mm, 2000 mm, 2200 mm, and 2600 mm. Client: Ganga Realty Pvt. Ltd. Completed 8 May 2026.",
 					"Pile foundation at the 66 kV BSES Mother Dairy substation, Delhi, and pile foundation for the PGCIL Maharanibagh-Narela 400 kV line in Delhi. These are pile jobs in the same region.",
 				],
 				note: "The registered office is in Pratap Vihar, Ghaziabad. Enquiries for Delhi NCR monopole foundation or erection can be sent with the line voltage, location, drawings, and schedule.",
+				faqs: [
+					{
+						question: "Where is the Delhi NCR office?",
+						answer:
+							"The registered office is C2-36, UG Floor, KA-323, Sector-12, Pratap Vihar, Ghaziabad, Uttar Pradesh 201009. Call +91 9217762100, Monday to Friday, 10:00 AM to 6:00 PM.",
+					},
+					{
+						question: "Which Delhi NCR monopole jobs are on the project list?",
+						answer:
+							"Published monopole foundation work includes the 132 kV OPPO line in Greater Noida and the 400 kV line from Gaur City, Noida to Pratap Vihar, Ghaziabad.",
+					},
+					{
+						question: "Do you also take pile work in Delhi?",
+						answer:
+							"Yes. Published pile work in Delhi includes the 66 kV BSES Mother Dairy substation and the PGCIL Maharanibagh-Narela 400 kV line.",
+					},
+				],
 			},
 		},
 		{
@@ -37,13 +59,34 @@ export function getStaticPaths() {
 				h1: "Monopole contractor in Uttar Pradesh",
 				intro:
 					"The registered office of Dwizzy Infra Private Limited is in Ghaziabad, Uttar Pradesh. Monopole work in the state includes foundation jobs in Greater Noida and Ghaziabad, and monopole foundations on the 400 kV Jalpura-Khurja transmission line. Other Uttar Pradesh work includes pile foundations on the Delhi-Meerut RRTS corridor and piling on the Shamli-Ambala highway package.",
+				image: "/photos/piling-rig-highway-shamli-ambala.webp",
+				imageAlt: "Piling rig working on a highway package",
+				imageWidth: 1200,
+				imageHeight: 1600,
 				projects: [
-					"132 kV monopole line, OPPO project, Greater Noida. Scope: monopole foundation. Client: Bajaj Electricals Ltd.",
-					"400 kV monopole line from Gaur City, Noida to Pratap Vihar, Ghaziabad. Scope: monopole foundation. Client: Bajaj Electricals Ltd.",
-					"400 kV D/C Jalpura-Khurja Twin HTLS transmission line. Scope: monopole foundation. Diameters: 2500 mm, 2800 mm, 3400 mm, and 3600 mm. Client: Tata Projects / Bajel Project Ltd.",
-					"Delhi-Meerut RRTS PKG-P3L1 pile foundation in Uttar Pradesh for Larsen & Toubro, and 1200 mm piling on the Shamli-Ambala highway package for Raj Shyama Constructions.",
+					"132 kV monopole line, OPPO project, Greater Noida. Scope: monopole foundation. Diameters: 2500 mm and 3000 mm. Client: Bajaj Electricals Ltd. Completed 25 Nov 2021.",
+					"400 kV monopole line from Gaur City, Noida to Pratap Vihar, Ghaziabad. Scope: monopole foundation. Diameters: 2500 mm, 3000 mm, and 3500 mm. Client: Bajaj Electricals Ltd. Completed 15 May 2023.",
+					"400 kV D/C Jalpura-Khurja Twin HTLS transmission line. Scope: monopole foundation. Diameters: 2500 mm, 2800 mm, 3400 mm, and 3600 mm. Client: Tata Projects / Bajel Project Ltd. Completed 14 May 2026.",
+					"Delhi-Meerut RRTS PKG-P3L1 pile foundation in Uttar Pradesh for Larsen & Toubro, completed 5 Apr 2022, and 1200 mm piling on the Shamli-Ambala highway package for Raj Shyama Constructions, completed 17 Nov 2024.",
 				],
 				note: "Uttar Pradesh enquiries are handled from the Ghaziabad office. Send the site location, voltage, drawings, and whether erection is included.",
+				faqs: [
+					{
+						question: "Is the Uttar Pradesh office in Ghaziabad?",
+						answer:
+							"Yes. The registered office is in Pratap Vihar, Ghaziabad, Uttar Pradesh. Monopole enquiries for the state are handled from that office.",
+					},
+					{
+						question: "What was the scope on the Jalpura-Khurja line?",
+						answer:
+							"The recorded scope is monopole foundation on the 400 kV D/C Jalpura-Khurja Twin HTLS transmission line, with diameters of 2500 mm, 2800 mm, 3400 mm, and 3600 mm.",
+					},
+					{
+						question: "Is all Uttar Pradesh work monopole foundation?",
+						answer:
+							"No. The state record also includes pile foundation on the Delhi-Meerut RRTS corridor and 1200 mm piling on the Shamli-Ambala highway package.",
+					},
+				],
 			},
 		},
 		{
@@ -56,11 +99,32 @@ export function getStaticPaths() {
 				h1: "Monopole contractor in Gujarat",
 				intro:
 					"Dwizzy Infra has monopole work in Gujarat. One project is monopole foundation work for 220 kV monopoles at Becharaji, Mehsana, for Torrent Power, executed with Bajel Projects. Another is monopole foundation and erection for the 225 MWp Hindalco Solar Power Project, including 220 kV pole structures, for Ayana Renewable Power.",
+				image: "/photos/owner2/transit-mixers-concreting-rebar-cage.webp",
+				imageAlt: "Transit mixers concreting a foundation cage",
+				imageWidth: 1280,
+				imageHeight: 720,
 				projects: [
 					"220 kV monopoles, Torrent Power, Becharaji, Mehsana, Gujarat. Scope: monopole foundation. Diameters: 3000 mm, 3200 mm, 3500 mm, and 4500 mm. Client: Bajel Projects Ltd. Completed 26 Mar 2024.",
 					"225 MWp Hindalco Solar Power Project, Gujarat, 220 kV DC CT pole type and 220 kV CT pole type. Scope: monopole foundation and monopole erection. Diameter: 3000 mm. Client: Ayana Renewable Power Private Limited. Completed 31 Mar 2025.",
 				],
 				note: "Gujarat monopole enquiries are taken from the Ghaziabad office for Pan India work. Include the line voltage, number of locations, drawings, and ground information.",
+				faqs: [
+					{
+						question: "What diameters were used at Becharaji?",
+						answer:
+							"The Becharaji 220 kV monopole foundation work used diameters of 3000 mm, 3200 mm, 3500 mm, and 4500 mm.",
+					},
+					{
+						question: "Did the Gujarat solar project include erection?",
+						answer:
+							"Yes. The 225 MWp Hindalco Solar Power Project record lists monopole foundation and monopole erection, with a 3000 mm diameter.",
+					},
+					{
+						question: "Where are Gujarat enquiries handled?",
+						answer:
+							"Gujarat work is taken Pan India from the Ghaziabad office. Send the voltage, location, drawings, and ground information with the enquiry.",
+					},
+				],
 			},
 		},
 		{
@@ -73,10 +137,31 @@ export function getStaticPaths() {
 				h1: "Monopole contractor in Punjab",
 				intro:
 					"Monopole work in Punjab is the 66 kV transmission line on monopoles for PSPCL, Ludhiana. Dwizzy Infra’s role was the monopole foundation work, with a 2500 mm diameter, for Bajaj Electricals Ltd, completed 11 Jun 2022. This line was India's first pilot using steel caisson technology driven with a vibro hammer. The appreciation letter records foundation, erection, and stringing at AP15/0, Jassian Village, in 8 hours 30 minutes.",
+				image: "/photos/steel-caisson-monopole-foundation-pspcl-ludhiana.webp",
+				imageAlt: "Steel caisson monopole foundation being installed on the PSPCL Ludhiana project",
+				imageWidth: 1022,
+				imageHeight: 1280,
 				projects: [
 					"66 kV transmission line on monopoles, PSPCL, Ludhiana, Punjab. Scope: monopole foundation. Diameter: 2500 mm. Client: Bajaj Electricals Ltd. Completed 11 Jun 2022.",
 				],
 				note: "Punjab monopole enquiries can cover foundation, erection, or both, depending on the contract. Call +91 9217762100 or use the contact page.",
+				faqs: [
+					{
+						question: "What was Dwizzy Infra’s role on the Ludhiana line?",
+						answer:
+							"The recorded role was monopole foundation work on the 66 kV PSPCL Ludhiana line, with a 2500 mm diameter, for Bajaj Electricals Ltd.",
+					},
+					{
+						question: "Was the Ludhiana foundation a steel caisson?",
+						answer:
+							"Yes. The line was India’s first pilot using steel caisson technology driven with a vibro hammer.",
+					},
+					{
+						question: "What does the appreciation letter record?",
+						answer:
+							"Bajaj Electricals’ appreciation letter records foundation, erection, and stringing at AP15/0, Jassian Village, in 8 hours 30 minutes. Dwizzy Infra’s recorded role on the line remains the monopole foundation work.",
+					},
+				],
 			},
 		},
 		{
@@ -89,11 +174,32 @@ export function getStaticPaths() {
 				h1: "Monopole contractor in Madhya Pradesh",
 				intro:
 					"Monopole work in Madhya Pradesh is the construction of a 132 kV monopole line in Gwalior. The scope was monopole foundation and monopole erection, with diameters of 2500 mm, 3000 mm, and 3500 mm, for Bajaj Electricals Ltd, completed 10 Jan 2025. A Bajel Projects completion certificate also records 132 kV Gwalior work.",
+				image: "/photos/owner2/urban-monopole-erection-crane-crew.webp",
+				imageAlt: "Crew and crane erecting a monopole",
+				imageWidth: 739,
+				imageHeight: 1600,
 				projects: [
 					"132 kV monopole line, Gwalior, Madhya Pradesh. Scope: monopole foundation and monopole erection. Diameters: 2500 mm, 3000 mm, and 3500 mm. Client: Bajaj Electricals Ltd. Completed 10 Jan 2025.",
 					"Bajel Projects issued a completion certificate for 132 kV Gwalior, dated 05 December 2024.",
 				],
 				note: "Madhya Pradesh monopole enquiries are handled Pan India from Ghaziabad. Send drawings, location, and whether the foundations are already complete.",
+				faqs: [
+					{
+						question: "Did the Gwalior job include erection?",
+						answer:
+							"Yes. The recorded scope is monopole foundation and monopole erection on the 132 kV line in Gwalior.",
+					},
+					{
+						question: "Which diameters were used in Gwalior?",
+						answer:
+							"The project list records diameters of 2500 mm, 3000 mm, and 3500 mm for the Gwalior monopole line.",
+					},
+					{
+						question: "Who was the client on the Gwalior line?",
+						answer:
+							"The project list names Bajaj Electricals Ltd as the client. A Bajel Projects completion certificate also records 132 kV Gwalior work.",
+					},
+				],
 			},
 		},
 		{
@@ -106,12 +212,33 @@ export function getStaticPaths() {
 				h1: "Monopole contractor in Rajasthan",
 				intro:
 					"Monopole work in Rajasthan is the ongoing 33 kV monopole transmission line work in Jaisalmer for ACME Solar Holdings Ltd. The scope is monopole foundation and monopole erection, with 2000 mm and 2500 mm rock pile foundations in hard rock strata. The executed scope recorded for this work is 22 km of 33 kV monopole transmission line.",
+				image: "/photos/owner2/crane-lifting-monopole-top-section.webp",
+				imageAlt: "Crane lifting a monopole top section",
+				imageWidth: 739,
+				imageHeight: 1600,
 				projects: [
 					"250 MW ACME Surya Power Fatehgarh-II – 33 kV, 16 km monopole transmission line, Jaisalmer, Rajasthan. Scope: monopole foundation and monopole erection. Client: ACME Solar Holdings Ltd. Ongoing.",
 					"320 MW ACME Sun Power Fatehgarh-II – 33 kV multi-circuit monopole transmission line with 2000 mm and 2500 mm rock pile foundations, Jaisalmer, Rajasthan. Scope: monopole foundation and monopole erection. Client: ACME Solar Holdings Ltd. Ongoing.",
 					"Total executed scope recorded for the Jaisalmer work: 22 km of 33 kV monopole transmission line in hard rock strata.",
 				],
 				note: "Rajasthan monopole enquiries are handled Pan India from Ghaziabad. Send the line voltage, location, drawings, and ground information.",
+				faqs: [
+					{
+						question: "Is the Jaisalmer work complete?",
+						answer:
+							"No. The project list records the Jaisalmer 33 kV monopole work as ongoing.",
+					},
+					{
+						question: "What foundation type is recorded for Jaisalmer?",
+						answer:
+							"The record includes 2000 mm and 2500 mm rock pile foundations in hard rock strata, with monopole foundation and monopole erection.",
+					},
+					{
+						question: "Who is the client on the Jaisalmer work?",
+						answer:
+							"The project list names ACME Solar Holdings Ltd as the client for the Jaisalmer 33 kV monopole lines.",
+					},
+				],
 			},
 		},
 		{
@@ -124,11 +251,32 @@ export function getStaticPaths() {
 				h1: "Monopole contractor in Haryana",
 				intro:
 					"Monopole work in Haryana includes piling work of monopiles at Sector-5 Sohna, Tathastu II, for Ganga Realty Pvt. Ltd. The scope was monopole foundation and monopole erection, with diameters of 1700 mm, 2000 mm, 2200 mm, and 2600 mm, completed 8 May 2026. Related transmission foundation work in the state includes 220 kV NBT tower civil foundation and piling in Gurugram for Bajel Projects Ltd.",
+				image: "/photos/owner2/monopole-section-being-lifted.webp",
+				imageAlt: "Monopole section being lifted",
+				imageWidth: 739,
+				imageHeight: 1600,
 				projects: [
 					"Piling work of monopiles at Sector-5 Sohna, Haryana, Tathastu II. Scope: monopole foundation and monopole erection. Diameters: 1700 mm, 2000 mm, 2200 mm, and 2600 mm. Client: Ganga Realty Pvt. Ltd. Completed 8 May 2026.",
 					"220 kV MC NBT towers at 220 kV SS Sector-12 II Gurugram, Haryana. Scope: NBT tower civil foundation work / piling job. Diameters: 1000 mm, 1200 mm, and 1500 mm. Client: Bajel Projects Ltd. Completed 28 Feb 2024.",
 				],
 				note: "Haryana monopole enquiries are handled from the Ghaziabad office. Send the site location, voltage, drawings, and whether erection is included.",
+				faqs: [
+					{
+						question: "What was the Sohna scope?",
+						answer:
+							"The Sohna record lists monopole foundation and monopole erection, with diameters of 1700 mm, 2000 mm, 2200 mm, and 2600 mm.",
+					},
+					{
+						question: "Is the Gurugram job a monopole foundation?",
+						answer:
+							"The Gurugram record is 220 kV NBT tower civil foundation and piling, with diameters of 1000 mm, 1200 mm, and 1500 mm.",
+					},
+					{
+						question: "Who were the clients on the Haryana jobs?",
+						answer:
+							"The Sohna client is Ganga Realty Pvt. Ltd. The Gurugram client is Bajel Projects Ltd.",
+					},
+				],
 			},
 		},
 		{
@@ -141,10 +289,31 @@ export function getStaticPaths() {
 				h1: "Monopole contractor in Uttarakhand",
 				intro:
 					"Monopole work in Uttarakhand is the 220/33 kV GIS substation work for Power Transmission Corporation of Uttarakhand Ltd at Selaqui Industrial Area, Dehradun. The scope was monopole foundation and monopole erection, with a 2500 mm diameter, for Rajesh Power Services Ltd, completed 6 Feb 2026.",
+				image: "/photos/owner2/erected-roadside-monopole-sany-crane.webp",
+				imageAlt: "Erected roadside monopole with a crane",
+				imageWidth: 739,
+				imageHeight: 1600,
 				projects: [
 					"PTCUL 220/33 kV GIS substation, Selaqui Industrial Area, Dehradun, Uttarakhand. Scope: monopole foundation and monopole erection. Diameter: 2500 mm. Client: Rajesh Power Services Ltd. Completed 6 Feb 2026.",
 				],
 				note: "Uttarakhand monopole enquiries are handled Pan India from Ghaziabad. Send drawings, location, and whether the foundations are already complete.",
+				faqs: [
+					{
+						question: "Where in Uttarakhand is the published monopole job?",
+						answer:
+							"The published job is at the 220/33 kV GIS substation in Selaqui Industrial Area, Dehradun.",
+					},
+					{
+						question: "Did the Selaqui job include erection?",
+						answer:
+							"Yes. The recorded scope is monopole foundation and monopole erection, with a 2500 mm diameter.",
+					},
+					{
+						question: "Who was the client?",
+						answer:
+							"The project list names Rajesh Power Services Ltd as the client. The work was for Power Transmission Corporation of Uttarakhand Ltd.",
+					},
+				],
 			},
 		},
 		{
@@ -157,10 +326,31 @@ export function getStaticPaths() {
 				h1: "Monopole contractor in Chhattisgarh",
 				intro:
 					"Monopole work on the project list for this region is 132 kV monopole foundation work for additional 132 kV connectivity to 132 kV S/s Siltara–II from 220/132 kV S/s Kuthrel (Dharsiva). The line uses 4 monopoles, about 16 km, for Godawari Power & Ispat Ltd. The scope was monopole foundation, with a 3000 mm diameter, for Powersol Engineers & Consultants Pvt. Ltd., completed 15 Jul 2025.",
+				image: "/photos/owner3/monopole-anchor-bolt-cage-steel-casing.webp",
+				imageAlt: "Monopole anchor-bolt cage inside a steel casing",
+				imageWidth: 1280,
+				imageHeight: 960,
 				projects: [
 					"132 kV monopoles for 132 kV connectivity to 132 kV S/s Siltara–II from 220/132 kV S/s Kuthrel (Dharsiva), using 4 monopoles, about 16 km. Scope: monopole foundation. Diameter: 3000 mm. Client: Powersol Engineers & Consultants Pvt. Ltd. Completed 15 Jul 2025.",
 				],
 				note: "Enquiries for this 132 kV monopole foundation work are handled Pan India from Ghaziabad. Send drawings, location, and the foundation schedule.",
+				faqs: [
+					{
+						question: "How many monopoles are on the Siltara–II record?",
+						answer:
+							"The project list records 4 monopoles on about 16 km of 132 kV line for connectivity to 132 kV S/s Siltara–II.",
+					},
+					{
+						question: "What was the recorded scope?",
+						answer:
+							"The recorded scope is monopole foundation, with a 3000 mm diameter. The project list does not record erection on this job.",
+					},
+					{
+						question: "Who was the client?",
+						answer:
+							"The project list names Powersol Engineers & Consultants Pvt. Ltd. as the client. The line is for Godawari Power & Ispat Ltd.",
+					},
+				],
 			},
 		},
 	];
@@ -180,23 +370,23 @@ const schema = serviceJsonLd({
 <Layout
 	title={page.title}
 	description={page.description}
-	image="/photos/owner2/monopole-section-being-lifted.webp"
+	image={page.image}
 	breadcrumbs={[
 		{ name: "Home", href: "/" },
 		{ name: "Monopole contractor", href: "/services/monopole-contractor/" },
 		{ name: page.name, href: `/monopole-contractor/${region}/` },
 	]}
-	jsonLd={schema}
+	jsonLd={[schema, faqJsonLd(page.faqs)]}
 >
 	<main>
 		<PageHero
 			eyebrow="Service area"
 			title={page.h1}
 			description={page.intro}
-			image="/photos/owner2/urban-monopole-erection-crane-crew.webp"
-			imageAlt="Crew and crane erecting a monopole on an urban site"
-			imageWidth={739}
-			imageHeight={1600}
+			image={page.image}
+			imageAlt={page.imageAlt}
+			imageWidth={page.imageWidth}
+			imageHeight={page.imageHeight}
 		/>
 		<TrustStrip />
 		<section class="bg-white py-16">
@@ -207,10 +397,26 @@ const schema = serviceJsonLd({
 						<li class="border border-black/10 p-5 text-sm leading-relaxed text-steel">{project}</li>
 					))}
 				</ul>
+				<figure class="mt-8 bg-sand">
+					<img
+						src={page.image}
+						alt={page.imageAlt}
+						width={page.imageWidth}
+						height={page.imageHeight}
+						class="mx-auto h-auto max-h-[32rem] w-auto max-w-full object-contain"
+						loading="lazy"
+					/>
+				</figure>
 				<p class="mt-6 leading-relaxed text-steel">{page.note}</p>
 				<p class="mt-6 leading-relaxed text-steel">
 					For the full scope, see the <a href="/services/monopole-contractor/" class="font-semibold text-primary hover:text-ink">monopole contractor</a> page, <a href="/services/monopole-foundation/" class="font-semibold text-primary hover:text-ink">monopole foundation</a>, and <a href="/services/monopole-erection/" class="font-semibold text-primary hover:text-ink">monopole erection</a>. The <a href="/projects/" class="font-semibold text-primary hover:text-ink">project list</a> has the full record.
 				</p>
+			</div>
+		</section>
+		<section class="bg-sand py-16">
+			<div class="mx-auto max-w-3xl px-4 lg:px-6">
+				<h2 class="mb-8 text-center text-3xl font-semibold">Questions about {page.name}</h2>
+				<ServiceFaq faqs={page.faqs} idPrefix={region} />
 			</div>
 		</section>
 		<ServiceContact heading={`Discuss monopole work in ${page.name}`} />

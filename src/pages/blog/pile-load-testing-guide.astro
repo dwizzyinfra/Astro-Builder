@@ -34,6 +34,7 @@ const structuredData = {
     author: {
         "@type": "Person",
         name: post.author,
+        url: "https://dwizzyinfra.com/author/vashu-dev/",
     },
     publisher: {
         "@type": "Organization",
@@ -187,7 +188,7 @@ const structuredData = {
                                     d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"
                                     clip-rule="evenodd"></path>
                             </svg>
-                            <span>{post.author}</span>
+                            <a href="/author/vashu-dev/" class="hover:text-primary">{post.author}</a>
                         </div>
                         <div class="flex items-center gap-2">
                             <svg
@@ -340,10 +341,14 @@ const structuredData = {
                         </h2>
 
                         <ul class="list-disc pl-6 text-gray-700 leading-relaxed mb-8 space-y-2">
+                            <li><strong>IS 2911 (Part 4):2013</strong>, Design and construction of pile foundations — Code of practice, Part 4 load test on piles, listed by the Bureau of Indian Standards.</li>
                             <li><strong>ASTM D1143</strong> for static axial compressive load tests.</li>
                             <li><strong>ASTM D4945</strong> for high-strain dynamic testing.</li>
                             <li><strong>ISO 22477-10</strong> for rapid load testing applications.</li>
                         </ul>
+                        <p class="text-gray-700 leading-relaxed mb-6">
+                            The published scope of IS 2911 (Part 4):2013 covers load tests on the pile types in the IS 2911 series. That scope states that high-strain dynamic testing is outside this part. A dynamic test, where the specification asks for one, should be named separately from the static load test. The project specification decides which test is required.
+                        </p>
 
                         <!-- FAQs Section -->
                         <h2 class="text-3xl font-bold text-black mt-16 mb-8">

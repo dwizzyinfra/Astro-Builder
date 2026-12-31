@@ -1,0 +1,58 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+const articles = [
+	{ href: "/blog/how-to-choose-a-monopole-contractor-india/", title: "How to Choose a Monopole Contractor for Transmission Line Projects in India" },
+	{ href: "/blog/monopole-foundation-design-pile-caisson-open/", title: "Monopole Foundation Design: Pile vs Caisson vs Open Foundation" },
+	{ href: "/blog/monopole-rock-pile-foundations-hard-ground/", title: "Rock Pile Foundations for Monopole Lines in Hard Ground" },
+	{ href: "/blog/monopole-foundation-transmission-line-india/", title: "Monopole Foundation for Transmission Lines in India: Types, Process and Contractor Checklist" },
+	{ href: "/blog/monopole-towers-complete-guide/", title: "Monopole Towers Explained: Types, Uses, and Advantages in EPC Projects" },
+	{ href: "/blog/monopole-erection-process/", title: "How Monopole Erection Works: Step-by-Step Process Explained" },
+	{ href: "/blog/monopole-vs-lattice-tower/", title: "Monopole vs Lattice Tower: Which Structure Is Right for Your Project?" },
+	{ href: "/blog/why-dwizzy-is-the-best-infra-pile-foundation-contractors-india/", title: "How to Choose a Pile Foundation Contractor in India" },
+	{ href: "/blog/pile-load-testing-guide/", title: "Static and Dynamic Pile Load Testing: Ensuring Structural Safety in Heavy Civil Projects" },
+	{ href: "/blog/advantages-and-disadvantages-of-pile-foundation/", title: "Advantages and Disadvantages of Pile Foundation in Heavy Civil Construction" },
+	{ href: "/blog/benefits-of-piling-foundations-in-construction-projects/", title: "Benefits of Piling Foundations in Construction Projects" },
+];
+
+const personSchema = {
+	"@context": "https://schema.org",
+	"@type": "Person",
+	name: "Vashu Dev",
+	jobTitle: "Director",
+	worksFor: {
+		"@type": "Organization",
+		name: "Dwizzy Infra Private Limited",
+		url: "https://dwizzyinfra.com/",
+	},
+	url: "https://dwizzyinfra.com/author/vashu-dev/",
+};
+---
+
+<Layout
+	title="Vashu Dev, Director | Dwizzy Infra"
+	description="Vashu Dev is Director of Dwizzy Infra Private Limited and the author of the company’s technical articles."
+	breadcrumbs={[
+		{ name: "Home", href: "/" },
+		{ name: "Vashu Dev", href: "/author/vashu-dev/" },
+	]}
+	jsonLd={personSchema}
+>
+	<main class="bg-white py-16">
+		<div class="mx-auto max-w-3xl px-4 lg:px-6">
+			<p class="text-xs font-semibold uppercase tracking-[0.22em] text-primary">Author</p>
+			<h1 class="mt-3 text-3xl font-semibold md:text-5xl">Vashu Dev</h1>
+			<p class="mt-4 text-lg text-steel">Director, Dwizzy Infra Private Limited</p>
+			<h2 class="mt-12 text-2xl font-semibold">Articles</h2>
+			<ul class="mt-6 space-y-3">
+				{
+					articles.map((article) => (
+						<li>
+							<a href={article.href} class="font-semibold text-primary hover:text-ink">{article.title}</a>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</main>
+</Layout>

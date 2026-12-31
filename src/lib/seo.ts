@@ -204,6 +204,7 @@ export const sitemapPaths = [
 	"/blog/monopole-foundation-design-pile-caisson-open/",
 	"/blog/monopole-rock-pile-foundations-hard-ground/",
 	"/blog/how-to-choose-a-monopole-contractor-india/",
+	"/author/vashu-dev/",
 	"/contact/",
 	"/privacyPolicy/",
 	"/terms-and-conditions/",

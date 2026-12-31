@@ -52,6 +52,7 @@ const structuredData = {
 	author: {
 		"@type": "Person",
 		name: post.author,
+		url: "https://dwizzyinfra.com/author/vashu-dev/",
 	},
 	publisher: {
 		"@type": "Organization",
@@ -122,7 +123,7 @@ const faqSchema = {
 					</span>
 					<h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">{post.title}</h1>
 					<div class="flex items-center justify-center gap-6 text-gray-300 text-sm">
-						<span>{post.author}</span>
+						<a href="/author/vashu-dev/" class="hover:text-primary">{post.author}</a>
 						<time datetime={post.date}>
 							{
 								new Date(post.date).toLocaleDateString("en-US", {
@@ -234,6 +235,9 @@ const faqSchema = {
 						</p>
 						<p class="text-gray-700 leading-relaxed mb-6">
 							Dwizzy Infra’s registered office is C2-36, UG Floor, KA-323, Sector-12, Pratap Vihar, Ghaziabad, Uttar Pradesh 201009. Call +91 9217762100 or use the <a href="/contact/" class="text-primary underline">contact</a> form. The foundation service itself is set out on the <a href="/services/monopole-foundation/" class="text-primary underline">monopole foundation contractor India</a> page. A clear enquiry lets the team check diameter, depth, access, and whether erection is included before the foundation programme is agreed.
+						</p>
+						<p class="text-gray-700 leading-relaxed mb-6">
+							For bored cast-in-situ concrete piles, the Bureau of Indian Standards lists IS 2911 (Part 1/Sec 2):2010. For bored piles founded on rock, IS 14593:1998 is the published guideline, and its scope covers diameters up to 1500 mm. The monopole foundation drawing still governs the diameter, depth, cage, and anchor bolts.
 						</p>
 
 						<h2 class="text-3xl font-bold text-black mt-12 mb-6">Frequently asked questions</h2>
