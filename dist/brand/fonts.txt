@@ -1,0 +1,5 @@
+Headings: Manrope
+Text: Inter
+Fallback for Word, Excel and email: Arial
+
+Manrope is a strong geometric sans that stays clear beside the compact logo mark.

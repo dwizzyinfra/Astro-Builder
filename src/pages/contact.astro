@@ -85,12 +85,13 @@ import OfficeMap from "../components/modern/OfficeMap.astro";
 						<div>
 							<label for="drawing" class="mb-2 block text-sm font-medium">Drawing upload (PDF, DWG, or ZIP, up to 10 MB)</label>
 							<input type="file" id="drawing" name="drawing" accept=".pdf,.dwg,.zip,application/pdf,application/zip" class="w-full border border-black/15 px-4 py-3 focus:border-primary focus:outline-none" />
+							<p id="drawingName" class="mt-2 hidden text-sm text-steel"></p>
 						</div>
 						<div>
 							<label for="message" class="mb-2 block text-sm font-medium">Message</label>
 							<textarea id="message" name="message" rows="5" class="w-full border border-black/15 px-4 py-3 focus:border-primary focus:outline-none" required></textarea>
 						</div>
-						<button type="submit" class="bg-primary px-6 py-3 text-sm font-semibold uppercase tracking-wider text-white hover:bg-ink">
+						<button type="submit" id="enquirySubmit" class="bg-primary px-6 py-3 text-sm font-semibold uppercase tracking-wider text-white hover:bg-ink">
 							Send enquiry
 						</button>
 						<p class="text-sm text-steel">
@@ -202,6 +203,11 @@ import OfficeMap from "../components/modern/OfficeMap.astro";
 		const successBox = document.getElementById("enquirySuccess");
 		errorBox?.classList.add("hidden");
 		const data = new FormData(fields.form);
+		const submit = document.getElementById("enquirySubmit") as HTMLButtonElement | null;
+		if (submit) {
+			submit.disabled = true;
+			submit.textContent = "Sending";
+		}
 		try {
 			const response = await fetch("/api/enquiry", { method: "POST", body: data });
 			const payload = await response.json().catch(() => ({ ok: false }));
@@ -220,7 +226,21 @@ import OfficeMap from "../components/modern/OfficeMap.astro";
 				errorBox.textContent = "The enquiry could not be sent. Please call +91 9217762100 or use WhatsApp.";
 				errorBox.classList.remove("hidden");
 			}
+		} finally {
+			if (submit) {
+				submit.disabled = false;
+				submit.textContent = "Send enquiry";
+			}
 		}
+	});
+
+	document.getElementById("drawing")?.addEventListener("change", (event) => {
+		const input = event.target as HTMLInputElement;
+		const label = document.getElementById("drawingName");
+		if (!label) return;
+		const file = input.files?.[0];
+		label.textContent = file ? file.name : "";
+		label.classList.toggle("hidden", !file);
 	});
 
 	document.getElementById("whatsappInstead")?.addEventListener("click", function () {

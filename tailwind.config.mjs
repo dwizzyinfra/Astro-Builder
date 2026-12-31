@@ -4,13 +4,14 @@ export default {
 	theme: {
 		extend: {
 			fontFamily: {
-				poppins: ["Poppins", "sans-serif"],
+				poppins: ["Inter", "Arial", "sans-serif"],
+				heading: ["Manrope", "Arial", "sans-serif"],
 			},
 			colors: {
-				primary: '#c4332a',
+				primary: '#ec0829',
 				ink: '#12171c',
 				steel: '#5b6570',
-				sand: '#f4f1eb',
+				sand: '#f6f4f1',
 				secondary: {
 					100: '#000000',
 					200: '#888883',

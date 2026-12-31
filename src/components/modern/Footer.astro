@@ -2,10 +2,22 @@
 import { OFFICE_ADDRESS } from "../../lib/seo";
 
 const year = new Date().getFullYear();
+const locations = [
+	["/monopole-contractor/delhi-ncr/", "Delhi NCR"],
+	["/monopole-contractor/uttar-pradesh/", "Uttar Pradesh"],
+	["/monopole-contractor/gujarat/", "Gujarat"],
+	["/monopole-contractor/punjab/", "Punjab"],
+	["/monopole-contractor/madhya-pradesh/", "Madhya Pradesh"],
+	["/monopole-contractor/rajasthan/", "Rajasthan"],
+	["/monopole-contractor/haryana/", "Haryana"],
+	["/monopole-contractor/uttarakhand/", "Uttarakhand"],
+	["/monopole-contractor/chhattisgarh/", "Chhattisgarh"],
+	["/monopole-contractor/maharashtra/", "Maharashtra"],
+];
 ---
 
 <footer class="bg-ink text-white">
-	<div class="mx-auto grid max-w-site gap-10 px-4 py-16 md:grid-cols-2 lg:grid-cols-4 lg:px-6">
+	<div class="mx-auto grid max-w-site gap-10 px-5 py-16 md:grid-cols-2 lg:grid-cols-4 lg:px-6">
 		<div>
 			<span class="mb-5 inline-block bg-white px-2 py-1">
 				<picture>
@@ -16,18 +28,13 @@ const year = new Date().getFullYear();
 			<p class="text-sm leading-relaxed text-white/70">
 				Dwizzy Infra Private Limited is a power transmission and heavy civil contractor based in Ghaziabad, working Pan India on foundations, monopole erection, piling, and metro, highway, and bridge works.
 			</p>
-		</div>
-		<div>
-			<h2 class="mb-4 text-sm font-semibold uppercase tracking-wider">Quick links</h2>
-			<ul class="space-y-2 text-sm text-white/70">
+			<ul class="mt-4 space-y-2 text-sm text-white/70">
 				<li><a href="/about/" class="hover:text-white">About us</a></li>
-				<li><a href="/services/" class="hover:text-white">Services</a></li>
 				<li><a href="/projects/" class="hover:text-white">Projects</a></li>
 				<li><a href="/certifications/" class="hover:text-white">Certifications</a></li>
 				<li><a href="/blog/" class="hover:text-white">Blog</a></li>
 				<li><a href="/faq/" class="hover:text-white">FAQ</a></li>
 				<li><a href="/careers/" class="hover:text-white">Careers</a></li>
-				<li><a href="/contact/" class="hover:text-white">Contact</a></li>
 			</ul>
 		</div>
 		<div>
@@ -44,18 +51,17 @@ const year = new Date().getFullYear();
 				<li><a href="/services/sheet-piling/" class="hover:text-white">Sheet piling</a></li>
 				<li><a href="/services/rock-anchoring/" class="hover:text-white">Rock anchoring</a></li>
 				<li><a href="/services/steel-caisson-foundations/" class="hover:text-white">Steel caisson foundations</a></li>
-				<li><a href="/services/pile-foundation/#pile-testing" class="hover:text-white">Pile testing</a></li>
-				<li><a href="/monopole-contractor/delhi-ncr/" class="hover:text-white">Delhi NCR monopole work</a></li>
-				<li><a href="/monopole-contractor/uttar-pradesh/" class="hover:text-white">Uttar Pradesh monopole work</a></li>
-				<li><a href="/monopole-contractor/gujarat/" class="hover:text-white">Gujarat monopole work</a></li>
-				<li><a href="/monopole-contractor/punjab/" class="hover:text-white">Punjab monopole work</a></li>
-				<li><a href="/monopole-contractor/madhya-pradesh/" class="hover:text-white">Madhya Pradesh monopole work</a></li>
-				<li><a href="/monopole-contractor/rajasthan/" class="hover:text-white">Rajasthan monopole work</a></li>
-				<li><a href="/monopole-contractor/haryana/" class="hover:text-white">Haryana monopole work</a></li>
-				<li><a href="/monopole-contractor/uttarakhand/" class="hover:text-white">Uttarakhand monopole work</a></li>
-				<li><a href="/monopole-contractor/chhattisgarh/" class="hover:text-white">Chhattisgarh monopole work</a></li>
-				<li><a href="/monopole-contractor/maharashtra/" class="hover:text-white">Maharashtra monopole work</a></li>
 			</ul>
+		</div>
+		<div>
+			<details class="md:open" open>
+				<summary class="mb-4 cursor-pointer text-sm font-semibold uppercase tracking-wider md:pointer-events-none">Locations</summary>
+				<ul class="space-y-2 text-sm text-white/70">
+					{locations.map(([href, label]) => (
+						<li><a href={href} class="hover:text-white">{label}</a></li>
+					))}
+				</ul>
+			</details>
 		</div>
 		<div>
 			<h2 class="mb-4 text-sm font-semibold uppercase tracking-wider">Contact</h2>
@@ -72,7 +78,7 @@ const year = new Date().getFullYear();
 		</div>
 	</div>
 	<div class="border-t border-white/10">
-		<div class="mx-auto flex max-w-site flex-col gap-3 px-4 py-5 pb-20 pr-20 text-xs text-white/50 md:flex-row md:items-center md:justify-between md:pb-5 md:pr-6 lg:px-6">
+		<div class="mx-auto flex max-w-site flex-col gap-3 px-5 py-5 pb-20 text-xs text-white/60 md:flex-row md:items-center md:justify-between md:pb-5 lg:px-6">
 			<p>&copy; {year} Dwizzy Infra Private Limited. All rights reserved.</p>
 			<div class="flex gap-5">
 				<a href="/privacy-policy/" class="hover:text-white">Privacy Policy</a>

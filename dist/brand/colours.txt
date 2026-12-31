@@ -1,0 +1,12 @@
+Dwizzy Infra brand colours, picked from public/photos/logos/logo-dwizzy-infra.png (556 x 449).
+
+Main / accent red: #EC0829  RGB 236, 8, 41  CMYK 0, 97, 83, 7
+Deep neutral: #12171C  RGB 18, 23, 28
+Off-white: #F6F4F1
+Grey 1: #5B6570
+Grey 2: #8B939C
+Grey 3: #D5D8DC
+Grey 4: #EEF0F2
+Logo dark: #000000
+
+No separate vector file was supplied. The PNG above is the largest logo in the repository. Do not redraw or recolour it.
