@@ -184,6 +184,7 @@ export const sitemapPaths = [
 	"/blog/monopole-foundation-transmission-line-india/",
 	"/blog/monopole-foundation-design-pile-caisson-open/",
 	"/blog/monopole-rock-pile-foundations-hard-ground/",
+	"/blog/how-to-choose-a-monopole-contractor-india/",
 	"/contact/",
 	"/privacyPolicy/",
 	"/terms-and-conditions/",
