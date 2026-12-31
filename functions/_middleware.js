@@ -6,6 +6,18 @@ function canonicalPath(pathname) {
 	return `${pathname}/`;
 }
 
+function passThrough(response, extra) {
+	const headers = new Headers(response.headers);
+	if (extra) {
+		for (const [key, value] of Object.entries(extra)) headers.set(key, value);
+	}
+	return new Response(response.body, {
+		status: response.status,
+		statusText: response.statusText,
+		headers,
+	});
+}
+
 export async function onRequest(context) {
 	const url = new URL(context.request.url);
 	const host = url.hostname;
@@ -19,11 +31,20 @@ export async function onRequest(context) {
 		url.pathname = nextPath;
 		return Response.redirect(url.toString(), 301);
 	}
-	const response = await context.next();
-	if (host.endsWith(".pages.dev")) {
-		const headers = new Headers(response.headers);
-		headers.set("X-Robots-Tag", "noindex, nofollow");
-		return new Response(response.body, { status: response.status, headers });
+
+	try {
+		const response = await context.next();
+		if (host.endsWith(".pages.dev")) {
+			return passThrough(response, { "X-Robots-Tag": "noindex, nofollow" });
+		}
+		return passThrough(response);
+	} catch {
+		return new Response(JSON.stringify({
+			ok: false,
+			error: "The enquiry could not be delivered. Please call +91 9217762100 or use WhatsApp.",
+		}), {
+			status: 502,
+			headers: { "Content-Type": "application/json; charset=utf-8" },
+		});
 	}
-	return response;
 }

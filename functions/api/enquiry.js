@@ -56,7 +56,12 @@ async function handleEnquiry(context) {
 	if (rateLimited(context.request)) {
 		return json({ ok: false, error: "Too many enquiries. Please call +91 9217762100 or try again later." }, 429);
 	}
-	const form = await context.request.formData();
+	let form;
+	try {
+		form = await context.request.formData();
+	} catch {
+		return json({ ok: false, error: "Please send the enquiry form again, or call +91 9217762100." }, 400);
+	}
 	if (text(form, "company_website")) {
 		return json({ ok: true });
 	}
@@ -153,12 +158,18 @@ async function handleEnquiry(context) {
 	try {
 		const response = await fetch("https://formsubmit.co/ajax/info@dwizzyinfra.com", {
 			method: "POST",
-			headers: { Accept: "application/json" },
+			headers: {
+				Accept: "application/json",
+				Origin: "https://dwizzyinfra.com",
+				Referer: "https://dwizzyinfra.com/contact/",
+			},
 			body: mail,
 		});
-		const payload = await response.json().catch(() => null);
+		const raw = await response.text();
+		let payload = null;
+		try { payload = JSON.parse(raw); } catch { payload = null; }
 		emailed = payload?.success === true || payload?.success === "true";
-		emailNote = payload?.message || "";
+		emailNote = payload?.message || `FormSubmit status ${response.status}: ${raw.slice(0, 180)}`;
 	} catch {
 		emailNote = "Email delivery could not be reached.";
 	}
