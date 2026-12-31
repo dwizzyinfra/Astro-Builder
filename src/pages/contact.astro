@@ -25,7 +25,7 @@ import OfficeMap from "../components/modern/OfficeMap.astro";
 			imageHeight={1600}
 		/>
 
-		<section class="bg-white py-16">
+		<section class="bg-white py-16" id="enquiry">
 			<div class="mx-auto max-w-site px-4 lg:px-6">
 				<div class="mb-10">
 					<ContactActions />
@@ -33,7 +33,12 @@ import OfficeMap from "../components/modern/OfficeMap.astro";
 			<div class="grid gap-10 lg:grid-cols-2">
 				<div class="border border-black/10 p-8">
 					<h2 class="text-2xl font-semibold">Send us a message</h2>
-					<form id="contactForm" class="relative mt-6 space-y-5">
+					<div id="enquirySuccess" class="mt-6 hidden border border-black/10 bg-sand p-6" role="status">
+						<p class="text-lg font-semibold text-ink">Thank you. Your enquiry has been sent.</p>
+						<p class="mt-2 text-sm leading-relaxed text-steel">The Ghaziabad office will review the details. You can also call +91 9217762100 or continue on WhatsApp.</p>
+					</div>
+					<p id="enquiryError" class="mt-4 hidden text-sm text-primary" role="alert"></p>
+					<form id="contactForm" class="relative mt-6 space-y-5" enctype="multipart/form-data">
 						<div class="absolute -left-[10000px] h-px w-px overflow-hidden" aria-hidden="true">
 							<label for="company_website">Company website</label>
 							<input type="text" id="company_website" name="company_website" tabindex="-1" autocomplete="off" />
@@ -55,23 +60,42 @@ import OfficeMap from "../components/modern/OfficeMap.astro";
 							<input type="text" id="project_location" name="project_location" class="w-full border border-black/15 px-4 py-3 focus:border-primary focus:outline-none" required />
 						</div>
 						<div>
-							<label for="line_voltage" class="mb-2 block text-sm font-medium">Line voltage</label>
-							<input type="text" id="line_voltage" name="line_voltage" class="w-full border border-black/15 px-4 py-3 focus:border-primary focus:outline-none" required />
+							<label for="work_type" class="mb-2 block text-sm font-medium">Type of work</label>
+							<select id="work_type" name="work_type" class="w-full border border-black/15 bg-white px-4 py-3 focus:border-primary focus:outline-none" required>
+								<option value="">Select type of work</option>
+								<option>Monopole foundation</option>
+								<option>Monopole erection</option>
+								<option>Stringing</option>
+								<option>Piling</option>
+								<option>Liner driving / pile chipping</option>
+								<option>Tower foundation</option>
+								<option>Other</option>
+							</select>
+						</div>
+						<div id="monopoleFields" class="hidden space-y-5">
+							<div>
+								<label for="line_voltage" class="mb-2 block text-sm font-medium">Line voltage</label>
+								<input type="text" id="line_voltage" name="line_voltage" class="w-full border border-black/15 px-4 py-3 focus:border-primary focus:outline-none" />
+							</div>
+							<div>
+								<label for="monopole_count" class="mb-2 block text-sm font-medium">Number of monopoles</label>
+								<input type="text" id="monopole_count" name="monopole_count" class="w-full border border-black/15 px-4 py-3 focus:border-primary focus:outline-none" />
+							</div>
 						</div>
 						<div>
-							<label for="monopole_count" class="mb-2 block text-sm font-medium">Number of monopoles</label>
-							<input type="text" id="monopole_count" name="monopole_count" class="w-full border border-black/15 px-4 py-3 focus:border-primary focus:outline-none" required />
+							<label for="drawing" class="mb-2 block text-sm font-medium">Drawing upload (PDF, DWG, or ZIP, up to 10 MB)</label>
+							<input type="file" id="drawing" name="drawing" accept=".pdf,.dwg,.zip,application/pdf,application/zip" class="w-full border border-black/15 px-4 py-3 focus:border-primary focus:outline-none" />
 						</div>
 						<div>
 							<label for="message" class="mb-2 block text-sm font-medium">Message</label>
 							<textarea id="message" name="message" rows="5" class="w-full border border-black/15 px-4 py-3 focus:border-primary focus:outline-none" required></textarea>
 						</div>
-						<button type="submit" class="bg-[#25D366] px-6 py-3 text-sm font-semibold uppercase tracking-wider text-white hover:bg-ink">
-							Send on WhatsApp
+						<button type="submit" class="bg-primary px-6 py-3 text-sm font-semibold uppercase tracking-wider text-white hover:bg-ink">
+							Send enquiry
 						</button>
 						<p class="text-sm text-steel">
-							Submitting opens WhatsApp with your name, email, phone, project location, line voltage, number of monopoles, and message filled in.
-							<button type="button" id="emailInstead" class="font-semibold text-primary hover:text-ink">Send by email instead</button>
+							The form sends your enquiry to the Ghaziabad office.
+							<button type="button" id="whatsappInstead" class="font-semibold text-primary hover:text-ink">Send on WhatsApp instead</button>
 						</p>
 					</form>
 				</div>
@@ -111,16 +135,45 @@ import OfficeMap from "../components/modern/OfficeMap.astro";
 </Layout>
 
 <script>
+	const monopoleTypes = new Set(["Monopole foundation", "Monopole erection"]);
+	const workType = document.getElementById("work_type") as HTMLSelectElement | null;
+	const monopoleFields = document.getElementById("monopoleFields");
+	const voltage = document.getElementById("line_voltage") as HTMLInputElement | null;
+	const monopoles = document.getElementById("monopole_count") as HTMLInputElement | null;
+
+	function syncMonopoleFields() {
+		const show = monopoleTypes.has(workType?.value || "");
+		monopoleFields?.classList.toggle("hidden", !show);
+		if (voltage) voltage.required = show;
+		if (monopoles) monopoles.required = show;
+		if (!show) {
+			if (voltage) voltage.value = "";
+			if (monopoles) monopoles.value = "";
+		}
+	}
+
+	workType?.addEventListener("change", syncMonopoleFields);
+	syncMonopoleFields();
+
+	function track(eventName: string, params: Record<string, string> = {}) {
+		const w = window as Window & { dataLayer?: Record<string, unknown>[]; gtag?: (...args: unknown[]) => void };
+		w.dataLayer = w.dataLayer || [];
+		w.dataLayer.push({ event: eventName, ...params });
+		if (typeof w.gtag === "function") w.gtag("event", eventName, params);
+	}
+
 	function readForm() {
 		const honeypot = document.getElementById("company_website") as HTMLInputElement | null;
 		if (honeypot?.value) return null;
 		const form = document.getElementById("contactForm") as HTMLFormElement | null;
 		if (!form?.reportValidity()) return null;
 		return {
+			form,
 			name: (document.getElementById("name") as HTMLInputElement).value,
 			email: (document.getElementById("email") as HTMLInputElement).value,
 			phone: (document.getElementById("phone") as HTMLInputElement).value,
 			location: (document.getElementById("project_location") as HTMLInputElement).value,
+			workType: (document.getElementById("work_type") as HTMLSelectElement).value,
 			voltage: (document.getElementById("line_voltage") as HTMLInputElement).value,
 			monopoles: (document.getElementById("monopole_count") as HTMLInputElement).value,
 			message: (document.getElementById("message") as HTMLTextAreaElement).value,
@@ -128,31 +181,53 @@ import OfficeMap from "../components/modern/OfficeMap.astro";
 	}
 
 	function enquiryBody(fields: NonNullable<ReturnType<typeof readForm>>) {
-		return [
+		const lines = [
 			`Name: ${fields.name}`,
 			`Email: ${fields.email}`,
 			`Phone: ${fields.phone}`,
 			`Project location: ${fields.location}`,
-			`Line voltage: ${fields.voltage}`,
-			`Number of monopoles: ${fields.monopoles}`,
-			"",
-			"Message:",
-			fields.message,
-		].join("\n");
+			`Type of work: ${fields.workType}`,
+		];
+		if (fields.voltage) lines.push(`Line voltage: ${fields.voltage}`);
+		if (fields.monopoles) lines.push(`Number of monopoles: ${fields.monopoles}`);
+		lines.push("", "Message:", fields.message);
+		return lines.join("\n");
 	}
 
-	document.getElementById("contactForm")?.addEventListener("submit", function (e) {
+	document.getElementById("contactForm")?.addEventListener("submit", async function (e) {
 		e.preventDefault();
 		const fields = readForm();
 		if (!fields) return;
-		const text = `Hi Dwizzy Infra,\n${enquiryBody(fields)}`;
-		window.location.href = `https://wa.me/919217762100?text=${encodeURIComponent(text)}`;
+		const errorBox = document.getElementById("enquiryError");
+		const successBox = document.getElementById("enquirySuccess");
+		errorBox?.classList.add("hidden");
+		const data = new FormData(fields.form);
+		try {
+			const response = await fetch("/api/enquiry", { method: "POST", body: data });
+			const payload = await response.json().catch(() => ({ ok: false }));
+			if (!response.ok || !payload.ok) {
+				if (errorBox) {
+					errorBox.textContent = payload.error || "The enquiry could not be sent. Please call +91 9217762100 or use WhatsApp.";
+					errorBox.classList.remove("hidden");
+				}
+				return;
+			}
+			track("generate_lead", { method: "form", work_type: fields.workType });
+			fields.form.classList.add("hidden");
+			successBox?.classList.remove("hidden");
+		} catch {
+			if (errorBox) {
+				errorBox.textContent = "The enquiry could not be sent. Please call +91 9217762100 or use WhatsApp.";
+				errorBox.classList.remove("hidden");
+			}
+		}
 	});
 
-	document.getElementById("emailInstead")?.addEventListener("click", function () {
+	document.getElementById("whatsappInstead")?.addEventListener("click", function () {
 		const fields = readForm();
 		if (!fields) return;
-		const subject = `Contact Form Submission from ${fields.name}`;
-		window.location.href = `mailto:info@dwizzyinfra.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(enquiryBody(fields))}`;
+		track("whatsapp_click", { method: "whatsapp_form" });
+		const text = `Hi Dwizzy Infra,\n${enquiryBody(fields)}`;
+		window.location.href = `https://wa.me/919217762100?text=${encodeURIComponent(text)}`;
 	});
 </script>
