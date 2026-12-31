@@ -1,0 +1,9 @@
+{
+  "name": "Dwizzy Infra Private Limited",
+  "short_name": "Dwizzy Infra",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#EC0829",
+  "icons": [{"src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"}]
+}

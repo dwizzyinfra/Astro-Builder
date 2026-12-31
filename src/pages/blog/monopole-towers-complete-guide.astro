@@ -1,5 +1,6 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import { formatDisplayDate } from "../../lib/dates";
 
 // Blog post metadata
 const post = {
@@ -50,10 +51,12 @@ const structuredData = {
 ---
 
 <Layout
-    title="Monopole Towers Guide for EPC Projects"
+    title="Monopole Towers Guide | Dwizzy Infra"
     description="Monopole tower types, uses, and advantages for EPC and power transmission projects, including erection considerations."
     image="/photos/owner/dmc-winch-piling-rig.webp"
     ogType="article"
+	modifiedTime="2026-12-31"
+	authorName="Akshay Panwar"
     publishedTime={post.date}
     breadcrumbs={[
         { name: "Home", href: "/" },
@@ -61,6 +64,7 @@ const structuredData = {
         { name: post.title, href: `/blog/monopole-towers-complete-guide/` },
     ]}
 	monopoleLinks
+	showBreadcrumbs={false}
 >
     <!-- Structured Data for SEO -->
     <script
@@ -201,14 +205,7 @@ const structuredData = {
                             </svg>
                             <time datetime={post.date}>
                                 {
-                                    new Date(post.date).toLocaleDateString(
-                                        "en-US",
-                                        {
-                                            year: "numeric",
-                                            month: "long",
-                                            day: "numeric",
-                                        },
-                                    )
+                                    formatDisplayDate(post.date)
                                 }
                             </time>
                         </div>
@@ -565,7 +562,7 @@ const structuredData = {
 
                 <div class="flex flex-col sm:flex-row gap-6 justify-center">
                     <a
-                        href="/contact/"
+                        href="/contact/#enquiry"
                         class="px-10 py-5 bg-primary text-white font-bold rounded-none hover:bg-white hover:text-black transition-all duration-300 uppercase tracking-wider shadow-lg hover:shadow-primary/50 transform hover:-translate-y-1"
                     >
                         Get a Quote

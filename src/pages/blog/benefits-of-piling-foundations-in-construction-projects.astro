@@ -1,5 +1,6 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import { formatDisplayDate } from "../../lib/dates";
 
 // Blog post metadata
 const post = {
@@ -49,10 +50,12 @@ const structuredData = {
 ---
 
 <Layout
-    title="Pile Foundation Benefits in Construction"
+    title="Pile Foundation Benefits | Dwizzy Infra"
     description="Learn how pile foundations transfer load on weak soils, including durability, lateral resistance, and difficult ground profiles."
     image="/photos/owner/well-foundation-workers-overhead.webp"
     ogType="article"
+	modifiedTime="2026-12-31"
+	authorName="Akshay Panwar"
     publishedTime={post.date}
     breadcrumbs={[
         { name: "Home", href: "/" },
@@ -60,6 +63,7 @@ const structuredData = {
         { name: post.title, href: `/blog/benefits-of-piling-foundations-in-construction-projects/` },
     ]}
 	monopoleLinks
+	showBreadcrumbs={false}
 >
     <!-- Structured Data for SEO -->
     <script
@@ -200,14 +204,7 @@ const structuredData = {
                             </svg>
                             <time datetime={post.date}>
                                 {
-                                    new Date(post.date).toLocaleDateString(
-                                        "en-US",
-                                        {
-                                            year: "numeric",
-                                            month: "long",
-                                            day: "numeric",
-                                        },
-                                    )
+                                    formatDisplayDate(post.date)
                                 }
                             </time>
                         </div>
@@ -288,7 +285,7 @@ const structuredData = {
                             Large-diameter bored piles or steel H-piles can carry axial loads of several hundred tonnes per pile. Shallow foundations simply cannot match this capacity.
                         </p>
                         <p class="text-gray-700 leading-relaxed mb-6">
-                            Infrastructure like <a href="/services/monopole-contractor/" class="text-primary underline">power transmission</a> towers, highway bridges, and large-span industrial sheds demands foundations that handle both vertical loads and lateral forces from wind and seismic activity. Piling systems are engineered to meet these combined demands reliably.
+                            Infrastructure like <a href="/services/transmission-line/" class="text-primary underline">power transmission</a> towers, highway bridges, and large-span industrial sheds demands foundations that handle both vertical loads and lateral forces from wind and seismic activity. Piling systems are engineered to meet these combined demands reliably.
                         </p>
 
                         <h3 class="text-2xl font-bold text-black mt-8 mb-4">
@@ -476,7 +473,7 @@ const structuredData = {
 
                 <div class="flex flex-col sm:flex-row gap-6 justify-center">
                     <a
-                        href="/contact/"
+                        href="/contact/#enquiry"
                         class="px-10 py-5 bg-primary text-white font-bold rounded-none hover:bg-white hover:text-black transition-all duration-300 uppercase tracking-wider shadow-lg hover:shadow-primary/50 transform hover:-translate-y-1"
                     >
                         Get a Quote

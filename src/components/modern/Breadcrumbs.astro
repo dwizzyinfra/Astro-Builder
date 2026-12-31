@@ -1,0 +1,17 @@
+---
+import type { Crumb } from "../../lib/seo";
+interface Props { crumbs: Crumb[] }
+const { crumbs } = Astro.props;
+---
+{crumbs.length > 0 && (
+	<nav class="border-b border-black/5 bg-white" aria-label="Breadcrumb">
+		<ol class="mx-auto flex max-w-site flex-wrap items-center gap-x-2 px-4 py-3 text-sm text-steel lg:px-6">
+			{crumbs.map((crumb, index) => (
+				<li class="flex items-center gap-2">
+					{index > 0 && <span aria-hidden="true">/</span>}
+					{index === crumbs.length - 1 ? <span class="font-semibold text-ink">{crumb.name}</span> : <a href={crumb.href} class="hover:text-primary">{crumb.name}</a>}
+				</li>
+			))}
+		</ol>
+	</nav>
+)}

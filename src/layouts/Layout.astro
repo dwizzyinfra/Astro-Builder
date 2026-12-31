@@ -2,6 +2,7 @@
 import Navbar from "../components/modern/Navbar.astro";
 import Footer from "../components/modern/Footer.astro";
 import MonopoleLinks from "../components/modern/MonopoleLinks.astro";
+import Breadcrumbs from "../components/modern/Breadcrumbs.astro";
 import {
 	DEFAULT_OG_IMAGE,
 	SITE_NAME,
@@ -23,6 +24,11 @@ interface Props {
 	publishedTime?: string;
 	monopoleLinks?: boolean;
 	preloadImage?: string;
+	preloadMobileOnly?: boolean;
+	modifiedTime?: string;
+	authorName?: string;
+	whatsappText?: string;
+	showBreadcrumbs?: boolean;
 }
 
 const {
@@ -36,6 +42,11 @@ const {
 	publishedTime,
 	monopoleLinks = false,
 	preloadImage: preloadOverride,
+	preloadMobileOnly = false,
+	modifiedTime,
+	authorName,
+	whatsappText = "Hi Dwizzy Infra, I need a quote for monopole / transmission line work",
+	showBreadcrumbs = true,
 } = Astro.props;
 
 const canonicalURL = canonicalUrl(Astro.url.pathname);
@@ -49,7 +60,7 @@ const preloadImage =
 		: preloadSource.startsWith("/photos/")
 			? preloadSource
 			: "";
-const ogImage = absoluteUrl(image);
+const ogImage = absoluteUrl("/photos/og-share.jpg");
 const extraJsonLd = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 const structuredData = [
 	organizationJsonLd(),
@@ -57,14 +68,12 @@ const structuredData = [
 	...extraJsonLd,
 ];
 const whatsappNumber = "919217762100";
-const whatsappMessage = encodeURIComponent(
-	"Hi Dwizzy Infra, I need a quote for monopole / transmission line work"
-);
+const whatsappMessage = encodeURIComponent(whatsappText);
 const whatsappLink = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en-IN">
 	<head>
 		<script
 			is:inline
@@ -86,13 +95,14 @@ const whatsappLink = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
 		/>
 		<meta charset="UTF-8" />
 		<meta name="description" content={description} />
-		{noindex && <meta name="robots" content="noindex, follow" />}
+		<meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large"} />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		{preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<link rel="manifest" href="/site.webmanifest" />
+		{preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" media={preloadMobileOnly ? "(max-width: 1023px)" : undefined} />}
 		<link rel="preload" href="/fonts/Poppins-Regular.woff2" as="font" type="font/woff2" crossorigin />
 		<link rel="preload" href="/fonts/Poppins-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
-		<link rel="preload" href="/fonts/Poppins-Bold.woff2" as="font" type="font/woff2" crossorigin />
 		<link rel="canonical" href={canonicalURL} />
 		<meta property="og:type" content={ogType} />
 		<meta property="og:site_name" content={SITE_NAME} />
@@ -100,8 +110,14 @@ const whatsappLink = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
 		<meta property="og:description" content={description} />
 		<meta property="og:url" content={canonicalURL} />
 		<meta property="og:image" content={ogImage} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="Dwizzy Infra monopole and foundation work" />
+		<meta property="og:image:type" content="image/jpeg" />
 		<meta property="og:locale" content="en_IN" />
 		{publishedTime && <meta property="article:published_time" content={publishedTime} />}
+		{modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
+		{authorName && <meta property="article:author" content={authorName} />}
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
@@ -178,6 +194,8 @@ const whatsappLink = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
 				object-position: center;
 			}
 
+			.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+			.focus\:not-sr-only:focus { position: absolute; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; white-space: normal; }
 			.logo-cutout {
 				display: block;
 				width: auto;
@@ -201,8 +219,12 @@ const whatsappLink = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
 		<title>{title}</title>
 	</head>
 	<body class="m-0 bg-white pb-16 font-poppins overflow-x-hidden md:pb-0">
+		<a href="#content" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:bg-white focus:px-4 focus:py-2">Skip to content</a>
 		<Navbar />
+		<div id="content">
+		{showBreadcrumbs && <Breadcrumbs crumbs={breadcrumbs} />}
 		<slot />
+		</div>
 		{monopoleLinks && <MonopoleLinks />}
 		<Footer />
 		<div class="fixed inset-x-0 bottom-0 z-[80] grid grid-cols-2 md:hidden">

@@ -211,7 +211,7 @@ export const sitemapPaths = [
 	"/blog/",
 	"/blog/benefits-of-piling-foundations-in-construction-projects/",
 	"/blog/advantages-and-disadvantages-of-pile-foundation/",
-	"/blog/why-dwizzy-is-the-best-infra-pile-foundation-contractors-india/",
+	"/blog/how-to-choose-a-pile-foundation-contractor-india/",
 	"/blog/pile-load-testing-guide/",
 	"/blog/monopole-vs-lattice-tower/",
 	"/blog/monopole-erection-process/",
@@ -222,6 +222,6 @@ export const sitemapPaths = [
 	"/blog/how-to-choose-a-monopole-contractor-india/",
 	"/author/akshay-panwar/",
 	"/contact/",
-	"/privacyPolicy/",
+	"/privacy-policy/",
 	"/terms-and-conditions/",
 ];

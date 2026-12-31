@@ -1,5 +1,7 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import ShareButtons from "../../components/modern/ShareButtons.astro";
+import { formatDisplayDate } from "../../lib/dates";
 
 // Blog post metadata
 const post = {
@@ -44,23 +46,26 @@ const structuredData = {
     },
     mainEntityOfPage: {
         "@type": "WebPage",
-        "@id": "https://dwizzyinfra.com/blog/why-dwizzy-is-the-best-infra-pile-foundation-contractors-india/",
+        "@id": "https://dwizzyinfra.com/blog/how-to-choose-a-pile-foundation-contractor-india/",
     },
 };
 ---
 
 <Layout
-    title="Pile Foundation Contractor India | Dwizzy"
+    title="Pile Foundation Contractor India | Dwizzy Infra"
     description="How Dwizzy Infra approaches pile foundation work for transmission lines, metro projects, and deep foundations Pan India."
     image="/photos/owner/reinforcement-cage-crane-substation.webp"
     ogType="article"
+	modifiedTime="2026-12-31"
+	authorName="Akshay Panwar"
     publishedTime={post.date}
     breadcrumbs={[
         { name: "Home", href: "/" },
         { name: "Blog", href: "/blog/" },
-        { name: post.title, href: `/blog/why-dwizzy-is-the-best-infra-pile-foundation-contractors-india/` },
+        { name: post.title, href: `/blog/how-to-choose-a-pile-foundation-contractor-india/` },
     ]}
 	monopoleLinks
+	showBreadcrumbs={false}
 >
     <!-- Structured Data for SEO -->
     <script
@@ -201,14 +206,7 @@ const structuredData = {
                             </svg>
                             <time datetime={post.date}>
                                 {
-                                    new Date(post.date).toLocaleDateString(
-                                        "en-US",
-                                        {
-                                            year: "numeric",
-                                            month: "long",
-                                            day: "numeric",
-                                        },
-                                    )
+                                    formatDisplayDate(post.date)
                                 }
                             </time>
                         </div>
@@ -363,7 +361,7 @@ const structuredData = {
                         </h3>
                         <div class="flex gap-4">
                             <a
-                                href={`https://www.linkedin.com/sharing/share-offsite/?url=https://dwizzyinfra.com/blog/why-dwizzy-is-the-best-infra-pile-foundation-contractors-india/`}
+                                href={`https://www.linkedin.com/sharing/share-offsite/?url=https://dwizzyinfra.com/blog/how-to-choose-a-pile-foundation-contractor-india/`}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 class="px-6 py-3 bg-black text-white font-semibold hover:bg-primary transition-colors duration-300"
@@ -372,7 +370,7 @@ const structuredData = {
                                 LinkedIn
                             </a>
                             <a
-                                href={`https://twitter.com/intent/tweet?url=https://dwizzyinfra.com/blog/why-dwizzy-is-the-best-infra-pile-foundation-contractors-india/&text=${encodeURIComponent(post.title)}`}
+                                href={`https://twitter.com/intent/tweet?url=https://dwizzyinfra.com/blog/how-to-choose-a-pile-foundation-contractor-india/&text=${encodeURIComponent(post.title)}`}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 class="px-6 py-3 bg-black text-white font-semibold hover:bg-primary transition-colors duration-300"
@@ -432,7 +430,7 @@ const structuredData = {
 
                 <div class="flex flex-col sm:flex-row gap-6 justify-center">
                     <a
-                        href="/contact/"
+                        href="/contact/#enquiry"
                         class="px-10 py-5 bg-primary text-white font-bold rounded-none hover:bg-white hover:text-black transition-all duration-300 uppercase tracking-wider shadow-lg hover:shadow-primary/50 transform hover:-translate-y-1"
                     >
                         Get a Quote
@@ -446,5 +444,6 @@ const structuredData = {
                 </div>
             </div>
         </section>
+        <div class="mx-auto max-w-3xl px-4 pb-12"><ShareButtons title={post.title} path="/blog/how-to-choose-a-pile-foundation-contractor-india/" /></div>
     </main>
 </Layout>

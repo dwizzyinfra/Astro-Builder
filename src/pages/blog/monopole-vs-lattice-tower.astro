@@ -1,5 +1,6 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import { formatDisplayDate } from "../../lib/dates";
 
 // Blog post metadata
 const post = {
@@ -54,6 +55,8 @@ const structuredData = {
     description="Compare monopole and lattice towers on structure, installation, and use for power transmission projects in India."
     image="/photos/lattice-transmission-tower-blue-sky.webp"
     ogType="article"
+	modifiedTime="2026-12-31"
+	authorName="Akshay Panwar"
     publishedTime={post.date}
     breadcrumbs={[
         { name: "Home", href: "/" },
@@ -61,6 +64,7 @@ const structuredData = {
         { name: post.title, href: `/blog/monopole-vs-lattice-tower/` },
     ]}
 	monopoleLinks
+	showBreadcrumbs={false}
 >
     <!-- Structured Data for SEO -->
     <script
@@ -201,14 +205,7 @@ const structuredData = {
                             </svg>
                             <time datetime={post.date}>
                                 {
-                                    new Date(post.date).toLocaleDateString(
-                                        "en-US",
-                                        {
-                                            year: "numeric",
-                                            month: "long",
-                                            day: "numeric",
-                                        },
-                                    )
+                                    formatDisplayDate(post.date)
                                 }
                             </time>
                         </div>
@@ -261,7 +258,7 @@ const structuredData = {
                             Monopoles are widely used in power transmission lines, 5G telecom installations, and smart grid infrastructure across India and globally.
                         </p>
                         <p class="text-gray-700 leading-relaxed mb-6">
-                            Key advantages include minimal land footprint, faster erection time, aesthetic appeal in urban settings, and lower long-term maintenance costs. At Dwizzy Infra, our team specializes in <a href="/services/monopole-contractor/" class="text-primary underline">monopole erection</a> for power transmission projects across India, delivering precision and speed at every stage.
+                            Key advantages include minimal land footprint, faster erection time, aesthetic appeal in urban settings, and lower long-term maintenance costs. At Dwizzy Infra, our team specializes in <a href="/services/monopole-erection/" class="text-primary underline">monopole erection</a> for power transmission projects across India, delivering precision and speed at every stage.
                         </p>
 
                         <h2 class="text-3xl font-bold text-black mt-12 mb-6">
@@ -505,7 +502,7 @@ const structuredData = {
 
                 <div class="flex flex-col sm:flex-row gap-6 justify-center">
                     <a
-                        href="/contact/"
+                        href="/contact/#enquiry"
                         class="px-10 py-5 bg-primary text-white font-bold rounded-none hover:bg-white hover:text-black transition-all duration-300 uppercase tracking-wider shadow-lg hover:shadow-primary/50 transform hover:-translate-y-1"
                     >
                         Get a Quote

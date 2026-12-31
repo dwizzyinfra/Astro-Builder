@@ -25,15 +25,18 @@ const faqs = [
   {faqs.map((faq, index) => (
     <div class="border border-black/10">
       <button
+        type="button"
         class="flex w-full items-center justify-between p-4 text-left"
         id={`faq-button-${index}`}
+        aria-expanded="false"
+        aria-controls={`faq-answer-${index}`}
       >
         <span class="font-semibold">{faq.question}</span>
         <svg class="h-5 w-5 text-steel" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
         </svg>
       </button>
-      <div class="hidden px-4 pb-4" id={`faq-answer-${index}`}>
+      <div class="faq-answer hidden px-4 pb-4" id={`faq-answer-${index}`}>
         <p class="text-sm leading-relaxed text-steel">{faq.answer}</p>
       </div>
     </div>
@@ -48,6 +51,8 @@ const faqs = [
         const index = button.id.split('-')[2];
         const answer = document.getElementById(`faq-answer-${index}`);
         const icon = button.querySelector('svg');
+        const open = button.getAttribute('aria-expanded') === 'true';
+        button.setAttribute('aria-expanded', open ? 'false' : 'true');
         answer?.classList.toggle('hidden');
         icon?.classList.toggle('rotate-180');
       });
@@ -58,5 +63,8 @@ const faqs = [
 <style>
   .rotate-180 {
     transform: rotate(180deg);
+  }
+  @media (scripting: none) {
+    .faq-answer.hidden { display: block; }
   }
 </style>

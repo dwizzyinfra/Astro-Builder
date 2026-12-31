@@ -1,5 +1,6 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import { formatDisplayDate } from "../../lib/dates";
 
 // Blog post metadata
 const post = {
@@ -26,7 +27,7 @@ const post = {
 const structuredData = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
-    headline: "What is Pile Load Testing? Methods & Benefits for Infrastructure",
+    headline: "{post.title}",
     description: post.description,
     image: "https://dwizzyinfra.com/photos/owner/pile-shaft-workers-hard-hats.webp",
     datePublished: post.date,
@@ -55,6 +56,8 @@ const structuredData = {
     description="Static, dynamic, and integrity pile load testing methods used to check foundation capacity for towers, bridges, and civil works."
     image="/photos/owner/pile-shaft-workers-hard-hats.webp"
     ogType="article"
+	modifiedTime="2026-12-31"
+	authorName="Akshay Panwar"
     publishedTime={post.date}
     breadcrumbs={[
         { name: "Home", href: "/" },
@@ -62,6 +65,7 @@ const structuredData = {
         { name: post.title, href: `/blog/pile-load-testing-guide/` },
     ]}
 	monopoleLinks
+	showBreadcrumbs={false}
 >
     <!-- Structured Data for SEO -->
     <script
@@ -152,7 +156,7 @@ const structuredData = {
                         >
                             <span
                                 class="text-white font-semibold"
-                                itemprop="name">What is Pile Load Testing? Methods & Benefits for Infrastructure</span
+                                itemprop="name">{post.title}</span
                             >
                             <meta itemprop="position" content="3" />
                         </li>
@@ -202,14 +206,7 @@ const structuredData = {
                             </svg>
                             <time datetime={post.date}>
                                 {
-                                    new Date(post.date).toLocaleDateString(
-                                        "en-US",
-                                        {
-                                            year: "numeric",
-                                            month: "long",
-                                            day: "numeric",
-                                        },
-                                    )
+                                    formatDisplayDate(post.date)
                                 }
                             </time>
                         </div>
@@ -262,7 +259,7 @@ const structuredData = {
                         </p>
 
                         <p class="text-gray-700 leading-relaxed mb-6">
-                            For projects involving <a href="/services/monopole-contractor/" class="text-primary underline">power transmission line construction</a> or heavy bridge foundations, this test is non-negotiable. It validates design assumptions and ensures the foundation can withstand specified working loads without excessive settlement or structural failure.
+                            For projects involving <a href="/services/transmission-line/" class="text-primary underline">power transmission line construction</a> or heavy bridge foundations, this test is non-negotiable. It validates design assumptions and ensures the foundation can withstand specified working loads without excessive settlement or structural failure.
                         </p>
 
                         <!-- Key Types -->
@@ -426,7 +423,7 @@ const structuredData = {
                                 LinkedIn
                             </a>
                             <a
-                                href={`https://twitter.com/intent/tweet?url=https://dwizzyinfra.com/blog/pile-load-testing-guide/&text=${encodeURIComponent("What is Pile Load Testing? Methods & Benefits for Infrastructure")}`}
+                                href={`https://twitter.com/intent/tweet?url=https://dwizzyinfra.com/blog/pile-load-testing-guide/&text=${encodeURIComponent("{post.title}")}`}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 class="px-6 py-3 bg-black text-white font-semibold hover:bg-primary transition-colors duration-300"
@@ -487,7 +484,7 @@ const structuredData = {
 
                 <div class="flex flex-col sm:flex-row gap-6 justify-center">
                     <a
-                        href="/contact/"
+                        href="/contact/#enquiry"
                         class="px-10 py-5 bg-primary text-white font-bold rounded-none hover:bg-white hover:text-black transition-all duration-300 uppercase tracking-wider shadow-lg hover:shadow-primary/50 transform hover:-translate-y-1"
                     >
                         Get a Quote

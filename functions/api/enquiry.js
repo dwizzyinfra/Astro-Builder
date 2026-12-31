@@ -28,10 +28,43 @@ function extension(name) {
 	return parts.length > 1 ? parts.pop() || "" : "";
 }
 
+const hits = new Map();
+
+function rateLimited(request) {
+	const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+	const now = Date.now();
+	const windowMs = 10 * 60 * 1000;
+	const recent = (hits.get(ip) || []).filter((time) => now - time < windowMs);
+	if (recent.length >= 5) {
+		hits.set(ip, recent);
+		return true;
+	}
+	recent.push(now);
+	hits.set(ip, recent);
+	return false;
+}
+
 export async function onRequestPost(context) {
+	if (rateLimited(context.request)) {
+		return json({ ok: false, error: "Too many enquiries. Please call +91 9217762100 or try again later." }, 429);
+	}
 	const form = await context.request.formData();
 	if (text(form, "company_website")) {
 		return json({ ok: true });
+	}
+
+	const turnstileSecret = context.env.TURNSTILE_SECRET_KEY;
+	if (turnstileSecret) {
+		const token = text(form, "cf-turnstile-response");
+		const verify = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+			method: "POST",
+			headers: { "Content-Type": "application/x-www-form-urlencoded" },
+			body: new URLSearchParams({ secret: turnstileSecret, response: token }),
+		});
+		const result = await verify.json().catch(() => ({ success: false }));
+		if (!result.success) {
+			return json({ ok: false, error: "Please complete the spam check, or call +91 9217762100." }, 400);
+		}
 	}
 
 	const enquiry = {
@@ -118,7 +151,7 @@ export async function onRequestPost(context) {
 		emailNote = "Email delivery could not be reached.";
 	}
 
-	if (!stored && !emailed) {
+	if (!emailed) {
 		return json(
 			{
 				ok: false,

@@ -1,5 +1,6 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import { formatDisplayDate } from "../../lib/dates";
 
 const post = {
 	title: "Monopole Foundation for Transmission Lines in India: Types, Process and Contractor Checklist",
@@ -87,6 +88,8 @@ const faqSchema = {
 	description="Monopole foundation types, process, and a contractor checklist for transmission lines in India, from bored foundations to pile foundations."
 	image="/photos/owner3/monopole-anchor-bolt-cage-steel-casing.webp"
 	ogType="article"
+	modifiedTime="2026-12-31"
+	authorName="Akshay Panwar"
 	publishedTime={post.date}
 	breadcrumbs={[
 		{ name: "Home", href: "/" },
@@ -95,6 +98,7 @@ const faqSchema = {
 	]}
 	jsonLd={[structuredData, faqSchema]}
 	monopoleLinks
+	showBreadcrumbs={false}
 >
 	<main>
 		<section class="relative bg-black text-white py-20 overflow-hidden">
@@ -108,12 +112,10 @@ const faqSchema = {
 			<div class="absolute inset-0 bg-gradient-to-r from-ink via-ink/75 to-ink/45"></div>
 			<div class="container mx-auto px-4 relative z-10">
 				<nav class="mb-8" aria-label="Breadcrumb">
-					<ol class="flex items-center space-x-2 text-sm text-gray-300">
+					<ol class="flex flex-wrap items-center gap-x-2 text-sm text-gray-300 [&>li+li]:before:mr-2 [&>li+li]:before:text-gray-500 [&>li+li]:before:content-['/']">
 						<li><a href="/" class="hover:text-primary transition-colors">Home</a></li>
-						<li class="text-gray-500">/</li>
-						<li><a href="/blog/" class="hover:text-primary transition-colors">Blog</a></li>
-						<li class="text-gray-500">/</li>
-						<li><span class="text-white font-semibold">{post.title}</span></li>
+												<li><a href="/blog/" class="hover:text-primary transition-colors">Blog</a></li>
+												<li><span class="text-white font-semibold">{post.title}</span></li>
 					</ol>
 				</nav>
 				<div class="max-w-4xl mx-auto text-center">
@@ -125,11 +127,7 @@ const faqSchema = {
 						<span>{post.author}</span>
 						<time datetime={post.date}>
 							{
-								new Date(post.date).toLocaleDateString("en-US", {
-									year: "numeric",
-									month: "long",
-									day: "numeric",
-								})
+								formatDisplayDate(post.date)
 							}
 						</time>
 						<span>{post.readTime}</span>
@@ -293,7 +291,7 @@ const faqSchema = {
 					Send the location, drawings, and geotechnical report to the Ghaziabad office.
 				</p>
 				<div class="flex flex-col sm:flex-row gap-6 justify-center">
-					<a href="/contact/" class="px-10 py-5 bg-primary text-white font-bold hover:bg-white hover:text-black transition-all duration-300 uppercase tracking-wider">
+					<a href="/contact/#enquiry" class="px-10 py-5 bg-primary text-white font-bold hover:bg-white hover:text-black transition-all duration-300 uppercase tracking-wider">
 						Get a Quote
 					</a>
 					<a href="/services/monopole-foundation/" class="px-10 py-5 border-2 border-white text-white font-bold hover:bg-white hover:text-black transition-all duration-300 uppercase tracking-wider">
