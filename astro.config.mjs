@@ -2,13 +2,16 @@ import { defineConfig } from "astro/config";
 import tailwind from "@astrojs/tailwind";
 import sitemap from "@astrojs/sitemap";
 import { execFileSync } from "node:child_process";
+import { existsSync } from "node:fs";
 
 function sourceFile(pathname) {
 	const path = pathname.endsWith("/") || pathname === "" ? pathname || "/" : `${pathname}/`;
 	if (path === "/") return "src/pages/index.astro";
-	if (path === "/blog/") return "src/pages/blog/index.astro";
 	if (path.startsWith("/monopole-contractor/")) return "src/pages/monopole-contractor/[region].astro";
-	return `src/pages${path.replace(/\/$/, "")}.astro`;
+	const trimmed = path.replace(/\/$/, "");
+	const direct = `src/pages${trimmed}.astro`;
+	if (existsSync(direct)) return direct;
+	return `src/pages${trimmed}/index.astro`;
 }
 
 function lastmodFor(pathname) {

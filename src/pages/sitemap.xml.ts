@@ -1,14 +1,17 @@
 import type { APIRoute } from "astro";
 import { execFileSync } from "node:child_process";
+import { existsSync } from "node:fs";
 import { canonicalUrl, sitemapPaths } from "../lib/seo";
 
 export const prerender = true;
 
 function sourceFile(path: string): string {
 	if (path === "/") return "src/pages/index.astro";
-	if (path === "/blog/") return "src/pages/blog/index.astro";
 	if (path.startsWith("/monopole-contractor/")) return "src/pages/monopole-contractor/[region].astro";
-	return `src/pages${path.replace(/\/$/, "")}.astro`;
+	const trimmed = path.replace(/\/$/, "");
+	const direct = `src/pages${trimmed}.astro`;
+	if (existsSync(direct)) return direct;
+	return `src/pages${trimmed}/index.astro`;
 }
 
 function lastmodFor(path: string): string | null {
