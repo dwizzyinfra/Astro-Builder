@@ -1,0 +1,80 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PageHero from "../../components/modern/PageHero.astro";
+import CTA from "../../components/modern/CTA.astro";
+import ServiceFaq from "../../components/modern/ServiceFaq.astro";
+import ServiceContact from "../../components/modern/ServiceContact.astro";
+import { faqJsonLd, serviceJsonLd } from "../../lib/seo";
+
+const faqs = [
+	{
+		question: "Where has Dwizzy Infra used a steel caisson foundation?",
+		answer:
+			"The 66 kV PSPCL Ludhiana line was India’s first pilot using steel caisson technology driven with a vibro hammer. Dwizzy Infra’s role was the monopole foundation work, with a 2500 mm diameter, completed 11 Jun 2022.",
+	},
+	{
+		question: "Is a steel caisson the default monopole foundation?",
+		answer:
+			"No. A caisson is one method already used on the Ludhiana line. Whether a later project uses a caisson depends on that project’s drawing and ground.",
+	},
+	{
+		question: "What equipment is listed for caisson driving?",
+		answer:
+			"The site lists a vibro hammer and crane for steel liner, caisson, and sheet pile driving, and lists steel caisson foundations driven with a vibro hammer.",
+	},
+];
+
+const schema = serviceJsonLd({
+	name: "Steel caisson foundations",
+	description:
+		"Steel caisson monopole foundations driven with a vibro hammer, including the PSPCL Ludhiana 66 kV pilot.",
+	url: "/services/steel-caisson-foundations/",
+	serviceType: "Steel caisson foundation contractor",
+});
+---
+
+<Layout
+	title="Steel Caisson Foundations | Dwizzy Infra"
+	description="Steel caisson monopole foundations driven with a vibro hammer. PSPCL Ludhiana 66 kV pilot, 2500 mm diameter, monopole foundation role."
+	image="/photos/steel-caisson-monopole-foundation-pspcl-ludhiana.webp"
+	breadcrumbs={[
+		{ name: "Home", href: "/" },
+		{ name: "Services", href: "/services/" },
+		{ name: "Steel caisson foundations", href: "/services/steel-caisson-foundations/" },
+	]}
+	jsonLd={[schema, faqJsonLd(faqs)]}
+>
+	<main>
+		<PageHero
+			eyebrow="Power transmission"
+			title="Steel caisson foundations"
+			description="Steel caisson foundations driven with a vibro hammer, as recorded on the PSPCL Ludhiana 66 kV line."
+			image="/photos/steel-caisson-monopole-foundation-pspcl-ludhiana.webp"
+			imageAlt="Steel caisson monopole foundation being installed on the PSPCL Ludhiana project"
+			imageWidth={1022}
+			imageHeight={1280}
+		/>
+		<section class="bg-white py-16">
+			<div class="mx-auto max-w-3xl px-4 lg:px-6">
+				<h2 class="text-3xl font-semibold">Ludhiana steel caisson pilot</h2>
+				<p class="mt-5 leading-relaxed text-steel">
+					The 66 kV PSPCL Ludhiana line was India’s first pilot using steel caisson technology driven with a vibro hammer. Dwizzy Infra’s role was the monopole foundation work, with a 2500 mm diameter, for Bajaj Electricals Ltd, completed 11 Jun 2022. Bajaj Electricals’ appreciation letter records foundation, erection, and stringing at AP15/0, Jassian Village, in 8 hours 30 minutes.
+				</p>
+				<p class="mt-4 leading-relaxed text-steel">
+					A caisson is not the default for every monopole. Whether a later project uses a caisson depends on that project’s drawing and ground. The site lists a vibro hammer and crane for steel liner, caisson, and sheet pile driving.
+				</p>
+				<p class="mt-4 leading-relaxed text-steel">
+					Related pages: <a href="/projects/pspcl-ludhiana-66kv/" class="font-semibold text-primary hover:text-ink">PSPCL Ludhiana project</a>, <a href="/services/monopole-foundation/" class="font-semibold text-primary hover:text-ink">monopole foundation</a>, and <a href="/monopole-contractor/punjab/" class="font-semibold text-primary hover:text-ink">Punjab monopole work</a>.
+				</p>
+			</div>
+		</section>
+		<section class="bg-sand py-16">
+			<div class="mx-auto max-w-3xl px-4 lg:px-6">
+				<h2 class="mb-8 text-center text-3xl font-semibold">Frequently asked questions</h2>
+				<ServiceFaq faqs={faqs} idPrefix="caisson" />
+			</div>
+		</section>
+		<ServiceContact heading="Discuss a steel caisson foundation" />
+		<CTA />
+	</main>
+</Layout>
