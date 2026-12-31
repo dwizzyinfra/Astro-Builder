@@ -5,8 +5,8 @@ import PageHero from "../components/modern/PageHero.astro";
 const certificates = [
 	{ image: "/photos/certificates/iso-9001-2015.jpg", title: "ISO 9001:2015", description: "Quality Management System certificate issued by UKGC Assessment Pvt. Ltd. Certificate No. QMS25130945. Valid until 14/09/2028." },
 	{ image: "/photos/certificates/certificate-electrical-contractor-licence-delhi.jpg", title: "Electrical contractor licence", description: "Government of NCT of Delhi licence to Dwizzy Infra Private Limited, valid from 22/09/2025 to 21/09/2050." },
-	{ image: "/photos/certificates/bajaj-appreciation.jpg", title: "Bajaj Electricals appreciation", description: "Appreciation letter for the 66 kV PSPCL Ludhiana transmission line project." },
-	{ image: "/photos/certificates/certificate-bajel-220kv-torrent-surel-becharaji.jpg", title: "Bajel Projects — 220 kV Surel-Becharaji", description: "Work completion certificate dated 15 December 2024." },
+	{ image: "/photos/certificates/bajaj-appreciation.jpg", title: "Bajaj Electricals appreciation", description: "Appreciation letter for the 66 kV PSPCL Ludhiana transmission line project.", href: "/projects/pspcl-ludhiana-66kv/" },
+	{ image: "/photos/certificates/certificate-bajel-220kv-torrent-surel-becharaji.jpg", title: "Bajel Projects — 220 kV Surel-Becharaji", description: "Work completion certificate dated 15 December 2024.", href: "/projects/becharaji-220kv/" },
 	{ image: "/photos/certificates/certificate-bajel-132kv-gwalior.jpg", title: "Bajel Projects — 132 kV Gwalior", description: "Work completion certificate dated 05 December 2024." },
 	{ image: "/photos/certificates/certificate-bajel-220-66kv-gurugram.jpg", title: "Bajel Projects — 220/66 kV Gurugram", description: "Work completion certificate dated 6 December 2025." },
 	{ image: "/photos/certificates/certificate-bajel-pgcil-maharanibagh-narela.jpg", title: "Bajel Projects — PGCIL Maharanibagh-Narela", description: "Pile foundation certificate dated 18 December 2024." },
@@ -62,6 +62,7 @@ const certificates = [
 								<div class="p-5">
 									<h2 class="text-lg font-semibold">{cert.title}</h2>
 									<p class="mt-2 text-sm leading-relaxed text-steel">{cert.description}</p>
+									{cert.href && <a href={cert.href} class="mt-3 inline-flex text-sm font-semibold text-primary hover:text-ink">View the project</a>}
 								</div>
 							</article>
 						))
@@ -90,14 +91,17 @@ const certificates = [
 	const modal = document.getElementById("cert-modal");
 	const modalImage = document.getElementById("modal-image") as HTMLImageElement | null;
 	const closeModal = document.getElementById("close-modal");
+	let lastButton: HTMLElement | null = null;
 
-	function openModal(src: string, title: string) {
+	function openModal(src: string, title: string, opener?: HTMLElement) {
+		lastButton = opener || null;
 		if (!modal || !modalImage) return;
 		modalImage.src = src;
 		modalImage.alt = title;
 		modal.classList.remove("hidden");
 		modal.classList.add("flex");
 		document.body.style.overflow = "hidden";
+		closeModal?.focus();
 	}
 
 	function hideModal() {
@@ -106,13 +110,14 @@ const certificates = [
 		modal.classList.remove("flex");
 		document.body.style.overflow = "auto";
 		modalImage?.removeAttribute("src");
+		lastButton?.focus();
 	}
 
 	document.querySelectorAll(".view-cert").forEach((btn) => {
 		btn.addEventListener("click", () => {
 			const src = btn.getAttribute("data-cert-image");
 			const title = btn.getAttribute("data-cert-title") || "Certificate";
-			if (src) openModal(src, title);
+			if (src) openModal(src, title, btn as HTMLElement);
 		});
 	});
 

@@ -1,5 +1,6 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import { formatDisplayDate } from "../../lib/dates";
 
 // Blog post metadata
 const post = {
@@ -25,16 +26,15 @@ const post = {
 // Structured data for SEO
 const structuredData = {
     "@context": "https://schema.org",
-    "@type": "Article",
-    headline: "What is Pile Load Testing? Methods & Benefits for Infrastructure",
+    "@type": "BlogPosting",
+    headline: "{post.title}",
     description: post.description,
     image: "https://dwizzyinfra.com/photos/owner/pile-shaft-workers-hard-hats.webp",
     datePublished: post.date,
-    dateModified: "2026-12-31",
+    dateModified: post.date,
     author: {
-        "@type": "Person",
+        "@type": "Organization",
         name: post.author,
-        url: "https://dwizzyinfra.com/author/akshay-panwar/",
     },
     publisher: {
         "@type": "Organization",
@@ -56,6 +56,8 @@ const structuredData = {
     description="Static, dynamic, and integrity pile load testing methods used to check foundation capacity for towers, bridges, and civil works."
     image="/photos/owner/pile-shaft-workers-hard-hats.webp"
     ogType="article"
+	modifiedTime="2026-12-31"
+	authorName="Akshay Panwar"
     publishedTime={post.date}
     breadcrumbs={[
         { name: "Home", href: "/" },
@@ -63,6 +65,7 @@ const structuredData = {
         { name: post.title, href: `/blog/pile-load-testing-guide/` },
     ]}
 	monopoleLinks
+	showBreadcrumbs={false}
 >
     <!-- Structured Data for SEO -->
     <script
@@ -108,7 +111,7 @@ const structuredData = {
                             </a>
                             <meta itemprop="position" content="1" />
                         </li>
-                        <li class="text-gray-300">
+                        <li class="text-gray-500">
                             <svg
                                 class="w-4 h-4"
                                 fill="currentColor"
@@ -134,7 +137,7 @@ const structuredData = {
                             </a>
                             <meta itemprop="position" content="2" />
                         </li>
-                        <li class="text-gray-300">
+                        <li class="text-gray-500">
                             <svg
                                 class="w-4 h-4"
                                 fill="currentColor"
@@ -153,7 +156,7 @@ const structuredData = {
                         >
                             <span
                                 class="text-white font-semibold"
-                                itemprop="name">What is Pile Load Testing? Methods & Benefits for Infrastructure</span
+                                itemprop="name">{post.title}</span
                             >
                             <meta itemprop="position" content="3" />
                         </li>
@@ -188,7 +191,7 @@ const structuredData = {
                                     d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"
                                     clip-rule="evenodd"></path>
                             </svg>
-                            <a href="/author/akshay-panwar/" class="hover:text-primary">{post.author}</a>
+                            <span>{post.author}</span>
                         </div>
                         <div class="flex items-center gap-2">
                             <svg
@@ -203,14 +206,7 @@ const structuredData = {
                             </svg>
                             <time datetime={post.date}>
                                 {
-                                    new Date(post.date).toLocaleDateString(
-                                        "en-US",
-                                        {
-                                            year: "numeric",
-                                            month: "long",
-                                            day: "numeric",
-                                        },
-                                    )
+                                    formatDisplayDate(post.date)
                                 }
                             </time>
                         </div>
@@ -263,7 +259,7 @@ const structuredData = {
                         </p>
 
                         <p class="text-gray-700 leading-relaxed mb-6">
-                            For projects involving <a href="/services/monopole-contractor/" class="text-primary underline">power transmission line construction</a> or heavy bridge foundations, this test is non-negotiable. It validates design assumptions and ensures the foundation can withstand specified working loads without excessive settlement or structural failure.
+                            For projects involving <a href="/services/transmission-line/" class="text-primary underline">power transmission line construction</a> or heavy bridge foundations, this test is non-negotiable. It validates design assumptions and ensures the foundation can withstand specified working loads without excessive settlement or structural failure.
                         </p>
 
                         <!-- Key Types -->
@@ -341,14 +337,10 @@ const structuredData = {
                         </h2>
 
                         <ul class="list-disc pl-6 text-gray-700 leading-relaxed mb-8 space-y-2">
-                            <li><strong>IS 2911 (Part 4):2013</strong>, Design and construction of pile foundations — Code of practice, Part 4 load test on piles, listed by the Bureau of Indian Standards.</li>
                             <li><strong>ASTM D1143</strong> for static axial compressive load tests.</li>
                             <li><strong>ASTM D4945</strong> for high-strain dynamic testing.</li>
                             <li><strong>ISO 22477-10</strong> for rapid load testing applications.</li>
                         </ul>
-                        <p class="text-gray-700 leading-relaxed mb-6">
-                            The published scope of IS 2911 (Part 4):2013 covers load tests on the pile types in the IS 2911 series. That scope states that high-strain dynamic testing is outside this part. A dynamic test, where the specification asks for one, should be named separately from the static load test. The project specification decides which test is required.
-                        </p>
 
                         <!-- FAQs Section -->
                         <h2 class="text-3xl font-bold text-black mt-16 mb-8">
@@ -431,7 +423,7 @@ const structuredData = {
                                 LinkedIn
                             </a>
                             <a
-                                href={`https://twitter.com/intent/tweet?url=https://dwizzyinfra.com/blog/pile-load-testing-guide/&text=${encodeURIComponent("What is Pile Load Testing? Methods & Benefits for Infrastructure")}`}
+                                href={`https://twitter.com/intent/tweet?url=https://dwizzyinfra.com/blog/pile-load-testing-guide/&text=${encodeURIComponent("{post.title}")}`}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 class="px-6 py-3 bg-black text-white font-semibold hover:bg-primary transition-colors duration-300"
@@ -492,7 +484,7 @@ const structuredData = {
 
                 <div class="flex flex-col sm:flex-row gap-6 justify-center">
                     <a
-                        href="/contact/"
+                        href="/contact/#enquiry"
                         class="px-10 py-5 bg-primary text-white font-bold rounded-none hover:bg-white hover:text-black transition-all duration-300 uppercase tracking-wider shadow-lg hover:shadow-primary/50 transform hover:-translate-y-1"
                     >
                         Get a Quote

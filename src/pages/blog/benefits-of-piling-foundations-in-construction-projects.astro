@@ -1,5 +1,6 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import { formatDisplayDate } from "../../lib/dates";
 
 // Blog post metadata
 const post = {
@@ -23,16 +24,15 @@ const post = {
 // Structured data for SEO
 const structuredData = {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "BlogPosting",
     headline: post.title,
     description: post.description,
     image: "https://dwizzyinfra.com/photos/owner/well-foundation-workers-overhead.webp",
     datePublished: post.date,
-    dateModified: "2026-12-31",
+    dateModified: post.date,
     author: {
-        "@type": "Person",
+        "@type": "Organization",
         name: post.author,
-        url: "https://dwizzyinfra.com/author/akshay-panwar/",
     },
     publisher: {
         "@type": "Organization",
@@ -50,10 +50,12 @@ const structuredData = {
 ---
 
 <Layout
-    title="Pile Foundation Benefits in Construction"
+    title="Pile Foundation Benefits | Dwizzy Infra"
     description="Learn how pile foundations transfer load on weak soils, including durability, lateral resistance, and difficult ground profiles."
     image="/photos/owner/well-foundation-workers-overhead.webp"
     ogType="article"
+	modifiedTime="2026-12-31"
+	authorName="Akshay Panwar"
     publishedTime={post.date}
     breadcrumbs={[
         { name: "Home", href: "/" },
@@ -61,6 +63,7 @@ const structuredData = {
         { name: post.title, href: `/blog/benefits-of-piling-foundations-in-construction-projects/` },
     ]}
 	monopoleLinks
+	showBreadcrumbs={false}
 >
     <!-- Structured Data for SEO -->
     <script
@@ -106,7 +109,7 @@ const structuredData = {
                             </a>
                             <meta itemprop="position" content="1" />
                         </li>
-                        <li class="text-gray-300">
+                        <li class="text-gray-500">
                             <svg
                                 class="w-4 h-4"
                                 fill="currentColor"
@@ -132,7 +135,7 @@ const structuredData = {
                             </a>
                             <meta itemprop="position" content="2" />
                         </li>
-                        <li class="text-gray-300">
+                        <li class="text-gray-500">
                             <svg
                                 class="w-4 h-4"
                                 fill="currentColor"
@@ -186,7 +189,7 @@ const structuredData = {
                                     d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"
                                     clip-rule="evenodd"></path>
                             </svg>
-                            <a href="/author/akshay-panwar/" class="hover:text-primary">{post.author}</a>
+                            <span>{post.author}</span>
                         </div>
                         <div class="flex items-center gap-2">
                             <svg
@@ -201,14 +204,7 @@ const structuredData = {
                             </svg>
                             <time datetime={post.date}>
                                 {
-                                    new Date(post.date).toLocaleDateString(
-                                        "en-US",
-                                        {
-                                            year: "numeric",
-                                            month: "long",
-                                            day: "numeric",
-                                        },
-                                    )
+                                    formatDisplayDate(post.date)
                                 }
                             </time>
                         </div>
@@ -289,7 +285,7 @@ const structuredData = {
                             Large-diameter bored piles or steel H-piles can carry axial loads of several hundred tonnes per pile. Shallow foundations simply cannot match this capacity.
                         </p>
                         <p class="text-gray-700 leading-relaxed mb-6">
-                            Infrastructure like <a href="/services/monopole-contractor/" class="text-primary underline">power transmission</a> towers, highway bridges, and large-span industrial sheds demands foundations that handle both vertical loads and lateral forces from wind and seismic activity. Piling systems are engineered to meet these combined demands reliably.
+                            Infrastructure like <a href="/services/transmission-line/" class="text-primary underline">power transmission</a> towers, highway bridges, and large-span industrial sheds demands foundations that handle both vertical loads and lateral forces from wind and seismic activity. Piling systems are engineered to meet these combined demands reliably.
                         </p>
 
                         <h3 class="text-2xl font-bold text-black mt-8 mb-4">
@@ -345,7 +341,7 @@ const structuredData = {
                             <li><strong>Under-reamed piles</strong>, enlarged base piles suited to expansive soils common in many Indian regions.</li>
                         </ul>
                         <p class="text-gray-700 leading-relaxed mb-6">
-                            Each type suits different soil profiles, load requirements, and site constraints. The selection is always based on geotechnical investigation and structural design, not general preference. For bored cast-in-situ concrete piles, the Bureau of Indian Standards lists IS 2911 (Part 1/Sec 2):2010. Load tests on piles are covered by IS 2911 (Part 4):2013. The project specification still decides the method and the test.
+                            Each type suits different soil profiles, load requirements, and site constraints. The selection is always based on geotechnical investigation and structural design, not general preference.
                         </p>
 
                         <!-- FAQs Section -->
@@ -477,7 +473,7 @@ const structuredData = {
 
                 <div class="flex flex-col sm:flex-row gap-6 justify-center">
                     <a
-                        href="/contact/"
+                        href="/contact/#enquiry"
                         class="px-10 py-5 bg-primary text-white font-bold rounded-none hover:bg-white hover:text-black transition-all duration-300 uppercase tracking-wider shadow-lg hover:shadow-primary/50 transform hover:-translate-y-1"
                     >
                         Get a Quote

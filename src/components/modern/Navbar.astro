@@ -30,6 +30,10 @@ const serviceGroups = [
 			{ href: "/services/pile-foundation/#ground-improvement", label: "Ground improvement" },
 			{ href: "/services/pile-foundation/#special-cages", label: "Special cages" },
 			{ href: "/services/dmc-piling/", label: "DMC piling" },
+			{ href: "/services/liner-driving/", label: "Liner driving" },
+			{ href: "/services/sheet-piling/", label: "Sheet piling" },
+			{ href: "/services/rock-anchoring/", label: "Rock anchoring" },
+			{ href: "/services/steel-caisson-foundations/", label: "Steel caisson foundations" },
 		],
 	},
 ];
@@ -148,7 +152,7 @@ const servicesActive = currentPathname === "/services/" || currentPathname.start
 		</ul>
 
 		<a
-			href="/contact/"
+			href="/contact/#enquiry"
 			class="hidden bg-primary px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white hover:bg-ink lg:inline-flex"
 		>
 			Get a quote
@@ -245,6 +249,31 @@ const servicesActive = currentPathname === "/services/" || currentPathname.start
 	}
 
 	mobileMenuBtn?.addEventListener("click", () => setMenu(true));
-	closeMenuBtn?.addEventListener("click", () => setMenu(false));
+	closeMenuBtn?.addEventListener("click", () => {
+		setMenu(false);
+		mobileMenuBtn?.focus();
+	});
 	mobileLinks.forEach((link) => link.addEventListener("click", () => setMenu(false)));
+	document.addEventListener("keydown", (event) => {
+		if (event.key === "Escape" && mobileMenu && !mobileMenu.classList.contains("hidden")) {
+			setMenu(false);
+			mobileMenuBtn?.focus();
+		}
+	});
 </script>
+
+<noscript>
+	<nav class="border-b border-black/10 bg-white px-4 py-3 text-sm lg:hidden" aria-label="Menu">
+		<a href="/" class="mr-3">Home</a>
+		<a href="/about/" class="mr-3">About</a>
+		<a href="/services/" class="mr-3">Services</a>
+		<a href="/projects/" class="mr-3">Projects</a>
+		<a href="/certifications/" class="mr-3">Certifications</a>
+		<a href="/blog/" class="mr-3">Blog</a>
+		<a href="/contact/" class="mr-3">Contact</a>
+		<a href="/services/liner-driving/" class="mr-3">Liner driving</a>
+		<a href="/services/sheet-piling/" class="mr-3">Sheet piling</a>
+		<a href="/services/rock-anchoring/" class="mr-3">Rock anchoring</a>
+		<a href="/services/steel-caisson-foundations/">Steel caisson foundations</a>
+	</nav>
+</noscript>

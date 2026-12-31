@@ -1,5 +1,6 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import { formatDisplayDate } from "../../lib/dates";
 
 const post = {
 	title: "Monopole Foundation for Transmission Lines in India: Types, Process and Contractor Checklist",
@@ -32,7 +33,7 @@ const faqs = [
 	{
 		question: "Which monopole foundation diameters has Dwizzy Infra used?",
 		answer:
-			"For 132 kV, 220 kV, and 400 kV work, monopole foundation boring diameters include 2200 mm, 2500 mm, 3000 mm, 3200 mm, 3500 mm, and 4500 mm. Other projects include smaller diameters for lower-voltage lines and substations.",
+			"For 132 kV, 220 kV, and 400 kV work, listed monopole foundation boring diameters include 2200 mm, 2500 mm, 3000 mm, 3200 mm, 3500 mm, and 4500 mm. Other listed projects include smaller diameters for lower-voltage lines and substations.",
 	},
 	{
 		question: "Can the same contractor do the foundation and the erection?",
@@ -43,16 +44,15 @@ const faqs = [
 
 const structuredData = {
 	"@context": "https://schema.org",
-	"@type": "Article",
+	"@type": "BlogPosting",
 	headline: post.title,
 	description: post.description,
 	image: "https://dwizzyinfra.com/photos/owner3/monopole-anchor-bolt-cage-steel-casing.webp",
 	datePublished: post.date,
-	dateModified: "2026-12-31",
+	dateModified: post.date,
 	author: {
-		"@type": "Person",
+		"@type": "Organization",
 		name: post.author,
-		url: "https://dwizzyinfra.com/author/akshay-panwar/",
 	},
 	publisher: {
 		"@type": "Organization",
@@ -88,6 +88,8 @@ const faqSchema = {
 	description="Monopole foundation types, process, and a contractor checklist for transmission lines in India, from bored foundations to pile foundations."
 	image="/photos/owner3/monopole-anchor-bolt-cage-steel-casing.webp"
 	ogType="article"
+	modifiedTime="2026-12-31"
+	authorName="Akshay Panwar"
 	publishedTime={post.date}
 	breadcrumbs={[
 		{ name: "Home", href: "/" },
@@ -96,6 +98,7 @@ const faqSchema = {
 	]}
 	jsonLd={[structuredData, faqSchema]}
 	monopoleLinks
+	showBreadcrumbs={false}
 >
 	<main>
 		<section class="relative bg-black text-white py-20 overflow-hidden">
@@ -109,12 +112,10 @@ const faqSchema = {
 			<div class="absolute inset-0 bg-gradient-to-r from-ink via-ink/75 to-ink/45"></div>
 			<div class="container mx-auto px-4 relative z-10">
 				<nav class="mb-8" aria-label="Breadcrumb">
-					<ol class="flex items-center space-x-2 text-sm text-gray-300">
+					<ol class="flex flex-wrap items-center gap-x-2 text-sm text-gray-300 [&>li+li]:before:mr-2 [&>li+li]:before:text-gray-500 [&>li+li]:before:content-['/']">
 						<li><a href="/" class="hover:text-primary transition-colors">Home</a></li>
-						<li class="text-gray-300">/</li>
-						<li><a href="/blog/" class="hover:text-primary transition-colors">Blog</a></li>
-						<li class="text-gray-300">/</li>
-						<li><span class="text-white font-semibold">{post.title}</span></li>
+												<li><a href="/blog/" class="hover:text-primary transition-colors">Blog</a></li>
+												<li><span class="text-white font-semibold">{post.title}</span></li>
 					</ol>
 				</nav>
 				<div class="max-w-4xl mx-auto text-center">
@@ -123,14 +124,10 @@ const faqSchema = {
 					</span>
 					<h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">{post.title}</h1>
 					<div class="flex items-center justify-center gap-6 text-gray-300 text-sm">
-						<a href="/author/akshay-panwar/" class="hover:text-primary">{post.author}</a>
+						<span>{post.author}</span>
 						<time datetime={post.date}>
 							{
-								new Date(post.date).toLocaleDateString("en-US", {
-									year: "numeric",
-									month: "long",
-									day: "numeric",
-								})
+								formatDisplayDate(post.date)
 							}
 						</time>
 						<span>{post.readTime}</span>
@@ -158,7 +155,7 @@ const faqSchema = {
 							A transmission line monopole is only as reliable as the foundation under it. For utilities, EPC contractors, and project managers in India, the monopole foundation decides whether the structure can be erected safely and stay aligned in service. This guide explains the main foundation types, the site process, and a practical checklist for choosing a monopole foundation contractor India teams can review before work starts.
 						</p>
 						<p class="text-gray-700 leading-relaxed mb-6">
-							Dwizzy Infra Private Limited constructs monopole foundations for transmission lines and works Pan India from its registered office in Ghaziabad. The company is ISO 9001:2015 certified and has completed 60+ projects. Transmission line work covers 33–765 kV. For the service scope, see <a href="/services/monopole-foundation/" class="text-primary underline">monopole foundation</a>, <a href="/services/monopole-erection/" class="text-primary underline">monopole erection</a>, and <a href="/services/transmission-line/" class="text-primary underline">power transmission line</a> pages, or <a href="/contact/" class="text-primary underline">contact Dwizzy Infra</a>.
+							Dwizzy Infra Private Limited constructs monopole foundations for transmission lines and works Pan India from its registered office in Ghaziabad. The company is ISO 9001:2015 certified and has completed 60+ projects. Transmission line work on the site covers 33–765 kV. For the service scope, see <a href="/services/monopole-foundation/" class="text-primary underline">monopole foundation</a>, <a href="/services/monopole-erection/" class="text-primary underline">monopole erection</a>, and <a href="/services/transmission-line/" class="text-primary underline">power transmission line</a> pages, or <a href="/contact/" class="text-primary underline">contact Dwizzy Infra</a>.
 						</p>
 
 						<h2 class="text-3xl font-bold text-black mt-12 mb-6">What a monopole foundation has to do</h2>
@@ -176,17 +173,17 @@ const faqSchema = {
 
 						<h3 class="text-2xl font-bold text-black mt-8 mb-4">Bored monopole foundations</h3>
 						<p class="text-gray-700 leading-relaxed mb-6">
-							Most monopole foundations on the company’s transmission work are bored. The crew bores the shaft to the specified diameter, places the reinforcement cage, sets the anchor bolts, and concretes the foundation. For 132 kV, 220 kV, and 400 kV projects, boring diameters include 2200 mm, 2500 mm, 3000 mm, 3200 mm, 3500 mm, and 4500 mm. Other projects include smaller diameters for lower-voltage lines and substations. The diameter on site must match the drawing for that location, not a typical size from another line.
+							Most monopole foundations on the company’s listed transmission work are bored. The crew bores the shaft to the specified diameter, places the reinforcement cage, sets the anchor bolts, and concretes the foundation. For 132 kV, 220 kV, and 400 kV projects, listed boring diameters include 2200 mm, 2500 mm, 3000 mm, 3200 mm, 3500 mm, and 4500 mm. Other listed projects include smaller diameters for lower-voltage lines and substations. The diameter on site must match the drawing for that location, not a typical size from another line.
 						</p>
 
 						<h3 class="text-2xl font-bold text-black mt-8 mb-4">Monopole pile foundations</h3>
 						<p class="text-gray-700 leading-relaxed mb-6">
-							A monopole pile foundation is a bored pile designed to support the monopole. It uses the same discipline as other pile work: bore to the specified diameter and depth, place the cage, and concrete. Dwizzy Infra installs bored cast-in-situ pile foundations and carries out DMC and conventional piling with its own 7.5 ton tripod rig. Pile work also includes rock pile work, liner driving with a vibro hammer, pile chipping, and cage fabrication. Pile diameters used on completed work include 600 mm, 800 mm, 1200 mm, 2000 mm, and 2500 mm, depending on the structure and the drawing. A monopole pile foundation should be read from that project’s drawing, not assumed from a pile size used on a viaduct or a substation.
+							A monopole pile foundation is a bored pile designed to support the monopole. It uses the same discipline as other pile work: bore to the specified diameter and depth, place the cage, and concrete. Dwizzy Infra installs bored cast-in-situ pile foundations and carries out DMC and conventional piling with its own 7.5 ton tripod rig. Pile work on the site also includes rock pile work, liner driving with a vibro hammer, pile chipping, and cage fabrication. Listed pile diameters on the project record include 600 mm, 800 mm, 1200 mm, 2000 mm, and 2500 mm, depending on the structure and the drawing. A monopole pile foundation should be read from that project’s drawing, not assumed from a pile size used on a viaduct or a substation.
 						</p>
 
 						<h3 class="text-2xl font-bold text-black mt-8 mb-4">Rock and hard-strata foundations</h3>
 						<p class="text-gray-700 leading-relaxed mb-6">
-							Completed monopole projects include both normal soil and hard rock strata. Rock changes the boring method and the time needed to reach the specified depth. The geotechnical report should say where rock is expected, and the contractor should confirm the equipment can reach that depth before the programme is fixed. Ongoing work includes <a href="/projects/jaisalmer-33kv/" class="text-primary underline">Jaisalmer 33 kV rock pile foundations</a> of 2000 mm and 2500 mm in hard rock. See also the <a href="/services/monopole-contractor/" class="text-primary underline">monopole contractor</a> page.
+							Listed monopole projects include both normal soil and hard rock strata. Rock changes the boring method and the time needed to reach the specified depth. The geotechnical report should say where rock is expected, and the contractor should confirm the equipment can reach that depth before the programme is fixed. Ongoing listed work includes 2000 mm and 2500 mm rock pile foundations for 33 kV monopole lines in hard rock.
 						</p>
 
 						<h2 class="text-3xl font-bold text-black mt-12 mb-6">The monopole foundation process on site</h2>
@@ -216,7 +213,7 @@ const faqSchema = {
 
 						<h2 class="text-3xl font-bold text-black mt-12 mb-6">Contractor checklist for a monopole foundation</h2>
 						<p class="text-gray-700 leading-relaxed mb-6">
-							Use this checklist when comparing a monopole foundation contractor, or when preparing an enquiry.
+							Use this checklist when comparing a monopole foundation contractor India project team, or when preparing an enquiry. It stays within facts already published on this site.
 						</p>
 						<ul class="list-disc pl-6 text-gray-700 leading-relaxed mb-6 space-y-2">
 							<li>Ask for the foundation drawing, geotechnical report, and technical specification for each location.</li>
@@ -234,10 +231,7 @@ const faqSchema = {
 							A useful enquiry includes the site location, the number of foundations, the foundation drawings, the geotechnical report, and the expected schedule. Mention any restriction on bringing drilling equipment to the site. If erection or stringing is also required, say so, because those scopes are separate unless the contract includes them. The wider transmission scope is described on the <a href="/services/transmission-line/" class="text-primary underline">power transmission line</a> page.
 						</p>
 						<p class="text-gray-700 leading-relaxed mb-6">
-							Dwizzy Infra’s registered office is C2-36, UG Floor, KA-323, Sector-12, Pratap Vihar, Ghaziabad, Uttar Pradesh 201009. Call +91 9217762100 or use the <a href="/contact/" class="text-primary underline">contact</a> form. The foundation service itself is set out on the <a href="/services/monopole-foundation/" class="text-primary underline">monopole foundation contractor India</a> page. A clear enquiry lets the team check diameter, depth, access, and whether erection is included before the foundation programme is agreed.
-						</p>
-						<p class="text-gray-700 leading-relaxed mb-6">
-							For bored cast-in-situ concrete piles, the Bureau of Indian Standards lists IS 2911 (Part 1/Sec 2):2010. For bored piles founded on rock, IS 14593:1998 is the published guideline, and its scope covers diameters up to 1500 mm. The monopole foundation drawing still governs the diameter, depth, cage, and anchor bolts.
+							Dwizzy Infra’s registered office is C2-36, KA-323, Sector-12, Pratap Vihar, Ghaziabad, Uttar Pradesh 201009. Call +91 9217762100 or use the <a href="/contact/" class="text-primary underline">contact</a> form. The foundation service itself is set out on the <a href="/services/monopole-foundation/" class="text-primary underline">monopole foundation contractor India</a> page. A clear enquiry lets the team check diameter, depth, access, and whether erection is included before the foundation programme is agreed.
 						</p>
 
 						<h2 class="text-3xl font-bold text-black mt-12 mb-6">Frequently asked questions</h2>
@@ -297,7 +291,7 @@ const faqSchema = {
 					Send the location, drawings, and geotechnical report to the Ghaziabad office.
 				</p>
 				<div class="flex flex-col sm:flex-row gap-6 justify-center">
-					<a href="/contact/" class="px-10 py-5 bg-primary text-white font-bold hover:bg-white hover:text-black transition-all duration-300 uppercase tracking-wider">
+					<a href="/contact/#enquiry" class="px-10 py-5 bg-primary text-white font-bold hover:bg-white hover:text-black transition-all duration-300 uppercase tracking-wider">
 						Get a Quote
 					</a>
 					<a href="/services/monopole-foundation/" class="px-10 py-5 border-2 border-white text-white font-bold hover:bg-white hover:text-black transition-all duration-300 uppercase tracking-wider">

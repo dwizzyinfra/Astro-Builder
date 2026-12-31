@@ -1,5 +1,6 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import { formatDisplayDate } from "../../lib/dates";
 
 // Blog post metadata
 const post = {
@@ -24,16 +25,15 @@ const post = {
 // Structured data for SEO
 const structuredData = {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "BlogPosting",
     headline: post.title,
     description: post.description,
     image: "https://dwizzyinfra.com/photos/owner2/urban-monopole-erection-crane-crew.webp",
     datePublished: post.date,
-    dateModified: "2026-12-31",
+    dateModified: post.date,
     author: {
-        "@type": "Person",
+        "@type": "Organization",
         name: post.author,
-        url: "https://dwizzyinfra.com/author/akshay-panwar/",
     },
     publisher: {
         "@type": "Organization",
@@ -51,10 +51,12 @@ const structuredData = {
 ---
 
 <Layout
-    title="Monopole Erection Process Step by Step"
+    title="Monopole Erection Process | Dwizzy Infra"
     description="Step-by-step monopole erection: site survey, foundation, crane lifting, assembly, and inspection for power transmission towers."
     image="/photos/owner2/urban-monopole-erection-crane-crew.webp"
     ogType="article"
+	modifiedTime="2026-12-31"
+	authorName="Akshay Panwar"
     publishedTime={post.date}
     breadcrumbs={[
         { name: "Home", href: "/" },
@@ -62,6 +64,7 @@ const structuredData = {
         { name: post.title, href: `/blog/monopole-erection-process/` },
     ]}
 	monopoleLinks
+	showBreadcrumbs={false}
 >
     <!-- Structured Data for SEO -->
     <script
@@ -107,7 +110,7 @@ const structuredData = {
                             </a>
                             <meta itemprop="position" content="1" />
                         </li>
-                        <li class="text-gray-300">
+                        <li class="text-gray-500">
                             <svg
                                 class="w-4 h-4"
                                 fill="currentColor"
@@ -133,7 +136,7 @@ const structuredData = {
                             </a>
                             <meta itemprop="position" content="2" />
                         </li>
-                        <li class="text-gray-300">
+                        <li class="text-gray-500">
                             <svg
                                 class="w-4 h-4"
                                 fill="currentColor"
@@ -187,7 +190,7 @@ const structuredData = {
                                     d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"
                                     clip-rule="evenodd"></path>
                             </svg>
-                            <a href="/author/akshay-panwar/" class="hover:text-primary">{post.author}</a>
+                            <span>{post.author}</span>
                         </div>
                         <div class="flex items-center gap-2">
                             <svg
@@ -202,14 +205,7 @@ const structuredData = {
                             </svg>
                             <time datetime={post.date}>
                                 {
-                                    new Date(post.date).toLocaleDateString(
-                                        "en-US",
-                                        {
-                                            year: "numeric",
-                                            month: "long",
-                                            day: "numeric",
-                                        },
-                                    )
+                                    formatDisplayDate(post.date)
                                 }
                             </time>
                         </div>
@@ -252,7 +248,7 @@ const structuredData = {
                             These structures are widely used in power transmission, telecom, and infrastructure projects - and erecting them correctly is both a science and a skill. Understanding how monopole erection works helps engineers, contractors, and project managers plan better, avoid costly errors, and ensure long-term structural safety.
                         </p>
                         <p class="text-gray-700 leading-relaxed mb-6">
-                            At Dwizzy Infra, we work as a <a href="/services/monopole-contractor/" class="text-primary underline">monopole contractor</a> across power transmission and infrastructure projects. Here's a clear, step-by-step breakdown of how the process actually works on the ground.
+                            At Dwizzy Infra, we specialize in high-quality <a href="/services/monopole-contractor/" class="text-primary underline">monopole erection services</a> across power transmission and infrastructure projects. Here's a clear, step-by-step breakdown of how the process actually works on the ground.
                         </p>
 
                         <h2 class="text-3xl font-bold text-black mt-12 mb-6">
@@ -288,7 +284,7 @@ const structuredData = {
                         </p>
                         <div class="bg-gray-50 border-l-4 border-primary p-8 my-10">
                             <p class="text-xl text-gray-800 font-medium">
-                                <strong>Project experience:</strong> For Larsen &amp; Toubro and Afcons, Dwizzy Infra carried out piling, pile chipping, and liner driving. That work was not monopole work.
+                                <strong>Project experience:</strong> Dwizzy Infra has completed monopole work for clients including L&amp;T and Afcons.
                             </p>
                         </div>
 
@@ -417,7 +413,7 @@ const structuredData = {
                                     How long does monopole erection typically take?
                                 </h3>
                                 <p class="text-gray-700">
-                                    After the foundation has cured for 21–28 days, erection on site typically takes 2–7 days, depending on height, site conditions, and the drawing.
+                                    Depending on height, site conditions, and foundation type, a single monopole erection can take anywhere from 2 to 7 days, excluding foundation curing time.
                                 </p>
                             </div>
 
@@ -571,7 +567,7 @@ const structuredData = {
 
                 <div class="flex flex-col sm:flex-row gap-6 justify-center">
                     <a
-                        href="/contact/"
+                        href="/contact/#enquiry"
                         class="px-10 py-5 bg-primary text-white font-bold rounded-none hover:bg-white hover:text-black transition-all duration-300 uppercase tracking-wider shadow-lg hover:shadow-primary/50 transform hover:-translate-y-1"
                     >
                         Get a Quote

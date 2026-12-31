@@ -1,5 +1,6 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import { formatDisplayDate } from "../../lib/dates";
 
 // Blog post metadata
 const post = {
@@ -24,16 +25,15 @@ const post = {
 // Structured data for SEO
 const structuredData = {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "BlogPosting",
     headline: post.title,
     description: post.description,
     image: "https://dwizzyinfra.com/photos/lattice-transmission-tower-blue-sky.webp",
     datePublished: post.date,
-    dateModified: "2026-12-31",
+    dateModified: post.date,
     author: {
-        "@type": "Person",
+        "@type": "Organization",
         name: post.author,
-        url: "https://dwizzyinfra.com/author/akshay-panwar/",
     },
     publisher: {
         "@type": "Organization",
@@ -55,6 +55,8 @@ const structuredData = {
     description="Compare monopole and lattice towers on structure, installation, and use for power transmission projects in India."
     image="/photos/lattice-transmission-tower-blue-sky.webp"
     ogType="article"
+	modifiedTime="2026-12-31"
+	authorName="Akshay Panwar"
     publishedTime={post.date}
     breadcrumbs={[
         { name: "Home", href: "/" },
@@ -62,6 +64,7 @@ const structuredData = {
         { name: post.title, href: `/blog/monopole-vs-lattice-tower/` },
     ]}
 	monopoleLinks
+	showBreadcrumbs={false}
 >
     <!-- Structured Data for SEO -->
     <script
@@ -107,7 +110,7 @@ const structuredData = {
                             </a>
                             <meta itemprop="position" content="1" />
                         </li>
-                        <li class="text-gray-300">
+                        <li class="text-gray-500">
                             <svg
                                 class="w-4 h-4"
                                 fill="currentColor"
@@ -133,7 +136,7 @@ const structuredData = {
                             </a>
                             <meta itemprop="position" content="2" />
                         </li>
-                        <li class="text-gray-300">
+                        <li class="text-gray-500">
                             <svg
                                 class="w-4 h-4"
                                 fill="currentColor"
@@ -187,7 +190,7 @@ const structuredData = {
                                     d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"
                                     clip-rule="evenodd"></path>
                             </svg>
-                            <a href="/author/akshay-panwar/" class="hover:text-primary">{post.author}</a>
+                            <span>{post.author}</span>
                         </div>
                         <div class="flex items-center gap-2">
                             <svg
@@ -202,14 +205,7 @@ const structuredData = {
                             </svg>
                             <time datetime={post.date}>
                                 {
-                                    new Date(post.date).toLocaleDateString(
-                                        "en-US",
-                                        {
-                                            year: "numeric",
-                                            month: "long",
-                                            day: "numeric",
-                                        },
-                                    )
+                                    formatDisplayDate(post.date)
                                 }
                             </time>
                         </div>
@@ -262,7 +258,7 @@ const structuredData = {
                             Monopoles are widely used in power transmission lines, 5G telecom installations, and smart grid infrastructure across India and globally.
                         </p>
                         <p class="text-gray-700 leading-relaxed mb-6">
-                            Key advantages include minimal land footprint, faster erection time, aesthetic appeal in urban settings, and lower long-term maintenance costs. At Dwizzy Infra, our team specializes in <a href="/services/monopole-contractor/" class="text-primary underline">monopole erection</a> for power transmission projects across India, delivering precision and speed at every stage.
+                            Key advantages include minimal land footprint, faster erection time, aesthetic appeal in urban settings, and lower long-term maintenance costs. At Dwizzy Infra, our team specializes in <a href="/services/monopole-erection/" class="text-primary underline">monopole erection</a> for power transmission projects across India, delivering precision and speed at every stage.
                         </p>
 
                         <h2 class="text-3xl font-bold text-black mt-12 mb-6">
@@ -308,13 +304,13 @@ const structuredData = {
                                     </tr>
                                     <tr class="border-b border-gray-300">
                                         <td class="px-6 py-4 font-semibold">Installation Time</td>
-                                        <td class="px-6 py-4">Erection 2–7 days after the foundation has cured 21–28 days</td>
-                                        <td class="px-6 py-4">Longer on-site assembly</td>
+                                        <td class="px-6 py-4">Fast (1-2 days)</td>
+                                        <td class="px-6 py-4">Longer (3-7 days)</td>
                                     </tr>
                                     <tr class="bg-gray-50 border-b border-gray-300">
                                         <td class="px-6 py-4 font-semibold">Voltage Suitability</td>
-                                        <td class="px-6 py-4">Used up to 400 kV and beyond; Dwizzy Infra capability is 33–765 kV</td>
-                                        <td class="px-6 py-4">Also used on high-voltage lines</td>
+                                        <td class="px-6 py-4">Up to 220kV typically</td>
+                                        <td class="px-6 py-4">220kV to 800kV and beyond</td>
                                     </tr>
                                     <tr class="border-b border-gray-300">
                                         <td class="px-6 py-4 font-semibold">Maintenance Cost</td>
@@ -345,7 +341,7 @@ const structuredData = {
                         </h2>
 
                         <p class="text-gray-700 leading-relaxed mb-6">
-                            Installing a monopole tower involves site preparation, foundation construction, and crane-assisted erection of the pole sections. After the foundation has cured for 21–28 days, erection on site typically takes 2–7 days, depending on height, access, and the drawing.
+                            Installing a monopole tower involves site preparation, foundation construction (often a deep bored pile or raft foundation), and crane-assisted erection of the pole sections. The entire process can be completed in one to two days per structure, which dramatically reduces project timelines.
                         </p>
                         <p class="text-gray-700 leading-relaxed mb-6">
                             This speed is especially valuable in urban transmission projects where road and utility access is restricted.
@@ -365,7 +361,7 @@ const structuredData = {
                             The faster installation translates directly into reduced construction costs and less disruption to local communities.
                         </p>
                         <p class="text-gray-700 leading-relaxed mb-6">
-                            Lattice towers remain common on long rural corridors and where the approved design specifies a lattice structure. Monopoles are used on urban and constrained routes and on high-voltage lines, including 400 kV work. Dwizzy Infra has completed 400 kV monopole foundation work from Gaur City, Noida to Pratap Vihar, Ghaziabad, and on the <a href="/projects/jalpura-khurja-400kv/" class="text-primary underline">Jalpura–Khurja 400 kV monopole foundations</a>.
+                            Choose a lattice tower for long-distance, high-voltage transmission lines (220kV and above), rural corridors, and projects where lowest material cost at scale matters most. Their modular design also makes long-term maintenance and component replacement more economical over a project lifespan of 30-50 years.
                         </p>
                         <p class="text-gray-700 leading-relaxed mb-6">
                             Still unsure? The expert team at Dwizzy Infra can assess your site conditions, load requirements, and project specifications to recommend the most cost-effective and technically sound solution. Explore our <a href="/services/monopole-contractor/" class="text-primary font-semibold hover:text-black transition-colors">monopole contractor</a> page, <a href="/services/monopole-erection/" class="text-primary font-semibold hover:text-black transition-colors">monopole erection</a>, <a href="/services/monopole-foundation/" class="text-primary font-semibold hover:text-black transition-colors">monopole foundations</a>, <a href="/services/stringing/" class="text-primary font-semibold hover:text-black transition-colors">transmission line stringing</a>, and <a href="/services/pile-foundation/" class="text-primary font-semibold hover:text-black transition-colors">Pile Foundation Services</a> to learn more about how we support every stage of your project.
@@ -399,7 +395,7 @@ const structuredData = {
                                     Q3. Can monopole towers handle high-voltage transmission lines?
                                 </h3>
                                 <p class="text-gray-700">
-                                    Yes. Monopoles are used up to 400 kV and beyond. Dwizzy Infra’s transmission line capability is 33–765 kV. Completed 400 kV monopole jobs include foundation work from Gaur City, Noida to Pratap Vihar, Ghaziabad, and on the Jalpura-Khurja line, both listed on the projects page.
+                                    Yes, monopole towers can handle transmission lines up to 220kV and are increasingly being used for higher voltage applications as engineering designs evolve. For 400kV and 765kV lines, lattice towers remain the standard choice in most Indian projects.
                                 </p>
                             </div>
 
@@ -506,7 +502,7 @@ const structuredData = {
 
                 <div class="flex flex-col sm:flex-row gap-6 justify-center">
                     <a
-                        href="/contact/"
+                        href="/contact/#enquiry"
                         class="px-10 py-5 bg-primary text-white font-bold rounded-none hover:bg-white hover:text-black transition-all duration-300 uppercase tracking-wider shadow-lg hover:shadow-primary/50 transform hover:-translate-y-1"
                     >
                         Get a Quote

@@ -19,5 +19,11 @@ export async function onRequest(context) {
 		url.pathname = nextPath;
 		return Response.redirect(url.toString(), 301);
 	}
-	return context.next();
+	const response = await context.next();
+	if (host.endsWith(".pages.dev")) {
+		const headers = new Headers(response.headers);
+		headers.set("X-Robots-Tag", "noindex, nofollow");
+		return new Response(response.body, { status: response.status, headers });
+	}
+	return response;
 }
