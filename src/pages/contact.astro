@@ -84,7 +84,10 @@ import OfficeMap from "../components/modern/OfficeMap.astro";
 						</div>
 						<div>
 							<label for="drawing" class="mb-2 block text-sm font-medium">Drawing upload (PDF, DWG, or ZIP, up to 10 MB)</label>
+							<div id="drawingDrop" class="rounded-[6px] border border-dashed border-black/20 p-3">
 							<input type="file" id="drawing" name="drawing" accept=".pdf,.dwg,.zip,application/pdf,application/zip" class="w-full border border-black/15 px-4 py-3 focus:border-primary focus:outline-none" />
+							<p class="mt-2 text-sm text-steel">Drop a PDF, DWG, or ZIP here, or choose a file.</p>
+							</div>
 							<p id="drawingName" class="mt-2 hidden text-sm text-steel"></p>
 						</div>
 						<div>
@@ -209,7 +212,7 @@ import OfficeMap from "../components/modern/OfficeMap.astro";
 			submit.textContent = "Sending";
 		}
 		try {
-			const response = await fetch("/api/enquiry", { method: "POST", body: data });
+			const response = await fetch("/api/enquiry/", { method: "POST", body: data });
 			const payload = await response.json().catch(() => ({ ok: false }));
 			if (!response.ok || !payload.ok) {
 				if (errorBox) {
@@ -232,6 +235,19 @@ import OfficeMap from "../components/modern/OfficeMap.astro";
 				submit.textContent = "Send enquiry";
 			}
 		}
+	});
+
+	const drop = document.getElementById("drawingDrop");
+	drop?.addEventListener("dragover", (event) => event.preventDefault());
+	drop?.addEventListener("drop", (event) => {
+		event.preventDefault();
+		const input = document.getElementById("drawing") as HTMLInputElement | null;
+		const file = event.dataTransfer?.files?.[0];
+		if (!input || !file) return;
+		const transfer = new DataTransfer();
+		transfer.items.add(file);
+		input.files = transfer.files;
+		input.dispatchEvent(new Event("change"));
 	});
 
 	document.getElementById("drawing")?.addEventListener("change", (event) => {

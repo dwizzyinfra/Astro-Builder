@@ -45,6 +45,14 @@ function rateLimited(request) {
 }
 
 export async function onRequestPost(context) {
+	try {
+		return await handleEnquiry(context);
+	} catch {
+		return json({ ok: false, error: "The enquiry could not be delivered. Please call +91 9217762100 or use WhatsApp." }, 502);
+	}
+}
+
+async function handleEnquiry(context) {
 	if (rateLimited(context.request)) {
 		return json({ ok: false, error: "Too many enquiries. Please call +91 9217762100 or try again later." }, 429);
 	}
@@ -108,16 +116,20 @@ export async function onRequestPost(context) {
 	let stored = false;
 
 	if (context.env.ENQUIRIES) {
-		await context.env.ENQUIRIES.put(
-			`enquiry:${id}`,
-			JSON.stringify({ id, receivedAt, ...enquiry, file: fileMeta }),
-		);
-		if (fileBytes && fileMeta) {
-			await context.env.ENQUIRIES.put(`file:${id}`, fileBytes, {
-				metadata: fileMeta,
-			});
+		try {
+			await context.env.ENQUIRIES.put(
+				`enquiry:${id}`,
+				JSON.stringify({ id, receivedAt, ...enquiry, file: fileMeta }),
+			);
+			if (fileBytes && fileMeta) {
+				await context.env.ENQUIRIES.put(`file:${id}`, fileBytes, {
+					metadata: fileMeta,
+				});
+			}
+			stored = true;
+		} catch {
+			stored = false;
 		}
-		stored = true;
 	}
 
 	const mail = new FormData();
