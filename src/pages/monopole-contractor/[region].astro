@@ -170,7 +170,7 @@ export function getStaticPaths() {
 				name: "Madhya Pradesh",
 				title: "Monopole Contractor Madhya Pradesh | Dwizzy",
 				description:
-					"Monopole contractor for Madhya Pradesh. 132 kV monopole foundation and erection work in Gwalior.",
+					"Monopole contractor for Madhya Pradesh. 132 kV Gwalior monopole foundation and erection, diameters 2500 mm, 3000 mm, and 3500 mm, for Bajaj Electricals.",
 				h1: "Monopole contractor in Madhya Pradesh",
 				intro:
 					"Monopole work in Madhya Pradesh is the construction of a 132 kV monopole line in Gwalior. The scope was monopole foundation and monopole erection, with diameters of 2500 mm, 3000 mm, and 3500 mm, for Bajaj Electricals Ltd, completed 10 Jan 2025. A Bajel Projects completion certificate also records 132 kV Gwalior work.",
@@ -322,7 +322,7 @@ export function getStaticPaths() {
 				name: "Chhattisgarh",
 				title: "Monopole Contractor Chhattisgarh | Dwizzy Infra",
 				description:
-					"Monopole contractor for Chhattisgarh. 132 kV monopole foundation work for the Siltara–II line.",
+					"Monopole contractor for Chhattisgarh. 132 kV Siltara–II monopole foundation work, 3000 mm diameter, for Powersol Engineers and Godawari Power.",
 				h1: "Monopole contractor in Chhattisgarh",
 				intro:
 					"Monopole work on the project list for this region is 132 kV monopole foundation work for additional 132 kV connectivity to 132 kV S/s Siltara–II from 220/132 kV S/s Kuthrel (Dharsiva). The line uses 4 monopoles, about 16 km, for Godawari Power & Ispat Ltd. The scope was monopole foundation, with a 3000 mm diameter, for Powersol Engineers & Consultants Pvt. Ltd., completed 15 Jul 2025.",
@@ -396,6 +396,14 @@ export function getStaticPaths() {
 
 const { region } = Astro.params;
 const page = Astro.props;
+const projectPages: Record<string, { href: string; label: string }[]> = {
+	punjab: [{ href: "/projects/pspcl-ludhiana-66kv/", label: "PSPCL Ludhiana 66 kV steel caisson foundations" }],
+	"uttar-pradesh": [{ href: "/projects/jalpura-khurja-400kv/", label: "Jalpura–Khurja 400 kV monopole foundations" }],
+	gujarat: [{ href: "/projects/becharaji-220kv/", label: "Becharaji 220 kV monopole foundations" }],
+	rajasthan: [{ href: "/projects/jaisalmer-33kv/", label: "Jaisalmer 33 kV rock pile foundations" }],
+	maharashtra: [{ href: "/projects/kalyan-kalwa-pal-220kv/", label: "Kalyan–Kalwa–Pal 220 kV monopole foundations" }],
+};
+const linkedProjects = projectPages[region] ?? [];
 const schema = serviceJsonLd({
 	name: `Monopole contractor in ${page.name}`,
 	description: page.description,
@@ -445,6 +453,20 @@ const schema = serviceJsonLd({
 						loading="lazy"
 					/>
 				</figure>
+				{
+					linkedProjects.length > 0 && (
+						<p class="mt-6 leading-relaxed text-steel">
+							Project record:{" "}
+							{linkedProjects.map((project, index) => (
+								<>
+									{index > 0 && ", "}
+									<a href={project.href} class="font-semibold text-primary hover:text-ink">{project.label}</a>
+								</>
+							))}
+							.
+						</p>
+					)
+				}
 				<p class="mt-6 leading-relaxed text-steel">{page.note}</p>
 				<p class="mt-6 leading-relaxed text-steel">
 					For the full scope, see the <a href="/services/monopole-contractor/" class="font-semibold text-primary hover:text-ink">monopole contractor</a> page, <a href="/services/monopole-foundation/" class="font-semibold text-primary hover:text-ink">monopole foundation</a>, and <a href="/services/monopole-erection/" class="font-semibold text-primary hover:text-ink">monopole erection</a>. The <a href="/projects/" class="font-semibold text-primary hover:text-ink">project list</a> has the full record.

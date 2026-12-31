@@ -22,6 +22,7 @@ interface Props {
 	noindex?: boolean;
 	publishedTime?: string;
 	monopoleLinks?: boolean;
+	preloadImage?: string;
 }
 
 const {
@@ -34,9 +35,20 @@ const {
 	noindex = false,
 	publishedTime,
 	monopoleLinks = false,
+	preloadImage: preloadOverride,
 } = Astro.props;
 
 const canonicalURL = canonicalUrl(Astro.url.pathname);
+const preloadSource = preloadOverride ?? image;
+const mobileImage = preloadSource.endsWith(".webp") ? preloadSource.replace(/\.webp$/, "-800.webp") : preloadSource;
+const { existsSync } = await import("node:fs");
+const { join } = await import("node:path");
+const preloadImage =
+	preloadSource.startsWith("/photos/") && existsSync(join(process.cwd(), "public", mobileImage))
+		? mobileImage
+		: preloadSource.startsWith("/photos/")
+			? preloadSource
+			: "";
 const ogImage = absoluteUrl(image);
 const extraJsonLd = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 const structuredData = [
@@ -77,6 +89,7 @@ const whatsappLink = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
 		{noindex && <meta name="robots" content="noindex, follow" />}
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		{preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
 		<link rel="preload" href="/fonts/Poppins-Regular.woff2" as="font" type="font/woff2" crossorigin />
 		<link rel="preload" href="/fonts/Poppins-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
 		<link rel="preload" href="/fonts/Poppins-Bold.woff2" as="font" type="font/woff2" crossorigin />
