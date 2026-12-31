@@ -148,44 +148,85 @@ async function handleEnquiry(context) {
 		}
 	}
 
-	const mail = new FormData();
-	mail.set("name", enquiry.name);
-	mail.set("email", enquiry.email);
-	mail.set("phone", enquiry.phone);
-	mail.set("project_location", enquiry.project_location);
-	mail.set("work_type", enquiry.work_type);
-	if (enquiry.line_voltage) mail.set("line_voltage", enquiry.line_voltage);
-	if (enquiry.monopole_count) mail.set("monopole_count", enquiry.monopole_count);
-	mail.set("message", enquiry.message);
-	mail.set("_subject", `Website enquiry from ${enquiry.name}`);
-	mail.set("_template", "table");
-	mail.set("_captcha", "false");
-	if (fileBytes && fileMeta) {
-		mail.set("attachment", new File([fileBytes], fileMeta.name, { type: fileMeta.type }));
-	}
-
 	let emailed = false;
+	let emailDelivered = false;
 	let emailNote = "";
-	try {
-		const response = await fetch("https://formsubmit.co/ajax/info@dwizzyinfra.com", {
-			method: "POST",
-			headers: {
-				Accept: "application/json",
-				Origin: "https://dwizzyinfra.com",
-				Referer: "https://dwizzyinfra.com/contact/",
-			},
-			body: mail,
-		});
-		const raw = await response.text();
-		let payload = null;
-		try { payload = JSON.parse(raw); } catch { payload = null; }
-		emailed = payload?.success === true || payload?.success === "true";
-		emailNote = payload?.message || `FormSubmit status ${response.status}: ${raw.slice(0, 180)}`;
-	} catch {
-		emailNote = "Email delivery could not be reached.";
+
+	const web3formsKey = context.env.WEB3FORMS_KEY;
+	if (web3formsKey) {
+		try {
+			const payload = {
+				access_key: web3formsKey,
+				subject: `New website enquiry - ${enquiry.name}`,
+				from_name: "dwizzyinfra.com",
+				replyto: enquiry.email,
+				name: enquiry.name,
+				email: enquiry.email,
+				phone: enquiry.phone,
+				project_location: enquiry.project_location,
+				work_type: enquiry.work_type,
+				message: enquiry.message,
+			};
+			if (enquiry.line_voltage) payload.line_voltage = enquiry.line_voltage;
+			if (enquiry.monopole_count) payload.monopole_count = enquiry.monopole_count;
+			if (fileMeta) {
+				payload.attachment_note = `A drawing was attached and stored in KV as file:${id} (${fileMeta.name}).`;
+			}
+			const response = await fetch("https://api.web3forms.com/submit", {
+				method: "POST",
+				headers: {
+					"Content-Type": "application/json",
+					Accept: "application/json",
+				},
+				body: JSON.stringify(payload),
+			});
+			const result = await response.json().catch(() => ({ success: false }));
+			emailed = result?.success === true || result?.success === "true";
+			emailDelivered = emailed;
+			emailNote = result?.message || result?.body?.message || `Web3Forms status ${response.status}`;
+		} catch {
+			emailNote = "Web3Forms could not be reached.";
+		}
 	}
 
-	if (!emailed && !stored) {
+	if (!emailed) {
+		const mail = new FormData();
+		mail.set("name", enquiry.name);
+		mail.set("email", enquiry.email);
+		mail.set("phone", enquiry.phone);
+		mail.set("project_location", enquiry.project_location);
+		mail.set("work_type", enquiry.work_type);
+		if (enquiry.line_voltage) mail.set("line_voltage", enquiry.line_voltage);
+		if (enquiry.monopole_count) mail.set("monopole_count", enquiry.monopole_count);
+		mail.set("message", enquiry.message);
+		mail.set("_subject", `Website enquiry from ${enquiry.name}`);
+		mail.set("_template", "table");
+		mail.set("_captcha", "false");
+		if (fileBytes && fileMeta) {
+			mail.set("attachment", new File([fileBytes], fileMeta.name, { type: fileMeta.type }));
+		}
+
+		try {
+			const response = await fetch("https://formsubmit.co/ajax/info@dwizzyinfra.com", {
+				method: "POST",
+				headers: {
+					Accept: "application/json",
+					Origin: "https://dwizzyinfra.com",
+					Referer: "https://dwizzyinfra.com/contact/",
+				},
+				body: mail,
+			});
+			const raw = await response.text();
+			let payload = null;
+			try { payload = JSON.parse(raw); } catch { payload = null; }
+			emailDelivered = payload?.success === true || payload?.success === "true";
+			emailNote = payload?.message || `FormSubmit status ${response.status}: ${raw.slice(0, 180)}`;
+		} catch {
+			emailNote = "Email delivery could not be reached.";
+		}
+	}
+
+	if (!emailDelivered && !stored) {
 		return json(
 			{
 				ok: false,
@@ -200,6 +241,6 @@ async function handleEnquiry(context) {
 		ok: true,
 		stored,
 		emailed,
-		activationRequired: !emailed && /activat/i.test(emailNote),
+		activationRequired: !emailDelivered && /activat/i.test(emailNote),
 	});
 }
