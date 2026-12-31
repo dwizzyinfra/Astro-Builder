@@ -54,10 +54,19 @@ function categoryFor(project: (typeof projectjson)[number]): Category {
 	return "pile";
 }
 
+const projectPages: Record<number, string> = {
+	1: "/projects/pspcl-ludhiana-66kv/",
+	11: "/projects/becharaji-220kv/",
+	16: "/projects/jalpura-khurja-400kv/",
+	21: "/projects/jaisalmer-33kv/",
+	22: "/projects/kalyan-kalwa-pal-220kv/",
+};
+
 const projects = projectjson.map((project) => ({
 	...project,
 	category: categoryFor(project),
 	photo: photos[project.sno],
+	href: projectPages[project.sno],
 }));
 
 const completed = projects.filter((project) => project.status === "Work Completed").length;
@@ -179,7 +188,9 @@ const filters = [
 											{project.status === "Work Completed" ? "Work completed" : project.status}
 										</span>
 									</div>
-									<h2 class="mt-3 text-lg font-semibold leading-snug">{project.name}</h2>
+									<h2 class="mt-3 text-lg font-semibold leading-snug">
+										{project.href ? <a href={project.href} class="hover:text-primary">{project.name}</a> : project.name}
+									</h2>
 									<dl class="mt-4 space-y-2 text-sm text-white/85">
 										<div>
 											<dt class="text-xs uppercase tracking-wider text-white/60">Client</dt>
@@ -244,10 +255,10 @@ const filters = [
 														/>
 														<span class="block px-0.5 py-0.5 text-center text-[10px] font-semibold uppercase tracking-wide text-ink">6 photos</span>
 													</button>
-													<span>{project.name}</span>
+													<a href={project.href} class="font-medium text-primary hover:text-ink">{project.name}</a>
 												</div>
 											) : (
-												project.name
+												project.href ? <a href={project.href} class="font-medium text-primary hover:text-ink">{project.name}</a> : project.name
 											)}
 										</td>
 										<td class="px-3 py-3">{project.scope}</td>

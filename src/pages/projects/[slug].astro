@@ -1,0 +1,269 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PageHero from "../../components/modern/PageHero.astro";
+import CTA from "../../components/modern/CTA.astro";
+import ServiceContact from "../../components/modern/ServiceContact.astro";
+
+export function getStaticPaths() {
+	return [
+		{
+			params: { slug: "pspcl-ludhiana-66kv" },
+			props: {
+				title: "PSPCL Ludhiana 66 kV Steel Caisson | Dwizzy Infra",
+				description:
+					"66 kV PSPCL Ludhiana monopole foundation work. Dwizzy Infra’s role was the monopole foundation, with a 2500 mm steel caisson driven with a vibro hammer.",
+				h1: "PSPCL Ludhiana 66 kV steel caisson",
+				intro:
+					"66 kV transmission line on monopoles for PSPCL, Ludhiana, Punjab. Dwizzy Infra’s role was the monopole foundation work.",
+				image: "/photos/steel-caisson-monopole-foundation-pspcl-ludhiana.webp",
+				imageAlt: "Steel caisson monopole foundation being installed on the PSPCL Ludhiana project",
+				imageWidth: 1022,
+				imageHeight: 1280,
+				facts: [
+					["Client", "Bajaj Electricals Ltd"],
+					["Location", "Ludhiana, Punjab"],
+					["Voltage", "66 kV"],
+					["Scope", "Monopole foundation"],
+					["Diameter", "2500 mm"],
+					["Status", "Work completed"],
+					["Completed", "11 Jun 2022"],
+				],
+				notes: [
+					"This line was India’s first pilot using steel caisson technology driven with a vibro hammer.",
+					"Bajaj Electricals’ appreciation letter records foundation, erection, and stringing at AP15/0, Jassian Village, in 8 hours 30 minutes. Dwizzy Infra’s recorded role on the line remains the monopole foundation work.",
+				],
+				links: [
+					{ href: "/services/steel-caisson-foundations/", label: "Steel caisson foundations" },
+					{ href: "/services/monopole-foundation/", label: "Monopole foundation" },
+					{ href: "/monopole-contractor/punjab/", label: "Punjab monopole work" },
+					{ href: "/projects/", label: "Project list" },
+				],
+			},
+		},
+		{
+			params: { slug: "jalpura-khurja-400kv" },
+			props: {
+				title: "Jalpura–Khurja 400 kV Monopole Foundations | Dwizzy Infra",
+				description:
+					"400 kV D/C Jalpura–Khurja Twin HTLS transmission line. Monopole foundation work with diameters of 2500 mm, 2800 mm, 3400 mm, and 3600 mm.",
+				h1: "Jalpura–Khurja 400 kV monopole foundations",
+				intro:
+					"400 kV D/C Jalpura–Khurja Twin HTLS transmission line. The recorded scope is monopole foundation.",
+				image: "/photos/owner3/monopole-anchor-bolt-cage-steel-casing.webp",
+				imageAlt: "Monopole anchor-bolt cage inside a steel casing",
+				imageWidth: 1280,
+				imageHeight: 960,
+				facts: [
+					["Client", "Tata Projects / Bajel Project Ltd"],
+					["Location", "Recorded on the Uttar Pradesh location page. The project name is Jalpura–Khurja."],
+					["Voltage", "400 kV"],
+					["Scope", "Monopole foundation"],
+					["Diameter", "2500 mm, 2800 mm, 3400 mm, and 3600 mm"],
+					["Status", "Work completed"],
+					["Completed", "14 May 2026"],
+				],
+				notes: [
+					"The photo on this page is a monopole foundation cage from the site photo set. It is not labelled as a Jalpura–Khurja site photo, because the site does not confirm that location for this image.",
+				],
+				links: [
+					{ href: "/services/monopole-foundation/", label: "Monopole foundation" },
+					{ href: "/monopole-contractor/uttar-pradesh/", label: "Uttar Pradesh monopole work" },
+					{ href: "/projects/", label: "Project list" },
+				],
+			},
+		},
+		{
+			params: { slug: "becharaji-220kv" },
+			props: {
+				title: "Becharaji 220 kV Monopole Foundations | Dwizzy Infra",
+				description:
+					"220 kV monopole foundation work at Becharaji, Mehsana, Gujarat, for Torrent Power. Diameters 3000 mm, 3200 mm, 3500 mm, and 4500 mm.",
+				h1: "Becharaji 220 kV monopole foundations",
+				intro:
+					"220 kV monopoles for Torrent Power at Becharaji, Mehsana, Gujarat. The recorded scope is monopole foundation.",
+				image: "/photos/owner2/transit-mixers-concreting-rebar-cage.webp",
+				imageAlt: "Transit mixers concreting a foundation cage",
+				imageWidth: 1280,
+				imageHeight: 720,
+				facts: [
+					["Client", "Bajel Projects Ltd"],
+					["Main client named on the project list", "Torrent Power"],
+					["Location", "Becharaji, Mehsana, Gujarat"],
+					["Voltage", "220 kV"],
+					["Scope", "Monopole foundation"],
+					["Diameter", "3000 mm, 3200 mm, 3500 mm, and 4500 mm"],
+					["Status", "Work completed"],
+					["Completed", "26 Mar 2024"],
+				],
+				notes: [
+					"The photo on this page shows foundation concreting. It is not labelled as a Becharaji site photo, because the site does not confirm that location for this image.",
+				],
+				links: [
+					{ href: "/services/monopole-foundation/", label: "Monopole foundation" },
+					{ href: "/monopole-contractor/gujarat/", label: "Gujarat monopole work" },
+					{ href: "/projects/", label: "Project list" },
+				],
+			},
+		},
+		{
+			params: { slug: "jaisalmer-33kv" },
+			props: {
+				title: "Jaisalmer 33 kV Rock Pile Foundations | Dwizzy Infra",
+				description:
+					"Ongoing 33 kV monopole foundation and erection work in Jaisalmer, Rajasthan, with 2000 mm and 2500 mm rock pile foundations in hard rock.",
+				h1: "Jaisalmer 33 kV rock pile foundations",
+				intro:
+					"Ongoing 33 kV monopole transmission line work in Jaisalmer, Rajasthan, for ACME Solar Holdings Ltd. The scope is monopole foundation and monopole erection.",
+				image: "/photos/owner2/crane-lifting-monopole-top-section.webp",
+				imageAlt: "Crane lifting a monopole top section",
+				imageWidth: 739,
+				imageHeight: 1600,
+				facts: [
+					["Client", "ACME Solar Holdings Ltd"],
+					["Location", "Jaisalmer, Rajasthan"],
+					["Voltage", "33 kV"],
+					["Scope", "Monopole foundation and monopole erection"],
+					["Diameter", "2000 mm and 2500 mm"],
+					["Status", "Ongoing"],
+					["Completed", "Ongoing"],
+				],
+				notes: [
+					"The project list records two related lines: a 250 MW ACME Surya Power Fatehgarh-II 33 kV line of about 16 km, and a 320 MW ACME Sun Power Fatehgarh-II 33 kV multi-circuit line with 2000 mm and 2500 mm rock pile foundations.",
+					"The executed scope recorded for the Jaisalmer work is 22 km of 33 kV monopole transmission line in hard rock strata.",
+					"The photo on this page shows a monopole lift. It is not labelled as a Jaisalmer site photo, because the site does not confirm that location for this image.",
+				],
+				links: [
+					{ href: "/services/monopole-foundation/", label: "Monopole foundation" },
+					{ href: "/services/monopole-erection/", label: "Monopole erection" },
+					{ href: "/monopole-contractor/rajasthan/", label: "Rajasthan monopole work" },
+					{ href: "/blog/monopole-rock-pile-foundations-hard-ground/", label: "Rock pile foundations in hard ground" },
+					{ href: "/projects/", label: "Project list" },
+				],
+			},
+		},
+		{
+			params: { slug: "kalyan-kalwa-pal-220kv" },
+			props: {
+				title: "Kalyan–Kalwa–Pal 220 kV Monopole Foundations | Dwizzy Infra",
+				description:
+					"Ongoing 220 kV Kalyan–Kalwa–Pal monopole foundation work in Kalyan and Dombivli, Thane, Maharashtra. Diameter 3200 mm and 4 m square.",
+				h1: "Kalyan–Kalwa–Pal 220 kV monopole foundations",
+				intro:
+					"Ongoing 220 kV Kalyan–Kalwa–Pal transmission line monopole foundation work in Kalyan and Dombivli, Thane, Maharashtra.",
+				image: "/photos/kalyan/kalyan-cage-anchor-bolts-01.webp",
+				imageAlt:
+					"Monopole foundation reinforcement cage with anchor bolts – 220 kV Kalyan–Kalwa–Pal line, Maharashtra",
+				imageWidth: 899,
+				imageHeight: 1599,
+				facts: [
+					["Main client", "Tata Power"],
+					["Client", "Bajel Projects Limited"],
+					["Location", "Kalyan / Dombivli, Thane, Maharashtra"],
+					["Voltage", "220 kV"],
+					["Scope", "Monopole foundation"],
+					["Diameter", "3200 mm; 4 m square"],
+					["Status", "Ongoing"],
+					["Start", "30 Oct 2026"],
+				],
+				notes: [
+					"The site photos below are from this Kalyan–Kalwa–Pal foundation work.",
+				],
+				gallery: [
+					{
+						src: "/photos/kalyan/kalyan-cage-04.webp",
+						alt: "Inside a monopole foundation reinforcement cage with anchor bolts and stirrups – 220 kV Kalyan–Kalwa–Pal line, Maharashtra",
+						width: 1200,
+						height: 1190,
+					},
+				],
+				links: [
+					{ href: "/services/monopole-foundation/", label: "Monopole foundation" },
+					{ href: "/monopole-contractor/maharashtra/", label: "Maharashtra monopole work" },
+					{ href: "/projects/", label: "Project list" },
+				],
+			},
+		},
+	];
+}
+
+const page = Astro.props;
+const schema = {
+	"@context": "https://schema.org",
+	"@type": "CreativeWork",
+	name: page.h1,
+	description: page.description,
+	url: `https://dwizzyinfra.com/projects/${Astro.params.slug}/`,
+	about: page.facts.map(([name, value]) => `${name}: ${value}`).join(". "),
+};
+---
+
+<Layout
+	title={page.title}
+	description={page.description}
+	image={page.image}
+	breadcrumbs={[
+		{ name: "Home", href: "/" },
+		{ name: "Projects", href: "/projects/" },
+		{ name: page.h1, href: `/projects/${Astro.params.slug}/` },
+	]}
+	jsonLd={schema}
+>
+	<main>
+		<PageHero
+			eyebrow="Project"
+			title={page.h1}
+			description={page.intro}
+			image={page.image}
+			imageAlt={page.imageAlt}
+			imageWidth={page.imageWidth}
+			imageHeight={page.imageHeight}
+		/>
+		<section class="bg-white py-16">
+			<div class="mx-auto max-w-3xl px-4 lg:px-6">
+				<h2 class="text-3xl font-semibold">Project record</h2>
+				<dl class="mt-8 divide-y divide-black/10 border border-black/10">
+					{
+						page.facts.map(([label, value]) => (
+							<div class="grid gap-1 px-5 py-4 sm:grid-cols-3">
+								<dt class="text-sm font-semibold text-ink">{label}</dt>
+								<dd class="text-sm leading-relaxed text-steel sm:col-span-2">{value}</dd>
+							</div>
+						))
+					}
+				</dl>
+				<div class="mt-8 space-y-4 leading-relaxed text-steel">
+					{page.notes.map((note) => <p>{note}</p>)}
+				</div>
+				{
+					page.gallery && (
+						<div class="mt-8 grid gap-4">
+							{page.gallery.map((photo) => (
+								<figure class="bg-sand">
+									<img
+										src={photo.src}
+										alt={photo.alt}
+										width={photo.width}
+										height={photo.height}
+										class="mx-auto h-auto max-h-[32rem] w-auto max-w-full object-contain"
+										loading="lazy"
+									/>
+								</figure>
+							))}
+						</div>
+					)
+				}
+				<ul class="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+					{
+						page.links.map((link) => (
+							<li>
+								<a href={link.href} class="font-semibold text-primary hover:text-ink">{link.label}</a>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+		</section>
+		<ServiceContact heading="Discuss a similar foundation project" />
+		<CTA />
+	</main>
+</Layout>

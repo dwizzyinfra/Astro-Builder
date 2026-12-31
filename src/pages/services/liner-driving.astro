@@ -1,0 +1,80 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PageHero from "../../components/modern/PageHero.astro";
+import CTA from "../../components/modern/CTA.astro";
+import ServiceFaq from "../../components/modern/ServiceFaq.astro";
+import ServiceContact from "../../components/modern/ServiceContact.astro";
+import { faqJsonLd, serviceJsonLd } from "../../lib/seo";
+
+const faqs = [
+	{
+		question: "What liner driving work is on the project list?",
+		answer:
+			"The project list records Agra Metro AGCC-07 liner driving with a vibro hammer up to 25 m depth at the Major Yamuna River Bridge, Ram Bagh, for Larsen & Toubro. The recorded diameter is 1500 mm. The work was completed on 3 Jun 2026.",
+	},
+	{
+		question: "What equipment is listed for liner driving?",
+		answer:
+			"The site lists a vibro hammer and crane for steel liner, caisson, and sheet pile driving.",
+	},
+	{
+		question: "What should we send for a liner driving enquiry?",
+		answer:
+			"Send the location, liner diameter, depth, drawings, and site access. Mention any restriction on bringing a crane or vibro hammer to the site.",
+	},
+];
+
+const schema = serviceJsonLd({
+	name: "Liner driving with vibro hammer",
+	description:
+		"Liner driving with a vibro hammer, including the Agra Metro Yamuna river bridge liner work recorded on the project list.",
+	url: "/services/liner-driving/",
+	serviceType: "Liner driving contractor",
+});
+---
+
+<Layout
+	title="Liner Driving with Vibro Hammer | Dwizzy Infra"
+	description="Liner driving with a vibro hammer. Agra Metro Yamuna river bridge liner work up to 25 m depth, 1500 mm diameter, for Larsen & Toubro."
+	image="/photos/owner3/vibro-hammer-crawler-crane-canal.webp"
+	breadcrumbs={[
+		{ name: "Home", href: "/" },
+		{ name: "Services", href: "/services/" },
+		{ name: "Liner driving", href: "/services/liner-driving/" },
+	]}
+	jsonLd={[schema, faqJsonLd(faqs)]}
+>
+	<main>
+		<PageHero
+			eyebrow="Foundations"
+			title="Liner driving with vibro hammer"
+			description="Steel liner driving with a vibro hammer, including the Agra Metro Yamuna river bridge work recorded on the project list."
+			image="/photos/owner3/vibro-hammer-crawler-crane-canal.webp"
+			imageAlt="Crawler crane with a vibro hammer driving a pile beside a canal"
+			imageWidth={960}
+			imageHeight={1280}
+		/>
+		<section class="bg-white py-16">
+			<div class="mx-auto max-w-3xl px-4 lg:px-6">
+				<h2 class="text-3xl font-semibold">Recorded liner driving work</h2>
+				<p class="mt-5 leading-relaxed text-steel">
+					Dwizzy Infra carries out liner driving with a vibro hammer. The project list records Agra Metro AGCC-07, 8 mm liner punching using a vibro hammer up to 25 m depth at the Major Yamuna River Bridge, Ram Bagh, for Larsen &amp; Toubro Ltd. The scope is liner driving with a vibro hammer up to 25 metres. The diameter is 1500 mm. The work was completed on 3 Jun 2026.
+				</p>
+				<p class="mt-4 leading-relaxed text-steel">
+					The site lists a vibro hammer and crane for steel liner, caisson, and sheet pile driving. The photo on this page shows a vibro hammer beside a canal. It is not labelled as the Agra Metro site, because the site does not confirm that location for this image.
+				</p>
+				<p class="mt-4 leading-relaxed text-steel">
+					Related pages: <a href="/services/pile-foundation/" class="font-semibold text-primary hover:text-ink">pile foundation</a>, <a href="/services/steel-caisson-foundations/" class="font-semibold text-primary hover:text-ink">steel caisson foundations</a>, and the <a href="/projects/" class="font-semibold text-primary hover:text-ink">project list</a>.
+				</p>
+			</div>
+		</section>
+		<section class="bg-sand py-16">
+			<div class="mx-auto max-w-3xl px-4 lg:px-6">
+				<h2 class="mb-8 text-center text-3xl font-semibold">Frequently asked questions</h2>
+				<ServiceFaq faqs={faqs} idPrefix="liner" />
+			</div>
+		</section>
+		<ServiceContact heading="Discuss liner driving" />
+		<CTA />
+	</main>
+</Layout>

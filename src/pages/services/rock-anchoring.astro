@@ -1,0 +1,79 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PageHero from "../../components/modern/PageHero.astro";
+import CTA from "../../components/modern/CTA.astro";
+import ServiceFaq from "../../components/modern/ServiceFaq.astro";
+import ServiceContact from "../../components/modern/ServiceContact.astro";
+import { faqJsonLd, serviceJsonLd } from "../../lib/seo";
+
+const faqs = [
+	{
+		question: "Is rock anchoring listed as a Dwizzy Infra service?",
+		answer:
+			"Yes. Rock anchoring is named in the company description and on the pile foundation page. The site does not publish a separate rock anchoring method, diameter, or completed project.",
+	},
+	{
+		question: "Is rock anchoring the same as the Jaisalmer rock pile work?",
+		answer:
+			"No. The Jaisalmer record is 2000 mm and 2500 mm rock pile foundations for 33 kV monopole lines in hard rock. That record does not use the words rock anchoring.",
+	},
+	{
+		question: "What should we send for a rock anchoring enquiry?",
+		answer:
+			"Send the location, drawings, ground information, and the scope the contract asks for. The office can then say whether the enquiry matches work the company lists.",
+	},
+];
+
+const schema = serviceJsonLd({
+	name: "Rock anchoring",
+	description: "Rock anchoring is listed among Dwizzy Infra pile foundation services. Method, equipment, and a completed project are not published on the site.",
+	url: "/services/rock-anchoring/",
+	serviceType: "Rock anchoring contractor",
+});
+---
+
+<Layout
+	title="Rock Anchoring | Dwizzy Infra"
+	description="Rock anchoring is listed among Dwizzy Infra pile foundation services. Send drawings and ground information with the enquiry."
+	image="/photos/owner2/crane-lifting-monopole-top-section.webp"
+	breadcrumbs={[
+		{ name: "Home", href: "/" },
+		{ name: "Services", href: "/services/" },
+		{ name: "Rock anchoring", href: "/services/rock-anchoring/" },
+	]}
+	jsonLd={[schema, faqJsonLd(faqs)]}
+>
+	<main>
+		<PageHero
+			eyebrow="Foundations"
+			title="Rock anchoring"
+			description="Rock anchoring is named in the company service list. The site does not publish a method, equipment list, or completed rock anchoring project."
+			image="/photos/owner2/crane-lifting-monopole-top-section.webp"
+			imageAlt="Crane lifting a monopole top section"
+			imageWidth={739}
+			imageHeight={1600}
+		/>
+		<section class="bg-white py-16">
+			<div class="mx-auto max-w-3xl px-4 lg:px-6">
+				<h2 class="text-3xl font-semibold">What the site already records</h2>
+				<p class="mt-5 leading-relaxed text-steel">
+					The company description and the pile foundation page name rock anchoring among the foundation services. No project on the published list is recorded as rock anchoring. The Jaisalmer work is recorded as rock pile foundations, which is a different published scope.
+				</p>
+				<p class="mt-4 leading-relaxed text-steel">
+					The photo on this page is a monopole lift from the site photo set. It is not a rock anchoring site photo.
+				</p>
+				<p class="mt-4 leading-relaxed text-steel">
+					Related pages: <a href="/services/pile-foundation/" class="font-semibold text-primary hover:text-ink">pile foundation</a> and <a href="/projects/jaisalmer-33kv/" class="font-semibold text-primary hover:text-ink">Jaisalmer rock pile foundations</a>.
+				</p>
+			</div>
+		</section>
+		<section class="bg-sand py-16">
+			<div class="mx-auto max-w-3xl px-4 lg:px-6">
+				<h2 class="mb-8 text-center text-3xl font-semibold">Frequently asked questions</h2>
+				<ServiceFaq faqs={faqs} idPrefix="rock" />
+			</div>
+		</section>
+		<ServiceContact heading="Discuss rock anchoring" />
+		<CTA />
+	</main>
+</Layout>

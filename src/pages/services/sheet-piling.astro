@@ -1,0 +1,79 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PageHero from "../../components/modern/PageHero.astro";
+import CTA from "../../components/modern/CTA.astro";
+import ServiceFaq from "../../components/modern/ServiceFaq.astro";
+import ServiceContact from "../../components/modern/ServiceContact.astro";
+import { faqJsonLd, serviceJsonLd } from "../../lib/seo";
+
+const faqs = [
+	{
+		question: "Is sheet piling listed as a Dwizzy Infra service?",
+		answer:
+			"Yes. Sheet piling is listed with pile foundation and ground improvement work. The site also lists a vibro hammer and crane for steel liner, caisson, and sheet pile driving.",
+	},
+	{
+		question: "Is a completed sheet piling project named on the project list?",
+		answer:
+			"The published project list does not name a separate completed sheet piling project. Sheet piling is listed as a service.",
+	},
+	{
+		question: "What should we send for a sheet piling enquiry?",
+		answer:
+			"Send the location, drawings, sheet pile details if available, depth, and site access.",
+	},
+];
+
+const schema = serviceJsonLd({
+	name: "Sheet piling",
+	description: "Sheet piling as part of pile foundation and ground improvement work, with vibro hammer and crane driving listed on the site.",
+	url: "/services/sheet-piling/",
+	serviceType: "Sheet piling contractor",
+});
+---
+
+<Layout
+	title="Sheet Piling | Dwizzy Infra"
+	description="Sheet piling for pile foundation and ground improvement work. Vibro hammer and crane driving is listed among the site equipment."
+	image="/photos/owner3/pile-heads-sheet-piling-canal.webp"
+	breadcrumbs={[
+		{ name: "Home", href: "/" },
+		{ name: "Services", href: "/services/" },
+		{ name: "Sheet piling", href: "/services/sheet-piling/" },
+	]}
+	jsonLd={[schema, faqJsonLd(faqs)]}
+>
+	<main>
+		<PageHero
+			eyebrow="Foundations"
+			title="Sheet piling"
+			description="Sheet piling is listed with pile foundation and ground improvement work."
+			image="/photos/owner3/pile-heads-sheet-piling-canal.webp"
+			imageAlt="Pile heads exposed behind steel sheet piling beside a canal"
+			imageWidth={1280}
+			imageHeight={591}
+		/>
+		<section class="bg-white py-16">
+			<div class="mx-auto max-w-3xl px-4 lg:px-6">
+				<h2 class="text-3xl font-semibold">What the site already records</h2>
+				<p class="mt-5 leading-relaxed text-steel">
+					Dwizzy Infra lists sheet piling with pile foundation jobs and ground improvement engineering, including micro piling. The equipment list includes a vibro hammer and crane for steel liner, caisson, and sheet pile driving.
+				</p>
+				<p class="mt-4 leading-relaxed text-steel">
+					The published project list does not name a separate completed sheet piling project. The photo on this page shows pile heads behind steel sheet piling beside a canal. The site does not name the project or location for that photo.
+				</p>
+				<p class="mt-4 leading-relaxed text-steel">
+					Related pages: <a href="/services/pile-foundation/" class="font-semibold text-primary hover:text-ink">pile foundation</a> and <a href="/services/liner-driving/" class="font-semibold text-primary hover:text-ink">liner driving</a>.
+				</p>
+			</div>
+		</section>
+		<section class="bg-sand py-16">
+			<div class="mx-auto max-w-3xl px-4 lg:px-6">
+				<h2 class="mb-8 text-center text-3xl font-semibold">Frequently asked questions</h2>
+				<ServiceFaq faqs={faqs} idPrefix="sheet" />
+			</div>
+		</section>
+		<ServiceContact heading="Discuss sheet piling" />
+		<CTA />
+	</main>
+</Layout>
