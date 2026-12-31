@@ -197,6 +197,16 @@ export function getStaticPaths() {
 }
 
 const page = Astro.props;
+const projectOrder = [
+	{ slug: "pspcl-ludhiana-66kv", label: "PSPCL Ludhiana 66 kV steel caisson" },
+	{ slug: "jalpura-khurja-400kv", label: "Jalpura–Khurja 400 kV monopole foundations" },
+	{ slug: "becharaji-220kv", label: "Becharaji 220 kV monopole foundations" },
+	{ slug: "jaisalmer-33kv", label: "Jaisalmer 33 kV rock pile foundations" },
+	{ slug: "kalyan-kalwa-pal-220kv", label: "Kalyan–Kalwa–Pal 220 kV monopole foundations" },
+];
+const projectIndex = projectOrder.findIndex((item) => item.slug === Astro.params.slug);
+const previousProject = projectIndex > 0 ? projectOrder[projectIndex - 1] : null;
+const nextProject = projectIndex >= 0 && projectIndex < projectOrder.length - 1 ? projectOrder[projectIndex + 1] : null;
 const schema = {
 	"@context": "https://schema.org",
 	"@type": "CreativeWork",
@@ -263,6 +273,10 @@ const schema = {
 						</div>
 					)
 				}
+				<nav class="mt-8 flex flex-wrap justify-between gap-3 text-sm" aria-label="Project pages">
+					{previousProject ? <a href={`/projects/${previousProject.slug}/`} class="font-semibold text-primary">Previous: {previousProject.label}</a> : <span></span>}
+					{nextProject ? <a href={`/projects/${nextProject.slug}/`} class="font-semibold text-primary">Next: {nextProject.label}</a> : <span></span>}
+				</nav>
 				<ul class="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm">
 					{
 						page.links.map((link) => (

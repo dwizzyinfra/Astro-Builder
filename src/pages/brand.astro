@@ -1,0 +1,87 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const samples = [
+	["/brand/letterhead.png", "Letterhead"],
+	["/brand/samples/quotation.png", "Quotation first page"],
+	["/brand/samples/visiting-card.png", "Visiting card"],
+	["/brand/samples/email-signature.png", "Email signature"],
+	["/brand/samples/site-board.png", "Site board"],
+	["/brand/samples/safety-banner.png", "Safety banner"],
+	["/brand/samples/helmet-vest.png", "Helmet and hi-vis vest"],
+	["/brand/samples/linkedin-post.png", "LinkedIn post"],
+	["/brand/samples/instagram-post.png", "Instagram post"],
+	["/brand/samples/whatsapp-post.png", "WhatsApp post"],
+	["/brand/samples/profile-cover.png", "Company profile cover"],
+	["/brand/samples/one-page-summary.png", "One-page summary"],
+];
+---
+
+<Layout
+	title="Brand guideline | Dwizzy Infra"
+	description="Private brand guideline for Dwizzy Infra Private Limited."
+	noindex={true}
+	showBreadcrumbs={false}
+>
+	<main class="bg-white">
+		<section class="bg-ink px-5 py-16 text-white lg:px-6">
+			<div class="mx-auto max-w-site">
+				<img src="/photos/logos/logo-dwizzy-infra.png" alt="Dwizzy Infra" width="160" height="129" class="h-16 w-auto bg-white p-2" />
+				<h1 class="mt-6">Dwizzy Infra brand guideline</h1>
+				<p class="mt-4 max-w-2xl text-white/80">Private reference for staff, printers, and vendors. This page is not listed in the menu or the sitemap.</p>
+			</div>
+		</section>
+		<section class="mx-auto max-w-site space-y-12 px-5 py-16 lg:px-6">
+			<div>
+				<h2>The brand in brief</h2>
+				<p class="mt-3 text-steel">Name: Dwizzy Infra Private Limited. Short name: Dwizzy Infra. Never “Dwizzy” alone.</p>
+				<p class="mt-2 text-steel">EPC monopole contractor for transmission lines, covering foundation, erection and stringing, plus piling work.</p>
+				<p class="mt-2 text-steel">Tagline: WE DO EASY. Character: strong, precise, safe, dependable, modern.</p>
+			</div>
+			<div>
+				<h2>Logo</h2>
+				<p class="mt-3 text-steel">Use the original full-colour logo. No SVG file and no white version are in the repository. Do not stretch, rotate, recolour, or add a shadow. On a dark background, place the original logo on a white plate.</p>
+				<p class="mt-2 text-steel">Clear space on all sides. Minimum size: 25 mm wide in print and 120 px wide on screen. Place it top left on the website and documents.</p>
+				<img src="/brand/logo/logo-dwizzy-infra.png" alt="Dwizzy Infra logo" width="220" height="178" class="mt-4 h-auto w-40" />
+			</div>
+			<div>
+				<h2>Colours</h2>
+				<ul class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+					<li class="border border-black/10 p-4"><span class="mb-3 block h-12 bg-[#ec0829]"></span>Red #EC0829<br />RGB 236, 8, 41<br />CMYK 0, 97, 83, 7<br />Buttons, links, small highlights</li>
+					<li class="border border-black/10 p-4"><span class="mb-3 block h-12 bg-[#12171c]"></span>Ink #12171C<br />RGB 18, 23, 28<br />CMYK 36, 18, 0, 89<br />Dark sections and headings</li>
+					<li class="border border-black/10 p-4"><span class="mb-3 block h-12 border bg-[#f6f4f1]"></span>Off-white #F6F4F1<br />RGB 246, 244, 241<br />CMYK 0, 1, 2, 4<br />Alternate sections</li>
+					<li class="border border-black/10 p-4"><span class="mb-3 block h-12 bg-[#5b6570]"></span>Grey #5B6570<br />RGB 91, 101, 112<br />CMYK 19, 10, 0, 56<br />Secondary text</li>
+				</ul>
+				<p class="mt-3 text-steel">Also use grey #8B939C, #D5D8DC, and #EEF0F2 for lines and quiet backgrounds. About 60 percent light background, 30 percent ink, 10 percent red or less. White on #EC0829 is 4.53:1. Ink on white is 18.03:1.</p>
+			</div>
+			<div>
+				<h2>Fonts</h2>
+				<p class="mt-3 text-steel">Headings: Manrope. Text: Inter. Manrope stays clear beside the compact logo mark. Word, Excel and email fallback: Arial.</p>
+				<p class="mt-2 text-steel">H1 60 / 36. H2 40 / 28. H3 24 / 20. Body 18 / 16. Label 14 / 13.</p>
+			</div>
+			<div>
+				<h2>Layout and writing</h2>
+				<p class="mt-3 text-steel">8 px grid. Content width 1200 px. Radius 6 px on buttons and 12 px on cards. One soft shadow on hover and open menus.</p>
+				<p class="mt-2 text-steel">Short factual sentences. Write 400 kV, 2500 mm, and 31 December 2026. No unproved claims.</p>
+				<p class="mt-2 text-steel">Real site photos only. Ratios: 16:9 banners, 4:3 cards, 1:1 social posts. No heavy filters.</p>
+			</div>
+			<div>
+				<h2>Samples</h2>
+				<div class="mt-6 grid gap-6 md:grid-cols-2">
+					{samples.map(([src, label]) => (
+						<figure class="border border-black/10 p-3">
+							<img src={src} alt={label} width="800" height="600" class="h-auto w-full" loading="lazy" />
+							<figcaption class="mt-2 text-sm font-semibold">{label}</figcaption>
+						</figure>
+					))}
+				</div>
+			</div>
+			<div>
+				<h2>Contact</h2>
+				<p class="mt-3 text-steel">C2-36, UG Floor, KA-323, Sector-12, Pratap Vihar, Ghaziabad, Uttar Pradesh 201009</p>
+				<p class="text-steel">+91 9217762100 | info@dwizzyinfra.com | dwizzyinfra.com</p>
+				<p class="text-steel">GSTIN 09AALCD1974E1ZH</p>
+			</div>
+		</section>
+	</main>
+</Layout>

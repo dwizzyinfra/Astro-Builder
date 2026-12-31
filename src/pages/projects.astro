@@ -162,58 +162,40 @@ const filters = [
 					</button>
 				</div>
 
-				<div id="project-cards" class="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+				<p id="project-count" class="mt-6 text-sm text-steel">{projects.length} projects</p>
+				<div id="project-cards" class="mt-4 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
 					{
 						projects.map((project) => (
-							<article
-								class="project-card relative isolate min-h-[32rem] overflow-hidden bg-ink text-white"
-								data-category={project.category}
-							>
-								<img
-									src={project.photo.src}
-									alt={project.photo.alt}
-									class="absolute inset-0 h-full w-full object-cover"
-									style={`object-position: ${project.photo.position}`}
-									width="900"
-									height="1200"
-									loading="lazy"
-								/>
-								<div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/75 to-ink/25"></div>
-								<div class="relative flex h-full min-h-[32rem] flex-col justify-end p-5">
+							<article class="project-card card-lift overflow-hidden rounded-[12px] border border-black/10 bg-white" data-category={project.category}>
+								<div class="aspect-[4/3] overflow-hidden bg-ink">
+									<img
+										src={project.photo.src}
+										alt={project.photo.alt}
+										class="h-full w-full object-cover"
+										style={`object-position: ${project.photo.position}`}
+										width="900"
+										height="1200"
+										loading="lazy"
+									/>
+								</div>
+								<div class="p-5">
 									<div class="flex items-start justify-between gap-3">
-										<p class="text-xs font-semibold uppercase tracking-wider text-white/70">Project {project.sno}</p>
+										<p class="text-xs font-semibold uppercase tracking-wider text-steel">Project {project.sno}</p>
 										<span
 											class:list={[
-												"inline-flex px-2 py-1 text-[11px] font-semibold uppercase tracking-wide",
+												"inline-flex rounded-[6px] px-2 py-1 text-[11px] font-semibold uppercase tracking-wide",
 												project.status === "Work Completed" ? "bg-emerald-800 text-white" : "bg-amber-300 text-ink",
 											]}
 										>
 											{project.status === "Work Completed" ? "Work completed" : project.status}
 										</span>
 									</div>
-									<h2 class="mt-3 text-lg font-semibold leading-snug">
+									<h2 class="mt-3 line-clamp-3 text-lg font-semibold leading-snug text-ink">
 										{project.href ? <a href={project.href} class="hover:text-primary">{project.name}</a> : project.name}
 									</h2>
-									<div class="mt-4 space-y-2 text-sm text-white/85">
-										<div>
-											<p class="text-xs uppercase tracking-wider text-white/70">Client</p>
-											<p>{project.client}</p>
-										</div>
-										<div>
-											<p class="text-xs uppercase tracking-wider text-white/70">Scope</p>
-											<p>{project.scope}</p>
-										</div>
-										<div class="grid grid-cols-2 gap-3">
-											<div>
-												<p class="text-xs uppercase tracking-wider text-white/70">Diameter</p>
-												<p>{project.dia}</p>
-											</div>
-											<div>
-												<p class="text-xs uppercase tracking-wider text-white/70">Completed</p>
-												<p>{project.completed}</p>
-											</div>
-										</div>
-									</div>
+									<p class="mt-3 text-sm text-steel">{project.client}</p>
+									<p class="mt-1 text-sm text-steel">{project.scope}</p>
+									<p class="tabular mt-1 text-sm text-steel">{project.dia} · {project.completed}</p>
 								</div>
 							</article>
 						))
@@ -222,7 +204,7 @@ const filters = [
 
 				<div id="project-table" class="mt-8 hidden overflow-x-auto border border-black/10 bg-white">
 					<table class="w-full min-w-[720px] text-left text-sm">
-						<thead class="bg-ink text-white">
+						<thead class="sticky top-0 bg-ink text-white">
 							<tr>
 								<th class="px-3 py-3 font-medium">S.No</th>
 								<th class="px-3 py-3 font-medium">Name of project</th>
@@ -320,6 +302,8 @@ const filters = [
 		cardsView?.classList.toggle("hidden", table);
 		tableView?.classList.toggle("hidden", !table);
 		empty?.classList.toggle("hidden", visible > 0);
+		const count = document.getElementById("project-count");
+		if (count) count.textContent = `${visible} projects`;
 		if (toggle) {
 			toggle.textContent = table ? "Card view" : "Table view";
 			toggle.setAttribute("aria-pressed", table ? "true" : "false");

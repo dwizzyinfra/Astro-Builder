@@ -3,6 +3,7 @@ import Navbar from "../components/modern/Navbar.astro";
 import Footer from "../components/modern/Footer.astro";
 import MonopoleLinks from "../components/modern/MonopoleLinks.astro";
 import Breadcrumbs from "../components/modern/Breadcrumbs.astro";
+import EnquiryCard from "../components/modern/EnquiryCard.astro";
 import {
 	DEFAULT_OG_IMAGE,
 	SITE_NAME,
@@ -70,6 +71,7 @@ const structuredData = [
 const whatsappNumber = "919217762100";
 const whatsappMessage = encodeURIComponent(whatsappText);
 const whatsappLink = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
+const showEnquiryCard = Astro.url.pathname.startsWith("/services/") && Astro.url.pathname !== "/services/";
 ---
 
 <!doctype html>
@@ -101,8 +103,10 @@ const whatsappLink = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		<link rel="manifest" href="/site.webmanifest" />
 		{preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" media={preloadMobileOnly ? "(max-width: 1023px)" : undefined} />}
-		<link rel="preload" href="/fonts/Poppins-Regular.woff2" as="font" type="font/woff2" crossorigin />
-		<link rel="preload" href="/fonts/Poppins-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
+		<link rel="stylesheet" href="/brand/brand.css" />
+		<link rel="preload" href="/fonts/brand/manrope-700.woff2" as="font" type="font/woff2" crossorigin />
+		<link rel="preload" href="/fonts/brand/inter-400.woff2" as="font" type="font/woff2" crossorigin />
+		<meta name="theme-color" content="#ec0829" />
 		<link rel="canonical" href={canonicalURL} />
 		<meta property="og:type" content={ogType} />
 		<meta property="og:site_name" content={SITE_NAME} />
@@ -173,7 +177,7 @@ const whatsappLink = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
 				margin: 0;
 				background: #fff;
 				color: #12171c;
-				font-family: Poppins, sans-serif;
+				font-family: Inter, Arial, sans-serif;
 			}
 
 			* {
@@ -223,7 +227,15 @@ const whatsappLink = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
 		<Navbar />
 		<div id="content">
 		{showBreadcrumbs && <Breadcrumbs crumbs={breadcrumbs} />}
+		{ogType === "article" && <div id="read-progress" class="fixed left-0 top-0 z-[60] h-1 bg-primary" style="width:0"></div>}
 		<slot />
+		{showEnquiryCard && (
+			<div class="pointer-events-none fixed right-4 top-[34rem] z-40 hidden w-60 lg:block">
+				<div class="pointer-events-auto">
+					<EnquiryCard whatsappLink={whatsappLink} />
+				</div>
+			</div>
+		)}
 		</div>
 		{monopoleLinks && <MonopoleLinks />}
 		<Footer />
@@ -284,6 +296,45 @@ const whatsappLink = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
 
 				observer.observe(video);
 			});
+
+			if (!reduceMotion.matches) {
+				const reveals = document.querySelectorAll("main section");
+				const revealObserver = new IntersectionObserver((entries) => {
+					entries.forEach((entry) => {
+						if (entry.isIntersecting) {
+							entry.target.classList.add("is-in");
+							revealObserver.unobserve(entry.target);
+						}
+					});
+				}, { threshold: 0, rootMargin: "0px 0px -8% 0px" });
+				reveals.forEach((section, index) => {
+					if (index === 0) return;
+					section.classList.add("reveal");
+					revealObserver.observe(section);
+				});
+			}
+
+			const progress = document.getElementById("read-progress");
+			if (progress) {
+				const article = document.querySelector("article");
+				const headings = article ? [...article.querySelectorAll("h2")] : [];
+				if (article && headings.length > 1 && window.matchMedia("(min-width: 1024px)").matches) {
+					const toc = document.createElement("nav");
+					toc.setAttribute("aria-label", "On this page");
+					toc.className = "article-toc";
+					toc.innerHTML = headings.map((heading, index) => {
+						if (!heading.id) heading.id = `section-${index + 1}`;
+						return `<a href="#${heading.id}">${heading.textContent}</a>`;
+					}).join("");
+					article.parentElement?.appendChild(toc);
+				}
+				const onScroll = () => {
+					const max = document.documentElement.scrollHeight - window.innerHeight;
+					progress.style.width = `${max > 0 ? (window.scrollY / max) * 100 : 0}%`;
+				};
+				window.addEventListener("scroll", onScroll, { passive: true });
+				onScroll();
+			}
 
 			const track = (eventName: string, params: Record<string, string> = {}) => {
 				const w = window as Window & { dataLayer?: Record<string, unknown>[]; gtag?: (...args: unknown[]) => void };

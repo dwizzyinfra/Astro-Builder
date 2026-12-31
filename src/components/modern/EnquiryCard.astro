@@ -1,0 +1,17 @@
+---
+interface Props {
+	whatsappLink: string;
+}
+const { whatsappLink } = Astro.props;
+---
+
+<aside class="enquiry-card">
+	<div class="sticky top-28 rounded-[12px] border border-black/10 bg-white p-5">
+		<p class="text-sm font-semibold text-ink">Talk to the Ghaziabad office</p>
+		<div class="mt-4 flex flex-col gap-2">
+			<a href="tel:+919217762100" class="rounded-[6px] border border-black/10 px-4 py-3 text-center text-sm font-semibold text-ink">Call +91 9217762100</a>
+			<a href={whatsappLink} target="_blank" rel="noopener noreferrer" class="rounded-[6px] border border-black/10 px-4 py-3 text-center text-sm font-semibold text-ink">WhatsApp</a>
+			<a href="/contact/#enquiry" class="rounded-[6px] bg-primary px-4 py-3 text-center text-sm font-semibold uppercase tracking-wider text-white">Get a quote</a>
+		</div>
+	</div>
+</aside>
