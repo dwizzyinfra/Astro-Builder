@@ -174,7 +174,7 @@ async function handleEnquiry(context) {
 		emailNote = "Email delivery could not be reached.";
 	}
 
-	if (!emailed) {
+	if (!emailed && !stored) {
 		return json(
 			{
 				ok: false,
