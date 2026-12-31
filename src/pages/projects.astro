@@ -29,6 +29,15 @@ const photos: Record<number, { src: string; alt: string; position: string }> = {
 	22: { src: "/photos/kalyan/kalyan-cage-anchor-bolts-01.webp", alt: "Monopole foundation reinforcement cage with anchor bolts – 220 kV Kalyan–Kalwa–Pal line, Maharashtra", position: "center 38%" },
 };
 
+const kalyanGallery = [
+	{ src: "/photos/kalyan/kalyan-cage-anchor-bolts-01.webp", alt: "Monopole foundation reinforcement cage with anchor bolts – 220 kV Kalyan–Kalwa–Pal line, Maharashtra" },
+	{ src: "/photos/kalyan/kalyan-cage-02.webp", alt: "Overhead view of a monopole foundation reinforcement cage beside steel formwork – 220 kV Kalyan–Kalwa–Pal line, Maharashtra" },
+	{ src: "/photos/kalyan/kalyan-cage-03.webp", alt: "Angled side view of a monopole foundation reinforcement cage in the pit – 220 kV Kalyan–Kalwa–Pal line, Maharashtra" },
+	{ src: "/photos/kalyan/kalyan-cage-04.webp", alt: "Inside a monopole foundation reinforcement cage with anchor bolts and stirrups – 220 kV Kalyan–Kalwa–Pal line, Maharashtra" },
+	{ src: "/photos/kalyan/kalyan-cage-05.webp", alt: "Monopole foundation reinforcement cage beside steel formwork – 220 kV Kalyan–Kalwa–Pal line, Maharashtra" },
+	{ src: "/photos/kalyan/kalyan-cage-06.webp", alt: "Vertical reinforcement bars in a deep monopole foundation pit after grouting – 220 kV Kalyan–Kalwa–Pal line, Maharashtra" },
+];
+
 function categoryFor(project: (typeof projectjson)[number]): Category {
 	const text = `${project.name} ${project.scope}`.toLowerCase();
 	if (text.includes("nbt") || text.includes("monopole")) return "transmission";
@@ -221,9 +230,8 @@ const filters = [
 													<button
 														type="button"
 														class="project-photo-open shrink-0 border border-black/10 bg-white p-0"
-														data-photo-src={project.photo.src}
-														data-photo-alt={project.photo.alt}
-														aria-label={`View larger photo: ${project.photo.alt}`}
+														data-gallery={JSON.stringify(kalyanGallery)}
+														aria-label="View Kalyan site photos"
 													>
 														<img
 															src={project.photo.src}
@@ -234,6 +242,7 @@ const filters = [
 															height="64"
 															loading="lazy"
 														/>
+														<span class="block px-0.5 py-0.5 text-center text-[10px] font-semibold uppercase tracking-wide text-ink">6 photos</span>
 													</button>
 													<span>{project.name}</span>
 												</div>
@@ -256,11 +265,19 @@ const filters = [
 			</div>
 		</section>
 	</main>
-	<dialog id="project-photo-dialog" class="w-[min(92vw,28rem)] border border-black/10 bg-ink p-3 text-white backdrop:bg-ink/70">
-		<form method="dialog" class="mb-2 flex justify-end">
-			<button type="submit" class="border border-white/20 px-3 py-1 text-xs font-semibold uppercase tracking-wider">Close</button>
-		</form>
-		<img id="project-photo-dialog-image" alt="" class="mx-auto max-h-[80vh] w-auto max-w-full object-contain" />
+	<dialog id="project-photo-dialog" class="w-[min(94vw,42rem)] border border-black/10 bg-ink p-3 text-white backdrop:bg-ink/70">
+		<div class="mb-2 flex items-center justify-between gap-3">
+			<p id="project-photo-count" class="text-xs font-semibold uppercase tracking-wider text-white/80">1 / 6</p>
+			<form method="dialog">
+				<button type="submit" class="border border-white/20 px-3 py-1 text-xs font-semibold uppercase tracking-wider">Close</button>
+			</form>
+		</div>
+		<img id="project-photo-dialog-image" alt="" class="mx-auto max-h-[68vh] w-auto max-w-full object-contain" />
+		<p id="project-photo-caption" class="mt-2 text-sm leading-relaxed text-white/80"></p>
+		<div class="mt-3 flex items-center justify-between gap-3">
+			<button type="button" id="project-photo-prev" class="border border-white/20 px-3 py-1 text-xs font-semibold uppercase tracking-wider">Previous</button>
+			<button type="button" id="project-photo-next" class="border border-white/20 px-3 py-1 text-xs font-semibold uppercase tracking-wider">Next</button>
+		</div>
 	</dialog>
 </Layout>
 
@@ -319,12 +336,35 @@ const filters = [
 
 	const photoDialog = document.getElementById("project-photo-dialog") as HTMLDialogElement | null;
 	const photoDialogImage = document.getElementById("project-photo-dialog-image") as HTMLImageElement | null;
+	const photoDialogCaption = document.getElementById("project-photo-caption");
+	const photoDialogCount = document.getElementById("project-photo-count");
+	const photoPrev = document.getElementById("project-photo-prev");
+	const photoNext = document.getElementById("project-photo-next");
+	let gallery: { src: string; alt: string }[] = [];
+	let galleryIndex = 0;
+
+	function showGalleryPhoto(index: number) {
+		if (!photoDialogImage || gallery.length === 0) return;
+		galleryIndex = (index + gallery.length) % gallery.length;
+		const photo = gallery[galleryIndex];
+		photoDialogImage.src = photo.src;
+		photoDialogImage.alt = photo.alt;
+		if (photoDialogCaption) photoDialogCaption.textContent = photo.alt;
+		if (photoDialogCount) photoDialogCount.textContent = `${galleryIndex + 1} / ${gallery.length}`;
+	}
+
 	document.querySelectorAll<HTMLButtonElement>(".project-photo-open").forEach((button) => {
 		button.addEventListener("click", () => {
-			if (!photoDialog || !photoDialogImage) return;
-			photoDialogImage.src = button.dataset.photoSrc || "";
-			photoDialogImage.alt = button.dataset.photoAlt || "";
+			if (!photoDialog) return;
+			gallery = JSON.parse(button.dataset.gallery || "[]");
+			showGalleryPhoto(0);
 			photoDialog.showModal();
 		});
+	});
+	photoPrev?.addEventListener("click", () => showGalleryPhoto(galleryIndex - 1));
+	photoNext?.addEventListener("click", () => showGalleryPhoto(galleryIndex + 1));
+	photoDialog?.addEventListener("keydown", (event) => {
+		if (event.key === "ArrowLeft") showGalleryPhoto(galleryIndex - 1);
+		if (event.key === "ArrowRight") showGalleryPhoto(galleryIndex + 1);
 	});
 </script>
