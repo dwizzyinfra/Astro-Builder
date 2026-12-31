@@ -24,16 +24,15 @@ const post = {
 // Structured data for SEO
 const structuredData = {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "BlogPosting",
     headline: post.title,
     description: post.description,
     image: "https://dwizzyinfra.com/photos/owner/dmc-winch-piling-rig.webp",
     datePublished: post.date,
-    dateModified: "2026-12-31",
+    dateModified: post.date,
     author: {
-        "@type": "Person",
+        "@type": "Organization",
         name: post.author,
-        url: "https://dwizzyinfra.com/author/akshay-panwar/",
     },
     publisher: {
         "@type": "Organization",
@@ -107,7 +106,7 @@ const structuredData = {
                             </a>
                             <meta itemprop="position" content="1" />
                         </li>
-                        <li class="text-gray-300">
+                        <li class="text-gray-500">
                             <svg
                                 class="w-4 h-4"
                                 fill="currentColor"
@@ -133,7 +132,7 @@ const structuredData = {
                             </a>
                             <meta itemprop="position" content="2" />
                         </li>
-                        <li class="text-gray-300">
+                        <li class="text-gray-500">
                             <svg
                                 class="w-4 h-4"
                                 fill="currentColor"
@@ -187,7 +186,7 @@ const structuredData = {
                                     d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"
                                     clip-rule="evenodd"></path>
                             </svg>
-                            <a href="/author/akshay-panwar/" class="hover:text-primary">{post.author}</a>
+                            <span>{post.author}</span>
                         </div>
                         <div class="flex items-center gap-2">
                             <svg
@@ -246,7 +245,7 @@ const structuredData = {
                         <p
                             class="text-xl text-gray-700 leading-relaxed mb-8 font-medium"
                         >
-                            <a href="/services/monopole-contractor/" class="text-primary underline">Monopole contractor</a> work sits inside power transmission, which is the backbone of modern infrastructure. Whether you are managing an urban metro project, constructing a highway transmission line, or designing a high-voltage grid, the choice of tower can significantly impact project efficiency, safety, and cost. At Dwizzy Infra, we often explain to our clients that monopole towers are a modern, space-efficient solution ideal for EPC (Engineering, Procurement, and Construction) projects across India.
+                            <a href="/services/monopole-contractor/" class="text-primary underline">Power transmission</a> is the backbone of modern infrastructure. Whether you are managing an urban metro project, constructing a highway transmission line, or designing a high-voltage grid, the choice of tower can significantly impact project efficiency, safety, and cost. At Dwizzy Infra, we often explain to our clients that monopole towers are a modern, space-efficient solution ideal for EPC (Engineering, Procurement, and Construction) projects across India.
                         </p>
                         <p class="text-gray-700 leading-relaxed mb-6">
                             In this article, we will explore what monopole towers are, their types, applications, advantages, and why they are increasingly preferred over traditional lattice towers. If you’re an EPC contractor, project manager, or engineer, this Monopole guide will provide the technical insights needed to make informed infrastructure decisions.
@@ -457,7 +456,7 @@ const structuredData = {
                                     5. Why choose Dwizzy Infra for monopole erection services?
                                 </h3>
                                 <p class="text-gray-700">
-                                    With 60+ completed projects and expertise in EPC and heavy civil works, Dwizzy Infra ensures safe, efficient, and cost-effective tower installations. The Ghaziabad office is open Monday to Friday, 10:00 AM to 6:00 PM.
+                                    With 60+ completed projects, 24/7 support, and expertise in EPC and heavy civil works, Dwizzy Infra ensures safe, efficient, and cost-effective tower installations.
                                 </p>
                             </div>
 
