@@ -70,6 +70,7 @@ export function organizationJsonLd() {
 			{ "@type": "AdministrativeArea", name: "Gujarat" },
 			{ "@type": "AdministrativeArea", name: "Punjab" },
 			{ "@type": "AdministrativeArea", name: "Madhya Pradesh" },
+			{ "@type": "AdministrativeArea", name: "Maharashtra" },
 		],
 		openingHoursSpecification: [
 			{

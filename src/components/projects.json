@@ -187,5 +187,14 @@
     "client": "ACME Solar Holdings Ltd",
     "completed": "Ongoing",
     "status": "Ongoing"
+  },
+  {
+    "sno": 22,
+    "name": "220 kV Kalyan–Kalwa–Pal transmission line (monopole foundations), Kalyan / Dombivli, Thane, Maharashtra. Start: 30 Oct 2026",
+    "scope": "Monopole foundation",
+    "dia": "3200 mm; 4 m square",
+    "client": "Tata Power (main client); Bajel Projects Limited",
+    "completed": "—",
+    "status": "Ongoing"
   }
 ]

@@ -26,6 +26,7 @@ const photos: Record<number, { src: string; alt: string; position: string }> = {
 	19: { src: "/photos/owner2/erected-roadside-monopole-sany-crane.webp", alt: "Erected roadside monopole with a crane", position: "center 25%" },
 	20: { src: "/photos/owner/monopole-erection-crane-and-tower.webp", alt: "Crane erecting a transmission monopole", position: "center 28%" },
 	21: { src: "/photos/owner2/crane-lifting-monopole-top-section.webp", alt: "Crane lifting a monopole top section", position: "center 28%" },
+	22: { src: "/photos/kalyan/kalyan-cage-anchor-bolts-01.webp", alt: "Monopole foundation reinforcement cage with anchor bolts – 220 kV Kalyan–Kalwa–Pal line, Maharashtra", position: "center 38%" },
 };
 
 function categoryFor(project: (typeof projectjson)[number]): Category {
@@ -87,7 +88,7 @@ const filters = [
 				<p class="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-primary">Project record</p>
 				<h1 class="max-w-3xl text-3xl font-semibold leading-tight md:text-5xl">Projects</h1>
 				<p class="mt-4 max-w-2xl text-base text-white/80 md:text-lg">
-					A selection of our 60+ projects. 21 selected projects shown, with scope, diameter, client, completion date, and status.
+					A selection of our 60+ projects. 22 selected projects shown, including work in Maharashtra, with scope, diameter, client, completion date, and status.
 				</p>
 				<dl class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
 					<div class="border border-white/15 bg-ink/40 px-4 py-3">
@@ -214,7 +215,32 @@ const filters = [
 								projects.map((project) => (
 									<tr class="project-row border-t border-black/5 align-top odd:bg-white even:bg-sand/60" data-category={project.category}>
 										<td class="px-3 py-3 font-medium">{project.sno}</td>
-										<td class="px-3 py-3">{project.name}</td>
+										<td class="px-3 py-3">
+											{project.sno === 22 && project.photo ? (
+												<div class="flex items-start gap-3">
+													<button
+														type="button"
+														class="project-photo-open shrink-0 border border-black/10 bg-white p-0"
+														data-photo-src={project.photo.src}
+														data-photo-alt={project.photo.alt}
+														aria-label={`View larger photo: ${project.photo.alt}`}
+													>
+														<img
+															src={project.photo.src}
+															alt={project.photo.alt}
+															class="h-16 w-12 object-cover"
+															style={`object-position: ${project.photo.position}`}
+															width="48"
+															height="64"
+															loading="lazy"
+														/>
+													</button>
+													<span>{project.name}</span>
+												</div>
+											) : (
+												project.name
+											)}
+										</td>
 										<td class="px-3 py-3">{project.scope}</td>
 										<td class="px-3 py-3">{project.dia}</td>
 										<td class="px-3 py-3">{project.client}</td>
@@ -230,6 +256,12 @@ const filters = [
 			</div>
 		</section>
 	</main>
+	<dialog id="project-photo-dialog" class="w-[min(92vw,28rem)] border border-black/10 bg-ink p-3 text-white backdrop:bg-ink/70">
+		<form method="dialog" class="mb-2 flex justify-end">
+			<button type="submit" class="border border-white/20 px-3 py-1 text-xs font-semibold uppercase tracking-wider">Close</button>
+		</form>
+		<img id="project-photo-dialog-image" alt="" class="mx-auto max-h-[80vh] w-auto max-w-full object-contain" />
+	</dialog>
 </Layout>
 
 <script>
@@ -283,5 +315,16 @@ const filters = [
 	toggle?.addEventListener("click", () => {
 		table = !table;
 		apply();
+	});
+
+	const photoDialog = document.getElementById("project-photo-dialog") as HTMLDialogElement | null;
+	const photoDialogImage = document.getElementById("project-photo-dialog-image") as HTMLImageElement | null;
+	document.querySelectorAll<HTMLButtonElement>(".project-photo-open").forEach((button) => {
+		button.addEventListener("click", () => {
+			if (!photoDialog || !photoDialogImage) return;
+			photoDialogImage.src = button.dataset.photoSrc || "";
+			photoDialogImage.alt = button.dataset.photoAlt || "";
+			photoDialog.showModal();
+		});
 	});
 </script>
