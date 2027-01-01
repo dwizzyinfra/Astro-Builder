@@ -11,7 +11,7 @@ const post = {
     date: "2026-02-15",
     category: "Infrastructure",
     readTime: "7 min read",
-    image: "/photos/owner/dmc-winch-piling-rig.webp",
+    image: "/photos/monopole-towers-looking-up-cover.webp",
     keywords: [
         "monopole towers",
         "EPC projects",
@@ -28,12 +28,14 @@ const structuredData = {
     "@type": "BlogPosting",
     headline: post.title,
     description: post.description,
-    image: "https://dwizzyinfra.com/photos/owner/dmc-winch-piling-rig.webp",
+    image: "https://dwizzyinfra.com/photos/monopole-towers-looking-up-cover.webp",
     datePublished: post.date,
     dateModified: post.date,
     author: {
-        "@type": "Organization",
+        "@type": "Person",
         name: post.author,
+        jobTitle: "Director",
+        url: "https://dwizzyinfra.com/author/akshay-panwar/",
     },
     publisher: {
         "@type": "Organization",
@@ -53,9 +55,10 @@ const structuredData = {
 <Layout
     title="Monopole Towers Guide | Dwizzy Infra"
     description="Monopole tower types, uses, and advantages for EPC and power transmission projects, including erection considerations."
-    image="/photos/owner/dmc-winch-piling-rig.webp"
+    image="/photos/monopole-towers-looking-up-cover.webp"
+    imageAlt="Two steel monopole towers with crossarms, seen from below against a cloudy sky"
     ogType="article"
-	modifiedTime="2027-01-01"
+	modifiedTime="2026-02-15"
 	authorName="Akshay Panwar"
     publishedTime={post.date}
     breadcrumbs={[
@@ -76,10 +79,10 @@ const structuredData = {
         <!-- Hero Section with Featured Image -->
         <section class="relative bg-black text-white py-20 overflow-hidden">
             <img
-                src="/photos/owner/dmc-winch-piling-rig.webp"
-                alt="Tripod DMC winch piling rig on a foundation site"
-                width="738"
-                height="1600"
+                src="/photos/monopole-towers-looking-up-cover.webp"
+                alt="Two steel monopole towers with crossarms, seen from below against a cloudy sky"
+                width="1600"
+                height="2846"
                 class="absolute left-1/2 top-1/2 h-auto max-h-full w-auto max-w-full -translate-x-1/2 -translate-y-1/2 object-contain opacity-60"
                 style="max-width: min(100%, 738px); max-height: min(100%, 1600px)"
             />
@@ -233,7 +236,7 @@ const structuredData = {
                 <div class="max-w-4xl mx-auto">
                     <!-- Featured Image -->
                     <div class="mb-12 rounded-lg overflow-hidden shadow-2xl">
-                        <img src={post.image} alt={post.title} width="738" height="1600" class="mx-auto block h-auto max-w-full object-contain" style="max-width: min(100%, 738px)" loading="eager" />
+                        <img src={post.image} alt="Two steel monopole towers with crossarms, seen from below against a cloudy sky" width="1600" height="2846" class="mx-auto block h-auto max-w-full object-contain" style="max-width: min(100%, 738px)" loading="eager" />
                     </div>
 
                     <!-- Article Content -->
@@ -541,7 +544,7 @@ const structuredData = {
         <!-- Related Posts / CTA Section -->
         <section class="relative py-24 bg-black text-white overflow-hidden">
             <div
-                class="absolute inset-0 bg-[url('/photos/owner/dmc-winch-piling-rig.webp')] bg-cover bg-center opacity-20 bg-fixed"
+                class="absolute inset-0 bg-[url('/photos/monopole-towers-looking-up-cover.webp')] bg-cover bg-center opacity-20 bg-fixed"
             >
             </div>
             <div

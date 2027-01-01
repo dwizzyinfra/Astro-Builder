@@ -32,8 +32,10 @@ const structuredData = {
     datePublished: post.date,
     dateModified: post.date,
     author: {
-        "@type": "Organization",
+        "@type": "Person",
         name: post.author,
+        jobTitle: "Director",
+        url: "https://dwizzyinfra.com/author/akshay-panwar/",
     },
     publisher: {
         "@type": "Organization",
@@ -55,7 +57,7 @@ const structuredData = {
     description="Compare monopole and lattice towers on structure, installation, and use for power transmission projects in India."
     image="/photos/lattice-transmission-tower-blue-sky.webp"
     ogType="article"
-	modifiedTime="2027-01-01"
+	modifiedTime="2026-03-24"
 	authorName="Akshay Panwar"
     publishedTime={post.date}
     breadcrumbs={[

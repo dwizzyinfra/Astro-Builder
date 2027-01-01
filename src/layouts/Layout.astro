@@ -26,8 +26,12 @@ interface Props {
 	monopoleLinks?: boolean;
 	preloadImage?: string;
 	preloadMobileOnly?: boolean;
+	preloadSrcset?: string;
+	preloadSizes?: string;
+	preloadType?: string;
 	modifiedTime?: string;
 	authorName?: string;
+	imageAlt?: string;
 	whatsappText?: string;
 	showBreadcrumbs?: boolean;
 }
@@ -44,8 +48,12 @@ const {
 	monopoleLinks = false,
 	preloadImage: preloadOverride,
 	preloadMobileOnly = false,
+	preloadSrcset,
+	preloadSizes,
+	preloadType,
 	modifiedTime,
 	authorName,
+	imageAlt,
 	whatsappText = "Hi Dwizzy Infra, I need a quote for monopole / transmission line work",
 	showBreadcrumbs = true,
 } = Astro.props;
@@ -55,13 +63,16 @@ const preloadSource = preloadOverride ?? image;
 const mobileImage = preloadSource.endsWith(".webp") ? preloadSource.replace(/\.webp$/, "-800.webp") : preloadSource;
 const { existsSync } = await import("node:fs");
 const { join } = await import("node:path");
-const preloadImage =
-	preloadSource.startsWith("/photos/") && existsSync(join(process.cwd(), "public", mobileImage))
+const preloadImage = preloadOverride
+	? preloadOverride
+	: preloadSource.startsWith("/photos/") && existsSync(join(process.cwd(), "public", mobileImage))
 		? mobileImage
 		: preloadSource.startsWith("/photos/")
 			? preloadSource
 			: "";
-const ogImage = absoluteUrl("/photos/og-share.jpg");
+const ogImage = absoluteUrl(imageAlt ? image : "/photos/og-share.jpg");
+const ogImageAlt = imageAlt || "Dwizzy Infra monopole and foundation work";
+const ogImageIsShareCard = ogImage.endsWith("/photos/og-share.jpg");
 const extraJsonLd = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 const structuredData = [
 	organizationJsonLd(),
@@ -77,35 +88,32 @@ const showEnquiryCard = Astro.url.pathname.startsWith("/services/") && Astro.url
 <!doctype html>
 <html lang="en-IN">
 	<head>
-		<script
-			is:inline
-			async
-			src="https://www.googletagmanager.com/gtag/js?id=G-7VVK555MQK"
-		></script>
-		<script is:inline>
-			window.dataLayer = window.dataLayer || [];
-			function gtag() {
-				dataLayer.push(arguments);
-			}
-			gtag("js", new Date());
-
-			gtag("config", "G-7VVK555MQK");
-		</script>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		{preloadImage && (
+			<link
+				rel="preload"
+				as="image"
+				href={preloadImage}
+				imagesrcset={preloadSrcset}
+				imagesizes={preloadSizes}
+				type={preloadType}
+				fetchpriority="high"
+				media={preloadMobileOnly ? "(max-width: 1023px)" : undefined}
+			/>
+		)}
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<link rel="manifest" href="/site.webmanifest" />
+		<link rel="stylesheet" href="/brand/brand.css" />
+		<link rel="preload" href="/fonts/brand/manrope-700.woff2" as="font" type="font/woff2" crossorigin />
+		<link rel="preload" href="/fonts/brand/inter-400.woff2" as="font" type="font/woff2" crossorigin />
 		<meta
 			name="google-site-verification"
 			content="8z4t6ut9IiaDmGuRfvBuJKlwbJ_tKuiUM8NXkHrAmVQ"
 		/>
-		<meta charset="UTF-8" />
 		<meta name="description" content={description} />
 		<meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large"} />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-		<link rel="manifest" href="/site.webmanifest" />
-		{preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" media={preloadMobileOnly ? "(max-width: 1023px)" : undefined} />}
-		<link rel="stylesheet" href="/brand/brand.css" />
-		<link rel="preload" href="/fonts/brand/manrope-700.woff2" as="font" type="font/woff2" crossorigin />
-		<link rel="preload" href="/fonts/brand/inter-400.woff2" as="font" type="font/woff2" crossorigin />
 		<meta name="theme-color" content="#ec0829" />
 		<link rel="canonical" href={canonicalURL} />
 		<meta property="og:type" content={ogType} />
@@ -114,10 +122,10 @@ const showEnquiryCard = Astro.url.pathname.startsWith("/services/") && Astro.url
 		<meta property="og:description" content={description} />
 		<meta property="og:url" content={canonicalURL} />
 		<meta property="og:image" content={ogImage} />
-		<meta property="og:image:width" content="1200" />
-		<meta property="og:image:height" content="630" />
-		<meta property="og:image:alt" content="Dwizzy Infra monopole and foundation work" />
-		<meta property="og:image:type" content="image/jpeg" />
+		{ogImageIsShareCard && <meta property="og:image:width" content="1200" />}
+		{ogImageIsShareCard && <meta property="og:image:height" content="630" />}
+		<meta property="og:image:alt" content={ogImageAlt} />
+		<meta property="og:image:type" content={ogImage.endsWith(".webp") ? "image/webp" : ogImage.endsWith(".avif") ? "image/avif" : "image/jpeg"} />
 		<meta property="og:locale" content="en_IN" />
 		{publishedTime && <meta property="article:published_time" content={publishedTime} />}
 		{modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
@@ -309,6 +317,7 @@ const showEnquiryCard = Astro.url.pathname.startsWith("/services/") && Astro.url
 				}, { threshold: 0, rootMargin: "0px 0px -8% 0px" });
 				reveals.forEach((section, index) => {
 					if (index === 0) return;
+					if (section.querySelector('img[fetchpriority="high"]')) return;
 					section.classList.add("reveal");
 					revealObserver.observe(section);
 				});
@@ -350,6 +359,20 @@ const showEnquiryCard = Astro.url.pathname.startsWith("/services/") && Astro.url
 				if (href.startsWith("tel:")) track("phone_click", { link_url: href });
 				if (href.includes("wa.me") || href.includes("whatsapp.com")) track("whatsapp_click", { link_url: href });
 			});
+		</script>
+		<script
+			is:inline
+			async
+			src="https://www.googletagmanager.com/gtag/js?id=G-7VVK555MQK"
+		></script>
+		<script is:inline>
+			window.dataLayer = window.dataLayer || [];
+			function gtag() {
+				dataLayer.push(arguments);
+			}
+			gtag("js", new Date());
+
+			gtag("config", "G-7VVK555MQK");
 		</script>
 	</body>
 </html>

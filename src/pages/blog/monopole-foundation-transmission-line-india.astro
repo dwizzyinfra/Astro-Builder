@@ -51,8 +51,10 @@ const structuredData = {
 	datePublished: post.date,
 	dateModified: post.date,
 	author: {
-		"@type": "Organization",
+		"@type": "Person",
 		name: post.author,
+		jobTitle: "Director",
+		url: "https://dwizzyinfra.com/author/akshay-panwar/",
 	},
 	publisher: {
 		"@type": "Organization",
@@ -88,7 +90,7 @@ const faqSchema = {
 	description="Monopole foundation types, process, and a contractor checklist for transmission lines in India, from bored foundations to pile foundations."
 	image="/photos/owner3/monopole-anchor-bolt-cage-steel-casing.webp"
 	ogType="article"
-	modifiedTime="2026-12-31"
+	modifiedTime="2026-12-30"
 	authorName="Akshay Panwar"
 	publishedTime={post.date}
 	breadcrumbs={[

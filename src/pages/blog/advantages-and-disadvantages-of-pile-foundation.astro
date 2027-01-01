@@ -30,8 +30,10 @@ const structuredData = {
     datePublished: post.date,
     dateModified: post.date,
     author: {
-        "@type": "Organization",
+        "@type": "Person",
         name: post.author,
+        jobTitle: "Director",
+        url: "https://dwizzyinfra.com/author/akshay-panwar/",
     },
     publisher: {
         "@type": "Organization",
@@ -53,7 +55,7 @@ const structuredData = {
     description="Compare pile foundation advantages and disadvantages in heavy civil work, including load capacity, soil suitability, cost, and installation."
     image="/photos/elevated-viaduct-piers-underside.webp"
     ogType="article"
-	modifiedTime="2026-12-31"
+	modifiedTime="2026-05-13"
 	authorName="Akshay Panwar"
     publishedTime={post.date}
     breadcrumbs={[

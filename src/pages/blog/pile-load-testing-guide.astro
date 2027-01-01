@@ -27,14 +27,16 @@ const post = {
 const structuredData = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
-    headline: "{post.title}",
+    headline: post.title,
     description: post.description,
     image: "https://dwizzyinfra.com/photos/owner/pile-shaft-workers-hard-hats.webp",
     datePublished: post.date,
     dateModified: post.date,
     author: {
-        "@type": "Organization",
+        "@type": "Person",
         name: post.author,
+        jobTitle: "Director",
+        url: "https://dwizzyinfra.com/author/akshay-panwar/",
     },
     publisher: {
         "@type": "Organization",
@@ -56,7 +58,7 @@ const structuredData = {
     description="Static, dynamic, and integrity pile load testing methods used to check foundation capacity for towers, bridges, and civil works."
     image="/photos/owner/pile-shaft-workers-hard-hats.webp"
     ogType="article"
-	modifiedTime="2026-12-31"
+	modifiedTime="2026-04-14"
 	authorName="Akshay Panwar"
     publishedTime={post.date}
     breadcrumbs={[
@@ -423,7 +425,7 @@ const structuredData = {
                                 LinkedIn
                             </a>
                             <a
-                                href={`https://twitter.com/intent/tweet?url=https://dwizzyinfra.com/blog/pile-load-testing-guide/&text=${encodeURIComponent("{post.title}")}`}
+                                href={`https://twitter.com/intent/tweet?url=https://dwizzyinfra.com/blog/pile-load-testing-guide/&text=${encodeURIComponent(post.title)}`}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 class="px-6 py-3 bg-black text-white font-semibold hover:bg-primary transition-colors duration-300"

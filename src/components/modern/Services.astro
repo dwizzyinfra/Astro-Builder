@@ -1,52 +1,72 @@
 ---
+import ResponsivePicture from "./ResponsivePicture.astro";
+
 const services = [
 	{
 		title: "Monopole erection",
 		desc: "Erection of power transmission monopoles, including crane lifts, section placement, and structural checks.",
-		image: "/photos/owner/monopole-erection-crane-lift.webp",
+		name: "monopole-erection-crane-lift",
 		alt: "Mobile crane lifting a monopole section during erection",
 		href: "/services/monopole-erection/",
 		position: "center 22%",
+		width: 739,
+		height: 1600,
+		widths: [400, 739],
 	},
 	{
 		title: "Monopole foundation",
 		desc: "Monopole foundation contractor India for transmission line monopoles, including boring, cages, and anchor bolts.",
-		image: "/photos/owner3/monopole-anchor-bolt-cage-steel-casing.webp",
+		name: "monopole-anchor-bolt-cage-steel-casing",
 		alt: "Monopole anchor-bolt cage with a template ring inside a steel casing",
 		href: "/services/monopole-foundation/",
 		position: "center",
+		width: 1280,
+		height: 960,
+		widths: [400, 800],
 	},
 	{
 		title: "Foundation jobs",
 		desc: "Pile foundation jobs and ground improvement engineering, including micro piling and sheet piling.",
-		image: "/photos/owner/sunward-rotary-piling-rig.webp",
+		name: "sunward-rotary-piling-rig",
 		alt: "Sunward rotary piling rig drilling a foundation",
 		href: "/services/pile-foundation/",
 		position: "center 40%",
+		width: 900,
+		height: 1600,
+		widths: [400, 800],
 	},
 	{
 		title: "Stringing",
 		desc: "Transmission line stringing of conductor, earth wire, and OPGW from 33-765 kV, Pan India.",
-		image: "/photos/owner2/twin-monopoles-crossarms-insulators.webp",
+		name: "twin-monopoles-crossarms-insulators",
 		alt: "Twin transmission line monopoles with crossarms and insulators",
 		href: "/services/stringing/",
 		position: "center 40%",
+		width: 739,
+		height: 1600,
+		widths: [400, 739],
 	},
 	{
 		title: "Heavy civil work",
 		desc: "Heavy civil structural works for metro, railways, roads, bridges, and power projects.",
-		image: "/photos/owner3/vibro-hammer-crane-canal-wide.webp",
+		name: "vibro-hammer-crane-canal-wide",
 		alt: "Crawler crane with a vibro hammer driving a pile beside a canal",
 		href: "/services/#heavy-civil",
 		position: "center",
+		width: 960,
+		height: 1280,
+		widths: [400, 800],
 	},
 	{
 		title: "Special cages",
 		desc: "Fabrication of special reinforcement cages for pile and foundation works.",
-		image: "/photos/owner/crane-lifting-reinforcement-cage.webp",
+		name: "crane-lifting-reinforcement-cage",
 		alt: "Crane lifting a tall reinforcement cage",
 		href: "/services/pile-foundation/#special-cages",
 		position: "center 30%",
+		width: 576,
+		height: 1280,
+		widths: [400, 576],
 	},
 ];
 ---
@@ -65,14 +85,16 @@ const services = [
 				services.map((service) => (
 					<a href={service.href} class="group flex flex-col bg-white">
 						<div class="aspect-[4/3] overflow-hidden bg-ink">
-							<img
-								src={service.image}
+							<ResponsivePicture
+								name={service.name}
 								alt={service.alt}
+								widths={service.widths}
+								sizes="(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 30vw"
+								width={service.width}
+								height={service.height}
 								class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
 								style={`object-position: ${service.position}`}
-								width="800"
-								height="600"
-								loading="lazy"
+								pictureClass="block h-full w-full"
 							/>
 						</div>
 						<div class="flex flex-1 flex-col p-6">
