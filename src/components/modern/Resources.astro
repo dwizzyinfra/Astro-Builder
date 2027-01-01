@@ -1,3 +1,7 @@
+---
+import ResponsivePicture from "./ResponsivePicture.astro";
+---
+
 <section class="bg-ink py-16 text-white lg:py-24" id="resources">
 	<div class="mx-auto max-w-site px-4 lg:px-6">
 		<div class="mb-10 max-w-3xl">
@@ -37,25 +41,25 @@
 		<div class="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4">
 			<figure class="overflow-hidden bg-white/5">
 				<div class="aspect-[4/3] overflow-hidden">
-					<img src="/photos/owner/sunward-rotary-piling-rig.webp" alt="Sunward rotary piling rig on a foundation site" class="h-full w-full object-cover object-[center_45%]" width="900" height="1600" loading="lazy" />
+					<ResponsivePicture name="sunward-rotary-piling-rig" alt="Sunward rotary piling rig on a foundation site" widths={[400, 800]} sizes="(max-width: 767px) 46vw, 22vw" width={900} height={1600} class="h-full w-full object-cover object-[center_45%]" pictureClass="block h-full w-full" />
 				</div>
 				<figcaption class="px-3 py-2 text-xs text-white/60">Rotary piling rig</figcaption>
 			</figure>
 			<figure class="overflow-hidden bg-white/5">
 				<div class="aspect-[4/3] overflow-hidden">
-					<img src="/photos/owner/dmc-winch-piling-rig.webp" alt="DMC winch piling rig on an urban site" class="h-full w-full object-cover object-[center_35%]" width="738" height="1600" loading="lazy" />
+					<ResponsivePicture name="dmc-winch-piling-rig" alt="DMC winch piling rig on an urban site" widths={[400, 738]} sizes="(max-width: 767px) 46vw, 22vw" width={738} height={1600} class="h-full w-full object-cover object-[center_35%]" pictureClass="block h-full w-full" />
 				</div>
 				<figcaption class="px-3 py-2 text-xs text-white/60">DMC / winch piling rig</figcaption>
 			</figure>
 			<figure class="overflow-hidden bg-white/5">
 				<div class="aspect-[4/3] overflow-hidden">
-					<img src="/photos/owner/winch-machinery-on-trailer.webp" alt="Winch machinery loaded on a transport trailer" class="h-full w-full object-cover" width="1280" height="960" loading="lazy" />
+					<ResponsivePicture name="winch-machinery-on-trailer" alt="Winch machinery loaded on a transport trailer" widths={[400, 800]} sizes="(max-width: 767px) 46vw, 22vw" width={1280} height={960} class="h-full w-full object-cover" pictureClass="block h-full w-full" />
 				</div>
 				<figcaption class="px-3 py-2 text-xs text-white/60">Winch machinery in transport</figcaption>
 			</figure>
 			<figure class="overflow-hidden bg-white/5">
 				<div class="aspect-[4/3] overflow-hidden">
-					<img src="/photos/owner/winch-unit-orange.webp" alt="Orange winch unit on site" class="h-full w-full object-cover" width="1448" height="1086" loading="lazy" />
+					<ResponsivePicture name="winch-unit-orange" alt="Orange winch unit on site" widths={[400, 800]} sizes="(max-width: 767px) 46vw, 22vw" width={1448} height={1086} class="h-full w-full object-cover" pictureClass="block h-full w-full" />
 				</div>
 				<figcaption class="px-3 py-2 text-xs text-white/60">Winch unit</figcaption>
 			</figure>

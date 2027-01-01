@@ -1,15 +1,35 @@
 ---
 import ContactActions from "./ContactActions.astro";
+import ResponsivePicture from "./ResponsivePicture.astro";
+
+interface Props {
+	imageName?: string;
+	imageAlt?: string;
+	imageWidth?: number;
+	imageHeight?: number;
+	imageWidths?: number[];
+}
+
+const {
+	imageName = "elevated-viaduct-piers-underside",
+	imageAlt = "Elevated viaduct piers on a Dwizzy Infra civil works site",
+	imageWidth = 1600,
+	imageHeight = 1060,
+	imageWidths = [480, 800, 1200],
+} = Astro.props;
 ---
 
 <section class="relative isolate overflow-hidden bg-ink text-white">
-	<img
-		src="/photos/elevated-viaduct-piers-underside.webp"
-		alt="Elevated viaduct piers on a Dwizzy Infra civil works site"
-		class="photo-cover absolute inset-0 opacity-35"
-		width="1600"
-		height="1060"
-		loading="lazy"
+	<ResponsivePicture
+		name={imageName}
+		alt={imageAlt}
+		widths={imageWidths}
+		sizes="100vw"
+		width={imageWidth}
+		height={imageHeight}
+		class="photo-cover absolute inset-0 h-full w-full opacity-35"
+		pictureClass="absolute inset-0 block h-full w-full"
+		lazy={true}
 	/>
 	<div class="absolute inset-0 bg-ink/70"></div>
 	<div class="relative mx-auto max-w-site px-4 py-20 text-center lg:px-6">

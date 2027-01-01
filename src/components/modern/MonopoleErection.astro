@@ -1,52 +1,66 @@
 ---
+import ResponsivePicture from "./ResponsivePicture.astro";
+
 const stages = [
 	{
 		label: "Foundation",
 		title: "Piling and shaft excavation",
-		src: "/photos/owner2/jindal-piling-rig-drilling-crew.webp",
+		name: "jindal-piling-rig-drilling-crew",
 		alt: "Piling rig drilling a foundation shaft for a transmission monopole",
 		width: 900,
 		height: 1600,
+		widths: [160, 320, 480, 800],
+		sizes: "(max-width: 767px) 150px, 180px",
 	},
 	{
 		label: "Anchor bolts",
 		title: "Bolt cage and template ring",
-		src: "/photos/owner3/monopole-anchor-bolt-cage-steel-casing.webp",
+		name: "monopole-anchor-bolt-cage-steel-casing",
 		alt: "Monopole anchor-bolt cage with a template ring inside a steel casing",
 		width: 1280,
 		height: 960,
+		widths: [400, 800],
+		sizes: "(max-width: 767px) 356px, 280px",
 	},
 	{
 		label: "Concreting",
 		title: "Transit mixer concrete pour",
-		src: "/photos/owner2/transit-mixers-concreting-rebar-cage.webp",
+		name: "transit-mixers-concreting-rebar-cage",
 		alt: "Transit mixers concreting a monopole foundation cage",
 		width: 1280,
 		height: 720,
+		widths: [400, 720, 800],
+		sizes: "(max-width: 767px) 356px, 280px",
 	},
 	{
 		label: "Bolting",
 		title: "Base-plate anchor ring",
-		src: "/photos/owner3/anchor-bolts-wrapped-water-pit.webp",
+		name: "anchor-bolts-wrapped-water-pit",
 		alt: "Ring of wrapped anchor bolts ready for base-plate installation",
 		width: 530,
 		height: 360,
+		widths: [360, 530],
+		sizes: "(max-width: 767px) 356px, 280px",
 	},
 	{
 		label: "Erection",
 		title: "Crane lifting tower sections",
-		src: "/photos/owner2/crane-lifting-monopole-section.webp",
+		name: "crane-lifting-monopole-section",
 		alt: "Mobile crane lifting a transmission monopole section",
 		width: 739,
 		height: 1600,
+		widths: [160, 320, 480, 739],
+		sizes: "(max-width: 767px) 122px, 160px",
 	},
 	{
 		label: "Completed",
 		title: "Erected monopole with crossarms",
-		src: "/photos/owner3/completed-monopole-four-crossarms-field.webp",
+		name: "completed-monopole-four-crossarms-field",
 		alt: "Completed transmission monopole with four crossarms standing in a field",
 		width: 1200,
 		height: 1600,
+		widths: [240, 400, 800],
+		sizes: "(max-width: 767px) 198px, 220px",
 	},
 ];
 ---
@@ -71,14 +85,15 @@ const stages = [
 						<li class="card-lift bg-sand">
 							<figure>
 								<div class="flex h-72 items-center justify-center overflow-hidden bg-ink/5 px-3 py-3">
-									<img
-										src={stage.src}
+									<ResponsivePicture
+										name={stage.name}
 										alt={stage.alt}
+										widths={stage.widths}
+										sizes={stage.sizes}
 										width={stage.width}
 										height={stage.height}
 										class="h-auto max-h-full w-auto max-w-full object-contain"
 										style={`max-width: min(100%, ${stage.width}px); max-height: min(100%, ${stage.height}px)`}
-										loading="lazy"
 									/>
 								</div>
 								<figcaption class="px-4 py-3">
@@ -99,7 +114,7 @@ const stages = [
 						class="site-loop lazy-video mx-auto block h-auto w-full max-w-[320px] bg-ink"
 						width="720"
 						height="1280"
-						poster="/videos/monopole-erection-lift.webp"
+						poster="/photos/r/monopole-erection-lift-320.webp"
 						muted
 						loop
 						playsinline

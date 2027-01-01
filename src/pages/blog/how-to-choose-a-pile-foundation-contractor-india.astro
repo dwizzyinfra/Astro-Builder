@@ -33,8 +33,10 @@ const structuredData = {
     datePublished: post.date,
     dateModified: post.date,
     author: {
-        "@type": "Organization",
+        "@type": "Person",
         name: post.author,
+        jobTitle: "Director",
+        url: "https://dwizzyinfra.com/author/akshay-panwar/",
     },
     publisher: {
         "@type": "Organization",
@@ -56,7 +58,7 @@ const structuredData = {
     description="How Dwizzy Infra approaches pile foundation work for transmission lines, metro projects, and deep foundations Pan India."
     image="/photos/owner/reinforcement-cage-crane-substation.webp"
     ogType="article"
-	modifiedTime="2026-12-31"
+	modifiedTime="2026-04-20"
 	authorName="Akshay Panwar"
     publishedTime={post.date}
     breadcrumbs={[

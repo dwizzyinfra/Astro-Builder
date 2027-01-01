@@ -31,8 +31,10 @@ const structuredData = {
     datePublished: post.date,
     dateModified: post.date,
     author: {
-        "@type": "Organization",
+        "@type": "Person",
         name: post.author,
+        jobTitle: "Director",
+        url: "https://dwizzyinfra.com/author/akshay-panwar/",
     },
     publisher: {
         "@type": "Organization",
@@ -54,7 +56,7 @@ const structuredData = {
     description="Learn how pile foundations transfer load on weak soils, including durability, lateral resistance, and difficult ground profiles."
     image="/photos/owner/well-foundation-workers-overhead.webp"
     ogType="article"
-	modifiedTime="2026-12-31"
+	modifiedTime="2026-05-21"
 	authorName="Akshay Panwar"
     publishedTime={post.date}
     breadcrumbs={[
