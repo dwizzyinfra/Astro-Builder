@@ -4,6 +4,7 @@ import PageHero from "../../components/modern/PageHero.astro";
 import CTA from "../../components/modern/CTA.astro";
 import ServiceFaq from "../../components/modern/ServiceFaq.astro";
 import ServiceContact from "../../components/modern/ServiceContact.astro";
+import RelatedArticles from "../../components/modern/RelatedArticles.astro";
 import { faqJsonLd, serviceJsonLd } from "../../lib/seo";
 
 const faqs = [
@@ -86,6 +87,9 @@ const lineSchema = serviceJsonLd({
 				<p class="mt-5 max-w-3xl leading-relaxed text-steel">
 					Dwizzy Infra Private Limited is a power transmission line contractor working Pan India from Ghaziabad. We carry out foundations, erection of monopoles and lattice towers, NBT towers, and stringing from 33-765 kV. The company is ISO 9001:2015 certified and has completed 60+ projects.
 				</p>
+				<p class="mt-4 max-w-3xl leading-relaxed text-steel">
+					For background, read <a href="/blog/monopole-towers-complete-guide/" class="font-semibold text-primary hover:text-ink">monopole towers explained: types, uses, and advantages</a>, <a href="/blog/monopole-foundation-transmission-line-india/" class="font-semibold text-primary hover:text-ink">monopole foundation for transmission lines in India</a>, and <a href="/blog/monopole-vs-lattice-tower/" class="font-semibold text-primary hover:text-ink">monopole vs lattice tower</a>.
+				</p>
 				<div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
 					{
 						hubs.map((item) => (
@@ -154,6 +158,14 @@ const lineSchema = serviceJsonLd({
 		</section>
 
 		<ServiceContact heading="Discuss a transmission line project" />
+
+		<RelatedArticles
+			articles={[
+				{ href: "/blog/monopole-towers-complete-guide/", title: "Monopole towers explained: types, uses, and advantages" },
+				{ href: "/blog/monopole-foundation-transmission-line-india/", title: "Monopole foundation for transmission lines in India" },
+				{ href: "/blog/monopole-vs-lattice-tower/", title: "Monopole vs lattice tower" },
+			]}
+		/>
 		<CTA />
 	</main>
 </Layout>
