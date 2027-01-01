@@ -61,8 +61,9 @@ const {
 const canonicalURL = canonicalUrl(Astro.url.pathname);
 const preloadSource = preloadOverride ?? image;
 const mobileImage = preloadSource.endsWith(".webp") ? preloadSource.replace(/\.webp$/, "-800.webp") : preloadSource;
-const { existsSync } = await import("node:fs");
+const { existsSync, readFileSync } = await import("node:fs");
 const { join } = await import("node:path");
+const brandCss = readFileSync(join(process.cwd(), "public/brand/brand.css"), "utf8");
 const preloadImage = preloadOverride
 	? preloadOverride
 	: preloadSource.startsWith("/photos/") && existsSync(join(process.cwd(), "public", mobileImage))
@@ -102,12 +103,12 @@ const showEnquiryCard = Astro.url.pathname.startsWith("/services/") && Astro.url
 				media={preloadMobileOnly ? "(max-width: 1023px)" : undefined}
 			/>
 		)}
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-		<link rel="manifest" href="/site.webmanifest" />
-		<link rel="stylesheet" href="/brand/brand.css" />
+		<style is:inline set:html={brandCss} />
 		<link rel="preload" href="/fonts/brand/manrope-700.woff2" as="font" type="font/woff2" crossorigin />
 		<link rel="preload" href="/fonts/brand/inter-400.woff2" as="font" type="font/woff2" crossorigin />
+		<link rel="icon" type="image/png" href="/favicon-48.png" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<link rel="manifest" href="/site.webmanifest" />
 		<meta
 			name="google-site-verification"
 			content="8z4t6ut9IiaDmGuRfvBuJKlwbJ_tKuiUM8NXkHrAmVQ"
@@ -283,8 +284,10 @@ const showEnquiryCard = Astro.url.pathname.startsWith("/services/") && Astro.url
 				video.removeAttribute("autoplay");
 				video.muted = true;
 				video.playsInline = true;
+				const poster = video.getAttribute("data-poster");
 
 				if (reduceMotion.matches) {
+					if (poster) video.poster = poster;
 					video.pause();
 					return;
 				}
@@ -293,6 +296,7 @@ const showEnquiryCard = Astro.url.pathname.startsWith("/services/") && Astro.url
 					(entries) => {
 						entries.forEach((entry) => {
 							if (entry.isIntersecting) {
+								if (poster && !video.getAttribute("poster")) video.poster = poster;
 								video.play().catch(() => {});
 							} else {
 								video.pause();

@@ -46,6 +46,6 @@ const fallback = `/photos/r/${name}-${widths[widths.length - 1]}.webp`;
 		style={style}
 		loading={lazy ? "lazy" : "eager"}
 		decoding={lazy ? "async" : "sync"}
-		fetchpriority={fetchpriority}
+		fetchpriority={fetchpriority ?? (lazy ? "low" : undefined)}
 	/>
 </picture>
